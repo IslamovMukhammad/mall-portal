@@ -7,5 +7,6 @@
 
 | Sana | Vosita / model | Faza | Vaqt (soat) | Tokenlar (in / out) | Narx ($) | Izoh |
 |---|---|---|---|---|---|---|
+| 2026-12-20 | Claude Code / claude-opus-5-5 | 1 | 7.3 (08:29–15:49, tanaffuslar bilan) | unknown | unknown | Brainstorm (matn + ovozli). Token va narx: `/cost` dan olinadi, dasturchidan so'raldi |
 
-**Jami:** 0 soat · 0 token · $0
+**Jami:** 7.3 soat · unknown token · $unknown
