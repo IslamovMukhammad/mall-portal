@@ -57,9 +57,10 @@ export function SiteMenu() {
         onClick={() => ref.current?.showModal()}
         className="flex h-9 items-center gap-2 rounded-md px-2 font-medium hover:bg-mist"
         aria-haspopup="dialog"
+        aria-label="Menyu"
       >
         <IconMenu />
-        <span className="hidden sm:inline">Menyu</span>
+        <span aria-hidden className="hidden sm:inline">Menyu</span>
       </button>
       <dialog
         ref={ref}
