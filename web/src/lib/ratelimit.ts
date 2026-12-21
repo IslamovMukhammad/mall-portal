@@ -8,6 +8,20 @@ import "server-only";
 type Result = { ok: boolean; remaining: number };
 
 const memory = new Map<string, { count: number; resetAt: number }>();
+const MAX_KEYS = 10_000;
+
+/**
+ * Keep memory bounded without resetting live counters: drop expired windows
+ * first, then the oldest keys (a Map keeps insertion order). Clearing the whole
+ * map would let anyone reset every limit by flooding it with new keys.
+ */
+function evict(now: number) {
+  for (const [k, v] of memory) if (v.resetAt <= now) memory.delete(k);
+  for (const k of memory.keys()) {
+    if (memory.size <= MAX_KEYS) break;
+    memory.delete(k);
+  }
+}
 
 export async function rateLimit(key: string, limit: number, windowSec: number): Promise<Result> {
   const url = process.env.UPSTASH_REDIS_REST_URL;
@@ -24,8 +38,9 @@ function memoryLimit(key: string, limit: number, windowSec: number): Result {
   const now = Date.now();
   const entry = memory.get(key);
   if (!entry || entry.resetAt <= now) {
+    memory.delete(key);
     memory.set(key, { count: 1, resetAt: now + windowSec * 1000 });
-    if (memory.size > 10_000) memory.clear(); // keep memory bounded
+    if (memory.size > MAX_KEYS) evict(now);
     return { ok: true, remaining: limit - 1 };
   }
   entry.count += 1;

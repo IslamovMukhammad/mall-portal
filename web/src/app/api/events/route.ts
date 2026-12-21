@@ -1,5 +1,6 @@
 import { headers } from "next/headers";
 import { eventSchema } from "@/lib/events";
+import { clientIp } from "@/lib/client-ip";
 import { rateLimit } from "@/lib/ratelimit";
 import { serviceClient } from "@/lib/supabase/service";
 
@@ -7,7 +8,7 @@ import { serviceClient } from "@/lib/supabase/service";
 export async function POST(request: Request) {
   const h = await headers();
   // The IP is used only as a rate-limit key in memory/Redis; it is never stored in the database.
-  const ip = h.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
+  const ip = clientIp(h);
   const limit = await rateLimit(`events:${ip}`, 60, 60);
   if (!limit.ok) return new Response(null, { status: 429 });
 

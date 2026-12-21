@@ -4,10 +4,14 @@ import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { adminByUserId } from "@/lib/admin/auth";
+import { clientIp } from "@/lib/client-ip";
 import { rateLimit } from "@/lib/ratelimit";
 import { authClient } from "@/lib/supabase/server";
 
 export type LoginState = { error?: string; email?: string };
+
+const WRONG = "Email yoki parol noto'g'ri.";
+const TOO_MANY = "Juda ko'p urinish bo'ldi. Bir necha daqiqadan keyin qayta urinib ko'ring.";
 
 const credentials = z.object({
   email: z.email().max(200),
@@ -20,21 +24,23 @@ const credentials = z.object({
  * unknown email, so the form cannot be used to find out who has an account.
  */
 export async function signIn(_prev: LoginState, form: FormData): Promise<LoginState> {
-  const email = String(form.get("email") ?? "").trim().toLowerCase();
-  const ip = (await headers()).get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
+  const email = String(form.get("email") ?? "").trim().toLowerCase().slice(0, 200);
+  const ip = clientIp(await headers());
 
+  // The IP limit is checked first; only a well-formed email gets its own counter,
+  // so junk input cannot fill the limiter with keys.
   const byIp = await rateLimit(`login:ip:${ip}`, 5, 60);
-  const byEmail = await rateLimit(`login:email:${email}`, 10, 15 * 60);
-  if (!byIp.ok || !byEmail.ok) {
-    return { email, error: "Juda ko'p urinish bo'ldi. Bir necha daqiqadan keyin qayta urinib ko'ring." };
-  }
+  if (!byIp.ok) return { email, error: TOO_MANY };
 
   const parsed = credentials.safeParse({ email, password: form.get("password") });
-  if (!parsed.success) return { email, error: "Email yoki parol noto'g'ri." };
+  if (!parsed.success) return { email, error: WRONG };
+
+  const byEmail = await rateLimit(`login:email:${parsed.data.email}`, 10, 15 * 60);
+  if (!byEmail.ok) return { email, error: TOO_MANY };
 
   const supabase = await authClient();
   const { data, error } = await supabase.auth.signInWithPassword(parsed.data);
-  if (error || !data.user) return { email, error: "Email yoki parol noto'g'ri." };
+  if (error || !data.user) return { email, error: WRONG };
 
   // A valid Supabase account is not enough: it must be listed in `admins` with a role.
   const admin = await adminByUserId(data.user.id);
