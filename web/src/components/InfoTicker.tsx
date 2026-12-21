@@ -34,7 +34,7 @@ export function InfoTicker() {
       onFocus={() => setPaused(true)}
       onBlur={() => setPaused(false)}
     >
-      <div className="mx-auto flex h-9 max-w-5xl items-center justify-center px-4 text-[13px] sm:px-6">
+      <div className="shell flex h-9 items-center justify-center text-[13px]">
         <Link
           key={i}
           href={m.href}

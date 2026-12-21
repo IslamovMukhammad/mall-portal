@@ -28,7 +28,7 @@ export default function LeasingPage() {
         title="Do'kon ijarasi"
         lead="Brendingiz uchun joy: uch qavat, aniq maydonlar va oilaviy oqim."
       />
-      <div className="mx-auto max-w-5xl px-4 sm:px-6">
+      <div className="shell">
         <section aria-label="Raqamlarda" className="grid grid-cols-2 gap-8 border-b border-line py-12 lg:grid-cols-4">
           <Stat value={`${fmt(FACTS.leasableM2)} m²`} label="ijara maydoni" />
           <Stat value={String(FACTS.units)} label="do'kon joyi" />

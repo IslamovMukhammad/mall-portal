@@ -20,7 +20,7 @@ export default async function ContactsPage() {
         title="Kontaktlar"
         lead="Savolingiz bo'lsa, 1-qavatdagi info-stoykaga keling yoki kerakli bo'limga yozing."
       />
-      <div className="mx-auto grid max-w-5xl gap-10 px-4 py-12 sm:px-6 lg:grid-cols-[1.4fr_1fr]">
+      <div className="shell grid gap-10 py-12 lg:grid-cols-[1.4fr_1fr]">
         <section aria-labelledby="departments">
           <h2 id="departments" className="font-display text-3xl font-bold tracking-tight">Bo'limlar</h2>
           <ul className="mt-6 divide-y divide-line border-y border-line">

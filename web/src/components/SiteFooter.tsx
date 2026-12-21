@@ -29,7 +29,7 @@ export async function SiteFooter() {
   const callCenter = CONTACTS[0];
   return (
     <footer className="mt-20 bg-ink text-on-ink">
-      <div className="mx-auto grid max-w-5xl gap-10 px-4 py-12 sm:grid-cols-2 sm:px-6 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
+      <div className="shell grid gap-10 py-12 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
         <div>
           <p className="font-display text-xl font-bold">{s.mall_name}</p>
           <p className="mt-3 opacity-80">{s.address_uz}</p>
@@ -73,7 +73,7 @@ export async function SiteFooter() {
         </div>
       </div>
       <div className="border-t border-current/15">
-        <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-4 px-4 py-5 text-sm sm:px-6">
+        <div className="shell flex flex-wrap items-center justify-between gap-4 py-5 text-sm">
           <p className="opacity-70">© 2026 Infinity Mall (demo)</p>
           <ul aria-label="To'lov usullari" className="flex flex-wrap gap-x-4 gap-y-1 opacity-70">
             {PAYMENT_METHODS.map((p) => (

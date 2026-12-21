@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: PageProps<"/promotions/[id]">
 
 export default function PromotionPage({ params }: PageProps<"/promotions/[id]">) {
   return (
-    <Suspense fallback={<div className="mx-auto min-h-screen max-w-5xl px-4 pt-10 text-muted sm:px-6">Yuklanmoqda…</div>}>
+    <Suspense fallback={<div className="shell min-h-screen pt-10 text-muted">Yuklanmoqda…</div>}>
       {params.then(({ id }) => (
         <PromotionContent id={id} />
       ))}
@@ -38,7 +38,7 @@ async function PromotionContent({ id }: { id: string }) {
   const store = promo.store;
 
   return (
-    <article className="mx-auto max-w-5xl px-4 pt-6 sm:px-6 sm:pt-10">
+    <article className="shell pt-6 sm:pt-10">
       <Track type="promo_view" promotion_id={promo.id} store_id={store?.id} />
       <Link href="/promotions" className="text-sm font-medium text-muted hover:text-ink">
         Barcha aksiyalar

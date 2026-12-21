@@ -16,7 +16,7 @@ export default function CareersPage() {
         title="Karyera"
         lead="Biz mehmonlarga g'amxo'rlik qiladigan, savdo markazini har kuni yaxshilaydigan odamlarni izlaymiz."
       />
-      <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6">
+      <div className="shell py-12">
         <div className="rounded-2xl border border-dashed border-line p-8">
           <h2 className="font-display text-2xl font-bold">Hozircha ochiq vakansiya yo'q</h2>
           <p className="mt-3 max-w-[60ch] text-muted">

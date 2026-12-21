@@ -21,7 +21,7 @@ export default function AboutPage() {
         lead="Infinity Mall — kundalik xarid, oilaviy dam olish va uchrashuvlar uchun joy. Har bir qavat o'z rangiga ega, shuning uchun adashmaysiz."
       />
 
-      <div className="mx-auto max-w-5xl px-4 sm:px-6">
+      <div className="shell">
         <section aria-label="Raqamlarda" className="grid grid-cols-2 gap-8 border-b border-line py-12 lg:grid-cols-4">
           <Stat value={String(FACTS.floors)} label="savdo qavati" />
           <Stat value={String(FACTS.units)} label="do'kon va kafe" />

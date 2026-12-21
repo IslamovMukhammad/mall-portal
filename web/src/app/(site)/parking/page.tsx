@@ -26,7 +26,7 @@ export default function ParkingPage() {
         title="Parkovka"
         lead="Ikki yer osti qavati, uchta rangli zona va to'g'ridan-to'g'ri lift. Mashinangizni qayerga qo'yganingizni shu sahifada eslab qoling."
       />
-      <div className="mx-auto max-w-5xl px-4 sm:px-6">
+      <div className="shell">
         <section aria-label="Raqamlarda" className="grid grid-cols-2 gap-8 border-b border-line py-12 lg:grid-cols-4">
           <Stat value={String(PARKING.spaces)} label="parkovka o'rni" />
           <Stat value={String(PARKING.levels)} label="yer osti qavati" />

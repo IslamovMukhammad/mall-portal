@@ -19,7 +19,7 @@ export function PageHero({
     <section className="relative isolate overflow-hidden">
       <Image src={image} alt={alt} fill priority sizes="100vw" className="-z-10 object-cover" />
       <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#0d1525]/90 via-[#0d1525]/45 to-[#0d1525]/10" />
-      <div className="mx-auto flex min-h-[360px] max-w-5xl flex-col justify-end px-4 pb-10 pt-24 text-white sm:min-h-[440px] sm:px-6">
+      <div className="shell flex min-h-[360px] flex-col justify-end pb-10 pt-24 text-white sm:min-h-[440px]">
         {crumb && (
           <nav aria-label="Yo'l" className="text-sm opacity-85">
             <Link href="/" className="hover:underline">

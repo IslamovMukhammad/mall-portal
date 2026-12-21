@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 export default function MapPage({ searchParams }: PageProps<"/map">) {
   return (
-    <div className="mx-auto max-w-5xl px-4 pt-8 sm:px-6 sm:pt-12">
+    <div className="shell pt-8 sm:pt-12">
       <h1 className="font-display text-3xl font-bold tracking-tight sm:text-4xl">Qavatlar xaritasi</h1>
       <p className="mt-2 max-w-[60ch] text-muted">
         Toifani tanlang yoki do'konni bosing: u o'z qavatida rang bilan belgilanadi. Xaritani barmoq bilan surish va kattalashtirish mumkin.

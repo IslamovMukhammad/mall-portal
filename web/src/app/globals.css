@@ -43,6 +43,42 @@
   --color-floor-3: #c63d59;
   color-scheme: dark;
 }
+/* One page width for every section: wide like a mall's own site, with room at the edges. */
+@utility shell {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 100rem;
+  padding-inline: 1rem;
+  @media (width >= 40rem) {
+    padding-inline: 1.5rem;
+  }
+  @media (width >= 64rem) {
+    padding-inline: 2.5rem;
+  }
+}
+
+/*
+ * Night-lapis band that separates a section from the white page, with a faint
+ * pattern of infinity signs (the mall's name). Fixed colours: it stays dark in both themes.
+ */
+.band-ink {
+  color: #ffffff;
+  background-color: #15233b;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='64' viewBox='0 0 96 64'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='0.07' stroke-width='2'%3E%3Cpath d='M12 16c0-7 9-7 18 0s18 7 18 0-9-7-18 0-18 7-18 0z'/%3E%3Cpath d='M60 48c0-7 9-7 18 0s18 7 18 0-9-7-18 0-18 7-18 0z'/%3E%3C/g%3E%3C/svg%3E"), linear-gradient(113deg, #111c31 5%, #24407a 100%);
+}
+:root[data-theme="dark"] .band-ink {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='64' viewBox='0 0 96 64'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='0.07' stroke-width='2'%3E%3Cpath d='M12 16c0-7 9-7 18 0s18 7 18 0-9-7-18 0-18 7-18 0z'/%3E%3Cpath d='M60 48c0-7 9-7 18 0s18 7 18 0-9-7-18 0-18 7-18 0z'/%3E%3C/g%3E%3C/svg%3E"), linear-gradient(113deg, #070d19 5%, #172a52 100%);
+}
+
+/* Same night lapis without the pattern: for toolbars, tabs and headers that carry small text or buttons. */
+.band-solid {
+  color: #ffffff;
+  background: linear-gradient(113deg, #15233b 0%, #1d3260 100%);
+}
+:root[data-theme="dark"] .band-solid {
+  background: linear-gradient(113deg, #0b1424 0%, #16284c 100%);
+}
+
 :root[data-theme="light"] {
   color-scheme: light;
 }
@@ -78,7 +114,7 @@
     animation: menu-in 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
   }
   @keyframes menu-in {
-    from { transform: translateX(24px); opacity: 0; }
+    from { transform: translateX(-24px); opacity: 0; }
     to { transform: none; opacity: 1; }
   }
 
@@ -106,5 +142,23 @@
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; }
     .reveal { opacity: 1; transform: none; }
+  }
+}
+
+/* Directions: the chosen route draws itself once, from the start to the mall. */
+.route-draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: route-draw 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+}
+@keyframes route-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .route-draw {
+    animation: none;
+    stroke-dashoffset: 0;
   }
 }

@@ -34,7 +34,7 @@ export async function generateMetadata({ params }: PageProps<"/stores/[slug]">):
 // see decisions.md 2026-12-21 "soft 404".
 export default function StorePage({ params }: PageProps<"/stores/[slug]">) {
   return (
-    <Suspense fallback={<div className="mx-auto min-h-screen max-w-5xl px-4 pt-10 text-muted sm:px-6">Yuklanmoqda…</div>}>
+    <Suspense fallback={<div className="shell min-h-screen pt-10 text-muted">Yuklanmoqda…</div>}>
       {params.then(({ slug }) => (
         <StoreContent slug={slug} />
       ))}
@@ -60,7 +60,7 @@ async function StoreContent({ slug }: { slug: string }) {
   if (store.origin) facts.push(["Tovarlar", store.origin]);
 
   return (
-    <article className="mx-auto max-w-5xl px-4 pt-6 sm:px-6 sm:pt-10">
+    <article className="shell pt-6 sm:pt-10">
       <Track type="store_view" store_id={store.id} />
       <Link href="/stores" className="text-sm font-medium text-muted hover:text-ink">
         Barcha do'konlar
