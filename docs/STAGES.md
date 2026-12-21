@@ -29,7 +29,7 @@ AI bu akkauntlarni ochmaydi, parol va tokenlarni ko'rmaydi (AGENTS.md: sirlar fa
 - [ ] Vercel'ga deploy, env o'zgaruvchilar, jonli URL
 
 **Definition of Done:**
-- [ ] Jonli URL da "nike" yoki "poyabzal" qidiruvi to'g'ri do'konlarni chiqaradi, kirillcha "найк" ham ishlaydi
+- [ ] Jonli URL da "nord" yoki "poyabzal" qidiruvi to'g'ri do'konlarni chiqaradi, kirillcha "норд" ham ishlaydi
 - [ ] Kartochka 360 px telefonda to'g'ri ko'rinadi
 - [ ] `events` jadvalida qidiruv va ko'rish hodisalari paydo bo'ladi
 - [ ] Testlar: search normallashtirish, events validatsiyasi — `npm test` yashil
@@ -81,7 +81,7 @@ AI bu akkauntlarni ochmaydi, parol va tokenlarni ko'rmaydi (AGENTS.md: sirlar fa
 - [ ] Testlar: handlerlar (qidiruv, aksiyalar) mock bilan
 
 **Definition of Done:**
-- [ ] Botda "nike" qidiruvi saytdagi bilan bir xil natija beradi
+- [ ] Botda "nord" qidiruvi saytdagi bilan bir xil natija beradi
 - [ ] Admin bazada aksiyani o'zgartirsa, bot darrov yangisini ko'rsatadi
 - [ ] Noto'g'ri secret bilan so'rov 401 oladi
 - [ ] VERSION = 0.4.0, CHANGELOG, tag, deploy

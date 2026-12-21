@@ -74,7 +74,7 @@ erDiagram
 | `settings` | `mall_name`, `address`, `hours`, `phone`, `telegram`, `instagram`, `map_url` | Bitta qator. Bosh sahifa va bot uchun |
 | `floors` | `id`, `level` (1–3), `name_uz`, `name_ru` | SVG fayl: `web/public/maps/floor-{level}.svg` |
 | `categories` | `id`, `slug`, `name_uz`, `name_ru`, `icon`, `sort` | Erkaklar, ayollar, bolalar kiyimi, poyabzal, kosmetika, ... |
-| `stores` | `id`, `slug` (unikal), `name`, `category_id`, `floor_id`, `unit_code` (SVG dagi `id`, unikal), `short_description_uz/ru`, `description_uz/ru`, `product_types` (text[]), `origin` (masalan "Turkiya"), `aliases` (text[], boshqa yozilishlar: "найк"), `logo_url`, `photos` (text[]), `phone`, `telegram`, `instagram`, `hours`, `is_temporarily_closed`, `search_text`, `updated_at` | `unit_code` xarita bilan bog'lovchi kalit |
+| `stores` | `id`, `slug` (unikal), `name`, `category_id`, `floor_id`, `unit_code` (SVG dagi `id`, unikal), `short_description_uz/ru`, `description_uz/ru`, `product_types` (text[]), `origin` (masalan "Turkiya"), `aliases` (text[], boshqa yozilishlar: "норд"), `logo_url`, `photos` (text[]), `phone`, `telegram`, `instagram`, `hours`, `is_temporarily_closed`, `search_text`, `updated_at` | `unit_code` xarita bilan bog'lovchi kalit |
 | `promotions` | `id`, `store_id` (null = savdo markazi aksiyasi), `title_uz/ru`, `description_uz/ru`, `conditions_uz/ru`, `image_url`, `starts_at`, `ends_at`, `is_published` | **Faol** = `is_published` va `now()` `starts_at`–`ends_at` orasida |
 | `events` | `id`, `type`, `source` (`web` / `bot`), `store_id`, `promotion_id`, `query`, `results_count`, `created_at` | Shaxsiy ma'lumot **yo'q** (IP, Telegram ID yozilmaydi) |
 | `admins` | `user_id` (Supabase Auth), `email`, `created_at` | Kim admin panelga kira oladi |
@@ -115,10 +115,10 @@ sequenceDiagram
   participant TG as Telegram
   participant B as /api/telegram (grammY)
   participant DB as Postgres
-  U->>TG: "Do'kon topish" → "nike"
+  U->>TG: "Do'kon topish" → "nord"
   TG->>B: POST update (X-Telegram-Bot-Api-Secret-Token)
   B->>B: secret tekshirish, rate limit
-  B->>DB: search(normalize("nike"))
+  B->>DB: search(normalize("nord"))
   B->>DB: events: search (source=bot)
   B-->>TG: kartochka + [Xaritada ko'rish] [Saytda ochish]
   TG-->>U: javob

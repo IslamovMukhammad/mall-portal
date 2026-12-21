@@ -136,7 +136,7 @@ Batafsil: [`ARCHITECTURE.md`](ARCHITECTURE.md), [`STAGES.md`](STAGES.md), [`deci
 
 | Talab | Qanday tekshiriladi |
 |---|---|
-| F2, F5 | "nike", "poyabzal" va kirillcha "найк" qidiruvi to'g'ri do'konlarni chiqaradi; natija xaritaga bog'langan |
+| F2, F5 | "nord", "poyabzal" va kirillcha "норд" qidiruvi to'g'ri do'konlarni chiqaradi; natija xaritaga bog'langan |
 | F4 | 30 do'konning har biri uchun "Xaritada ko'rish" to'g'ri qavat va zonani yoritadi (avtomatik test) |
 | F7 | Muddati o'tgan yoki boshlanmagan aksiya ko'rinmaydi (test) |
 | F8, F9 | Botdagi qidiruv natijasi saytdagi bilan bir xil; admin o'zgarishi botda darrov ko'rinadi |
