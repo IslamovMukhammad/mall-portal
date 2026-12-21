@@ -17,6 +17,21 @@ Source: <who asked>, <date> (<their words or the reason>)
 Then: git tag -a vX.Y.Z -m "Short description" && git push --tags
 -->
 
+## 2026-12-21 — Interactive floor map (0.2.0)
+Source: Stage 2 of docs/STAGES.md (TZ: "Interaktiv xarita", "noto'g'ri do'konni ko'rsatmaslik")
+
+### Added
+- Floor map `/map` for all 3 floors: store zones, lifts, escalators, toilets and entrances.
+- "Xaritada ko'rish" on every store page opens the map on the right floor with the store highlighted (`/map?store=slug`).
+- Tap a zone or pick a store from the floor's list to highlight it; the link is shareable.
+- Zoom and pan with buttons, mouse or fingers; on phones the map slides to the chosen store.
+- Map zones work with the keyboard and screen readers.
+- `map_open` analytics event.
+- "Xarita" in the main menu.
+
+### Fixed
+- A `NEXT_PUBLIC_SITE_URL` without `https://` now stops the build with a message that explains the fix, instead of "Invalid URL".
+
 ## 2026-12-21 — Store directory and store pages live (0.1.0)
 Source: Stage 1 of docs/STAGES.md (TZ: "Do'konlar katalogi", "Do'kon kartochkasi", "Analitika")
 

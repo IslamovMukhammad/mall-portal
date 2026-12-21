@@ -11,6 +11,11 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-21 — Floor plans are stored as data (unit code → rectangle) and drawn as SVG by React (supersedes the "one SVG file per floor" part of "Floor map: hand-drawn inline SVG")
+Why: each zone becomes a real focusable button with an aria-label (keyboard and screen-reader access), and a test can prove that all 30 seeded stores have a zone on their own floor and that zones do not overlap (tests/floorplan.test.ts, 4 cases). Static SVG files would need parsing for both.
+Rejected: SVG files in public/maps/ injected with dangerouslySetInnerHTML (no React handlers, harder to test); an <img> SVG (not interactive).
+Revisit when: real DWG/PDF plans arrive — convert them to the same unit-code → polygon data (rectangles become polygons).
+
 ## 2026-12-21 — Store search runs in TypeScript over a cached store list, not with pg_trgm (supersedes the pg_trgm part of "Database, auth and file storage: Supabase")
 Why: the mall has 30 demo stores (a real one has a few hundred). Filtering a cached list in memory takes well under a millisecond, and one normalize() function in web/src/lib/search.ts gives the website and the bot exactly the same results — tested in tests/search.test.ts (12 cases: apostrophe forms, Cyrillic, 2026 reform letters). Cross-script brand names ("найк" for Nike) are handled by a stores.aliases column.
 Rejected: pg_trgm in Postgres (the same normalisation would have to be written twice, in SQL and in TS); Supabase full-text search (no Uzbek dictionary).

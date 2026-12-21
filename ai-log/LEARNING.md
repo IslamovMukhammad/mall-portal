@@ -84,4 +84,12 @@
 - **Nega muhim:** `NEXT_PUBLIC_` qiymatlar build vaqtida kodga yoziladi — shuning uchun xato "ishlayotganda" emas, build paytida chiqadi. URL'da protokol (https://) bo'lmasa, u to'liq manzil emas, nisbiy yo'l deb qaraladi.
 - **Muqobil:** Kod protokolni o'zi qo'shib qo'yishi mumkin edi — lekin bu xatoni yashiradi; aniq xabar bilan yiqilish yaxshiroq ("fail loudly").
 - **Tekshiruv savoli:** Nega `NEXT_PUBLIC_SITE_URL` ni o'zgartirgandan keyin Redeploy kerak bo'ladi?
-- **Holat:** understood — dasturchi xatoni mustaqil topdi va tuzatdi
+- **Holat:** understood — dasturchi xatoni mustaqil topdi; tekshiruv savoliga javob: "NEXT_PUBLIC qiymatlar faqat build paytida kodga kiritiladi, runtime'da emas, shuning uchun redeploy kerak" (to'g'ri).
+
+## 2026-12-21 — Xarita: SVG'ni fayldan emas, ma'lumotdan chizish (data-driven SVG)
+- **Faza / stage:** 4, Stage 2
+- **Qaror / vaziyat:** Qavat rejasi `floorplan.ts` da "zona kodi → to'rtburchak" ro'yxati sifatida saqlanadi; React undan SVG chizadi. Har zona — `role="button"`, `tabIndex=0`, `aria-label` bor `<g>`.
+- **Nega:** (1) Klaviatura va ekran o'quvchi bilan ishlaydi. (2) Test seed'dagi 30 do'konning har biri o'z qavatida zonaga ega ekanini tekshira oladi — TZ'dagi "noto'g'ri do'konni ko'rsatmaslik". (3) Haqiqiy reja kelsa, faqat ma'lumot almashadi.
+- **Muqobil:** Inkscape'da chizilgan tayyor SVG fayl — dizayner uchun qulay, lekin interaktivlik va test uchun uni parse qilish kerak.
+- **Tekshiruv savoli:** Agar yangi do'kon bazaga `unit_code = '3-11'` bilan qo'shilsa, qaysi test yiqiladi va nega bu yaxshi?
+- **Holat:** needs review

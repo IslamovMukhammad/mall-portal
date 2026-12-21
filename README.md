@@ -2,7 +2,7 @@
 
 <p align="center">
   A website and Telegram bot that help shoppers in Tashkent find a store, see it on the floor map and catch current promotions before they visit.<br>
-  <sub>Version 0.1.0 · web + Telegram bot · Next.js · Supabase · grammY</sub>
+  <sub>Version 0.2.0 · web + Telegram bot · Next.js · Supabase · grammY</sub>
 </p>
 
 <p align="center"><a href="https://mall-portal-two.vercel.app"><b>Live demo</b></a> · <a href="#part-2-for-engineers">For engineers</a></p>
@@ -31,9 +31,14 @@ Type a store name or what you need ("krossovka", "atir") and the list narrows as
 
 A store page shows what the store sells, its floor and unit, opening hours, and a button to call before you go. Similar stores on the same page help when the first choice is closed.
 
+## See exactly where it is
+
+<img src="docs/readme/floor-map.png" alt="Floor map of floor 3 with Nord Sport highlighted in the floor colour and a list of the floor's stores beside it" width="100%">
+
+"Show on map" opens the right floor with the store lit up in that floor's colour. Lifts, escalators, toilets and entrances are marked. On a phone you can pinch and drag; the map slides to the store you picked. The list beside the map does the same job for keyboard and screen-reader users.
+
 ## Coming next (in build)
 
-- **Floor map** (0.2.0): an interactive map of 3 floors that highlights the store.
 - **Home page and promotions** (0.3.0).
 - **Telegram bot** (0.4.0): the same search and promotions inside Telegram.
 - **Admin panel and analytics reports** (0.5.0).
@@ -47,7 +52,7 @@ A store page shows what the store sells, its floor and unit, opening hours, and 
 - **Web app** (`web/`, Next.js 16, App Router): public pages, the analytics endpoint (`/api/events`) and the health check (`/api/health`). The admin panel (`/admin`) arrives in Stage 5.
 - **Telegram bot** (Stage 4, `web/src/bot`, grammY): will run as a webhook route (`/api/telegram`) in the same app.
 - **Database** (Supabase Postgres): stores, floors, categories, promotions and anonymous events. Row Level Security is on. Admin login uses Supabase Auth.
-- **Floor map** (Stage 2, `web/public/maps/floor-*.svg`): hand-drawn SVG. Each store zone's `id` will equal `stores.unit_code`.
+- **Floor map** (`web/src/lib/floorplan.ts`, `web/src/components/FloorMap.tsx`): floor plans stored as data (unit code → rectangle) and drawn as SVG; each zone is a button linked to `stores.unit_code`.
 
 Details: [Architecture](docs/ARCHITECTURE.md).
 

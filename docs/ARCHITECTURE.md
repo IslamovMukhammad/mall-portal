@@ -52,7 +52,7 @@ Shuning uchun TZ dagi "bot sayt bilan bir bazaga ulangan" talabi o'z-o'zidan baj
 | Auth | Supabase Auth (email + parol), faqat adminlar; `admins` jadvali bilan ruxsat | 2026-12-21 — database |
 | Rasmlar | Supabase Storage (`public` bucket), `next/image` | 2026-12-21 — database |
 | Telegram bot | grammY, webhook `/api/telegram` | 2026-12-21 — bot |
-| Xarita | O'zimiz chizgan inline SVG + `react-zoom-pan-pinch` | 2026-12-21 — map |
+| Xarita | Qavat rejasi ma'lumot sifatida (`floorplan.ts`), React SVG chizadi + `react-zoom-pan-pinch` | 2026-12-21 — map, floor plans as data |
 | Analitika | O'zimizning `events` jadvali + SQL hisobotlar | 2026-12-20 — analytics |
 | Rate limiting | `@upstash/ratelimit` + Upstash Redis | 2026-12-21 — stack |
 | Testlar | Vitest (mantiq), Playwright (1–2 ta asosiy ssenariy) | 2026-12-21 — tests |
@@ -72,7 +72,7 @@ erDiagram
 | Jadval | Asosiy ustunlar | Izoh |
 |---|---|---|
 | `settings` | `mall_name`, `address`, `hours`, `phone`, `telegram`, `instagram`, `map_url` | Bitta qator. Bosh sahifa va bot uchun |
-| `floors` | `id`, `level` (1–3), `name_uz`, `name_ru` | SVG fayl: `web/public/maps/floor-{level}.svg` |
+| `floors` | `id`, `level` (1–3), `name_uz`, `name_ru` | Qavat rejasi (zonalar): `web/src/lib/floorplan.ts` |
 | `categories` | `id`, `slug`, `name_uz`, `name_ru`, `icon`, `sort` | Erkaklar, ayollar, bolalar kiyimi, poyabzal, kosmetika, ... |
 | `stores` | `id`, `slug` (unikal), `name`, `category_id`, `floor_id`, `unit_code` (SVG dagi `id`, unikal), `short_description_uz/ru`, `description_uz/ru`, `product_types` (text[]), `origin` (masalan "Turkiya"), `aliases` (text[], boshqa yozilishlar: "норд"), `logo_url`, `photos` (text[]), `phone`, `telegram`, `instagram`, `hours`, `is_temporarily_closed`, `search_text`, `updated_at` | `unit_code` xarita bilan bog'lovchi kalit |
 | `promotions` | `id`, `store_id` (null = savdo markazi aksiyasi), `title_uz/ru`, `description_uz/ru`, `conditions_uz/ru`, `image_url`, `starts_at`, `ends_at`, `is_published` | **Faol** = `is_published` va `now()` `starts_at`–`ends_at` orasida |
@@ -171,8 +171,7 @@ mall-portal/
 │   │   │       └── health/route.ts
 │   │   ├── bot/                    # grammY bot: menyu, handlerlar, matnlar
 │   │   ├── components/             # UI, FloorMap, StoreCard, ...
-│   │   └── lib/                    # supabase clientlar, search.ts, events.ts, ratelimit.ts
-│   ├── public/maps/floor-1.svg … floor-3.svg
+│   │   └── lib/                    # supabase clientlar, search.ts, catalog.ts, events.ts, floorplan.ts, ratelimit.ts
 │   ├── supabase/
 │   │   ├── migrations/             # SQL sxema, RLS, indekslar
 │   │   └── seed.sql                # Infinity Mall demo ma'lumoti
