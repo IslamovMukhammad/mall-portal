@@ -8,5 +8,6 @@
 | Sana | Vosita / model | Faza | Vaqt (soat) | Tokenlar (in / out) | Narx ($) | Izoh |
 |---|---|---|---|---|---|---|
 | 2026-12-20 | Claude Code / claude-opus-5-5 | 1 | 7.3 (08:29–15:49, tanaffuslar bilan) | unknown | unknown | Brainstorm (matn + ovozli). Token va narx: `/cost` dan olinadi, dasturchidan so'raldi |
+| 2026-12-21 | Claude Code / claude-opus-5-5 (+ Gemini Deep Research, AI Pro obunasi) | 2–4 | 9.5 (02:01–11:33, tunda tanaffus bilan) | unknown | unknown | Research yakuni, planning, Stage 1 → 0.1.0 jonli. Token va narx: `/cost` dan, dasturchidan so'raldi |
 
-**Jami:** 7.3 soat · unknown token · $unknown
+**Jami:** 16.8 soat · unknown token · $unknown
