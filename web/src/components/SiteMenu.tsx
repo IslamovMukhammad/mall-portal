@@ -55,7 +55,7 @@ export function SiteMenu() {
       <button
         type="button"
         onClick={() => ref.current?.showModal()}
-        className="flex h-9 items-center gap-2 rounded-md px-2 font-medium hover:bg-mist"
+        className="flex h-10 items-center gap-2 rounded-full bg-[#2350a8] px-2.5 font-medium text-white transition-[filter] hover:brightness-110 sm:h-11 sm:px-5"
         aria-haspopup="dialog"
         aria-label="Menyu"
       >
@@ -68,7 +68,7 @@ export function SiteMenu() {
         onClick={(e) => {
           if (e.target === ref.current) ref.current?.close(); // click on the backdrop
         }}
-        className="site-menu m-0 ml-auto h-dvh max-h-none w-full max-w-md bg-paper p-0 text-ink backdrop:bg-ink/40 backdrop:backdrop-blur-sm"
+        className="site-menu m-0 mr-auto h-dvh max-h-none w-full max-w-md bg-paper p-0 text-ink backdrop:bg-ink/40 backdrop:backdrop-blur-sm"
       >
         <div className="flex h-full flex-col overflow-y-auto p-6 sm:p-8">
           <div className="flex items-center justify-between">

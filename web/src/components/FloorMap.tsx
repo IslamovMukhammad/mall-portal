@@ -144,46 +144,31 @@ export function FloorMap({
   }, []);
 
   const zoomBtn =
-    "flex h-10 w-10 items-center justify-center rounded-lg border border-line bg-paper text-lg font-medium hover:border-ink";
-  const chip = "inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-3.5 py-1.5 text-sm font-medium";
+    "flex h-10 w-10 items-center justify-center rounded-lg border border-line bg-paper text-lg font-medium shadow-sm hover:border-ink";
   const anyFocus = Boolean(selected || category);
 
   return (
     <div className="grid gap-6 lg:grid-cols-[1fr_17rem]">
       <div className="min-w-0">
         {/* X2: highlight every store of a category, on every floor */}
-        <nav aria-label="Toifa bo'yicha belgilash" className="-mx-4 overflow-x-auto px-4 sm:mx-0 sm:px-0">
-          <ul className="flex gap-2 pb-1 sm:flex-wrap">
-            <li>
-              <button
-                type="button"
-                onClick={() => chooseCategory(undefined)}
-                aria-pressed={!category}
-                className={`${chip} ${!category ? "border-ink bg-ink text-on-ink" : "border-line hover:border-ink"}`}
-              >
-                Hammasi
-              </button>
-            </li>
-            {categories.map((c) => {
-              const active = c.slug === category;
-              return (
-                <li key={c.slug}>
-                  <button
-                    type="button"
-                    onClick={() => chooseCategory(active ? undefined : c.slug)}
-                    aria-pressed={active}
-                    className={`${chip} ${active ? "border-ink bg-ink text-on-ink" : "border-line hover:border-ink"}`}
-                  >
-                    <span aria-hidden>{c.icon}</span>
-                    {c.name}
-                  </button>
-                </li>
-              );
-            })}
-          </ul>
-        </nav>
-
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
+        {/* One toolbar row (TCM-style): category picker on the left, floors on the right.
+            The zoom buttons live on the map itself, so nothing above the map wraps or scrolls. */}
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <label className="block">
+            <span className="sr-only">Toifa bo&apos;yicha belgilash</span>
+          <select
+              value={category ?? ""}
+              onChange={(e) => chooseCategory(e.target.value || undefined)}
+              className="w-full appearance-none sm:w-72 rounded-xl border border-line bg-paper bg-[url('data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%2218%22%20height=%2218%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%20stroke=%22%238892a6%22%20stroke-width=%222%22%3E%3Cpath%20d=%22m6%209%206%206%206-6%22/%3E%3C/svg%3E')] bg-[length:18px] bg-[right_1rem_center] bg-no-repeat px-4 py-3 pr-10 font-medium"
+            >
+              <option value="">Barcha toifalar</option>
+              {categories.map((c) => (
+                <option key={c.slug} value={c.slug}>
+                  {c.icon} {c.name}
+                </option>
+              ))}
+            </select>
+          </label>
           <div role="group" aria-label="Qavatni tanlash" className="flex flex-wrap gap-2">
             {FLOOR_PLANS.map((p) => {
               const active = p.level === level;
@@ -203,17 +188,6 @@ export function FloorMap({
                 </button>
               );
             })}
-          </div>
-          <div className="flex gap-2">
-            <button type="button" className={zoomBtn} aria-label="Yaqinlashtirish" onClick={() => zoomRef.current?.zoomIn()}>
-              +
-            </button>
-            <button type="button" className={zoomBtn} aria-label="Uzoqlashtirish" onClick={() => zoomRef.current?.zoomOut()}>
-              −
-            </button>
-            <button type="button" className={`${zoomBtn} w-auto px-3 text-sm`} onClick={() => zoomRef.current?.resetTransform()}>
-              Butun qavat
-            </button>
           </div>
         </div>
 
@@ -262,6 +236,19 @@ export function FloorMap({
               </svg>
             </TransformComponent>
           </TransformWrapper>
+          <div className="absolute bottom-3 right-3 flex flex-col gap-2">
+            <button type="button" className={zoomBtn} aria-label="Yaqinlashtirish" onClick={() => zoomRef.current?.zoomIn()}>
+              +
+            </button>
+            <button type="button" className={zoomBtn} aria-label="Uzoqlashtirish" onClick={() => zoomRef.current?.zoomOut()}>
+              −
+            </button>
+            <button type="button" className={zoomBtn} aria-label="Butun qavat" title="Butun qavat" onClick={() => zoomRef.current?.resetTransform()}>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden>
+                <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" />
+              </svg>
+            </button>
+          </div>
         </div>
 
         <Legend level={level} hasEmpty={plan.units.some((u) => !byUnit.has(u.code))} kinds={plan.amenities.map((a) => a.kind)} />

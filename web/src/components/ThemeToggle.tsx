@@ -46,7 +46,7 @@ export function ThemeToggle() {
       onClick={toggle}
       aria-label={`Tema: ${LABEL[current]}. O'zgartirish uchun bosing`}
       title={`Tema: ${LABEL[current]}`}
-      className="flex h-9 w-9 items-center justify-center rounded-md text-ink hover:bg-mist"
+      className="flex h-10 w-10 items-center justify-center rounded-full text-ink ring-1 ring-line hover:bg-mist sm:h-11 sm:w-11"
     >
       <Icon choice={choice} />
     </button>
