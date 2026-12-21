@@ -1,10 +1,10 @@
 ## Now
-Phase 4 (Build). 0.7.0 is live (pushed 2026-12-21); 0.7.1 fixes the design-review findings (icons, store cards, motion) and is committed, not pushed yet.
-Next: push 0.7.1 after the developer looks, then Stage 8 — admin, roles, reports (0.8.0).
+Phase 4, Stage 8 (admin, 0.8.0). Step 1 done: /admin login, 4 roles, proxy, rate limit (committed, not pushed).
+Waiting on the developer: run migration 0002, turn off public sign-up, create the first superadmin (docs/DEPLOY.md "Admin panel"). Next: stores and promotions CRUD.
 
 ## Open
 - [ ] Test the dev bot locally (npm --prefix web run bot:dev) by hand
-- [ ] Push v0.7.1 and check the live site (/api/health shows 0.7.1)
+- [ ] Developer: run 0002_admin_roles.sql, disable sign-up, create the first superadmin
 - [ ] Stage 8: admin login, roles, CRUD, analytics reports, CSV/Excel export (0.8.0)
 
 ## Phases
