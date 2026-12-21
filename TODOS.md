@@ -1,10 +1,11 @@
 ## Now
-Stage 5 released as 0.5.0: @infinity_mall_app answers live (developer tested). Dev bot (local polling) not yet tested by hand.
-Now: deep study of Tashkent City Mall (desktop + mobile) → parking, directions, about, leasing, contacts, careers, images (docs/brainstorm/05).
+Phase 4 (Build). 0.6.0 visitor pages done (parking, directions, about, leasing, contacts, careers, new header/footer, home hero); not yet pushed or deployed.
+Next: push + deploy 0.6.0 after the developer's OK, then Stage 7 — admin, roles, reports (0.7.0).
 
 ## Open
 - [ ] Test the dev bot locally (npm --prefix web run bot:dev) by hand
-- [ ] Study Tashkent City Mall desktop + mobile; write the teardown and the new-pages plan
+- [ ] Push v0.6.0 and check the live site (/api/health shows 0.6.0)
+- [ ] Stage 7: admin login, roles, CRUD, analytics reports, CSV/Excel export (0.7.0)
 
 ## Phases
 - [ ] 4. Build: stage by stage, VERSION + CHANGELOG + git tag per stage
@@ -12,6 +13,8 @@ Now: deep study of Tashkent City Mall (desktop + mobile) → parking, directions
 - [ ] 6. Reflect: PORTFOLIO.md, ai-log/PROGRESS.md
 
 ## Done
+- [x] Stage 6: visitor pages — parking, how to get here, about, leasing, contacts, careers; header/footer 2.0; home hero; 7 photos (0.6.0)
+- [x] Tashkent City Mall teardown (desktop + mobile) and new-pages plan (0.6.0)
 - [x] Stage 5: Telegram bot live, webhook with secret, two bots, setup guide (0.5.0)
 - [x] Developer: Vercel NEXT_PUBLIC_SITE_URL fixed to mall-portal-two (0.4.0)
 - [x] Stage 4: dark theme (Auto/Light/Dark), clearer map X1–X7, mobile header (0.4.0)

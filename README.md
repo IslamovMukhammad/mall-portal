@@ -2,7 +2,7 @@
 
 <p align="center">
   A website and Telegram bot that help shoppers in Tashkent find a store, see it on the floor map and catch current promotions before they visit.<br>
-  <sub>Version 0.5.0 · web + Telegram bot · Next.js · Supabase · grammY</sub>
+  <sub>Version 0.6.0 · web + Telegram bot · Next.js · Supabase · grammY</sub>
 </p>
 
 <p align="center"><a href="https://mall-portal-two.vercel.app"><b>Live demo</b></a> · <a href="#part-2-for-engineers">For engineers</a></p>
@@ -21,9 +21,9 @@ Infinity Mall Portal gives the mall one digital front door: a fast, mobile-first
 
 ## The mall's front door, on the phone
 
-<img src="docs/readme/home.png" alt="Home page with a search box, category chips, a board of three coloured floor bands and the current promotions" width="100%">
+<img src="docs/readme/home.png" alt="Home page: a photo of the mall at dusk with the search box on top, category chips, shortcuts to parking, directions and the Telegram bot, and photos of the atrium, food court terrace and kids' zone" width="100%">
 
-The home page answers the three questions people ask before a visit: is there a store for what I need, which floor is it on, and is there a discount right now. The floor board works like the sign at the mall entrance; each band opens that floor's stores or map.
+The home page answers the questions people ask before a visit: is there a store for what I need, which floor is it on, is there a discount right now, and how do I get there. A line above the header rotates the opening hours, parking, the bot and the info desk. Further down, the floor board works like the sign at the mall entrance; each band opens that floor's stores or map.
 
 ## Find a store in two taps
 
@@ -47,6 +47,12 @@ Pick a category and every matching store lights up; the floor buttons say how ma
 
 The whole site has a dark theme. It follows the phone's setting, and the switch in the header lets a visitor choose for themselves.
 
+## Plan the visit: parking, directions, the mall
+
+<img src="docs/readme/parking.png" alt="Parking page: 600 spaces on two levels, a tariff table for weekdays and weekends, a 'how much will I pay' calculator showing 10 000 so'm for 3 hours, and a plan of zones A, B and C in the floor colours" width="100%">
+
+The parking page says how many spaces there are, what the first hours cost on a weekday or a weekend, and works out the price for the hours you plan to stay. Its zones use the same three colours as the floors, and "Mashinamni shu yerga qo'ydim" remembers the zone on your phone so you find the car later. "Qanday borish" shows the metro, bus stop, taxi drop-off and car park entrance on a simple map. "Biz haqimizda", "Ijara", "Kontaktlar" and "Karyera" give the mall in numbers, shop sizes per floor, every department's contact and a place for job openings.
+
 ## Never miss a running promotion
 
 Every promotion names its store, its floor and its last day ("31-dekabrgacha"), with a button to the store on the map. Ended promotions disappear by themselves: the database only returns the ones running now.
@@ -57,7 +63,8 @@ The same search and promotions live in the Telegram bot [@infinity_mall_app](htt
 
 ## Coming next (in build)
 
-- **Admin panel and analytics reports** (0.5.0).
+- **Admin panel, roles and analytics reports with CSV/Excel export** (0.7.0).
+- **Tenant profiles, coupons and sales demo** (0.8.0), **Wi-Fi monitor simulation** (0.9.0).
 
 ---
 
@@ -65,10 +72,11 @@ The same search and promotions live in the Telegram bot [@infinity_mall_app](htt
 
 ## How it fits together
 
-- **Web app** (`web/`, Next.js 16, App Router): public pages, the analytics endpoint (`/api/events`) and the health check (`/api/health`). The admin panel (`/admin`) arrives in Stage 5.
-- **Telegram bot** (Stage 4, `web/src/bot`, grammY): will run as a webhook route (`/api/telegram`) in the same app.
+- **Web app** (`web/`, Next.js 16, App Router): public pages, the analytics endpoint (`/api/events`) and the health check (`/api/health`). The admin panel (`/admin`) arrives in Stage 7.
+- **Telegram bot** (`web/src/bot`, grammY): runs as a webhook route (`/api/telegram`) in the same app, protected by a secret header.
 - **Database** (Supabase Postgres): stores, floors, categories, promotions and anonymous events. Row Level Security is on. Admin login uses Supabase Auth.
 - **Floor map** (`web/src/lib/floorplan.ts`, `web/src/components/FloorMap.tsx`): floor plans stored as data (unit code → rectangle) and drawn as SVG; each zone is a button linked to `stores.unit_code`.
+- **Mall facts** (`web/src/lib/mall.ts`): shop areas are computed from the floor plan, so the about and leasing pages can't disagree with the map; parking tariffs and the price calculator live here too, with tests.
 
 Details: [Architecture](docs/ARCHITECTURE.md).
 

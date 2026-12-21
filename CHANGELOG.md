@@ -17,6 +17,25 @@ Source: <who asked>, <date> (<their words or the reason>)
 Then: git tag -a vX.Y.Z -m "Short description" && git push --tags
 -->
 
+## 2026-12-21 — Pages for visitors: parking, directions, about, leasing (0.6.0)
+Source: developer, 2026-12-21 ("parkovka xizmati… как добраться bo'lsin va karyerani shunchaki yozib qo'y… Infinity Mall haqida… to'liq ma'lumot bo'lishi kerak"), after a teardown of tcmall.uz
+
+### Added
+- Parking page: 600 spaces on two underground levels, weekday and weekend tariffs, a "Qancha to'layman?" calculator and a colour-zone plan where a visitor marks "Mashinamni shu yerga qo'ydim" (kept on the phone only).
+- "Qanday borish" page: a schematic map of the area (metro, bus, taxi, car park entrance, bikes), transport cards, address and hours.
+- "Biz haqimizda" page: the mall in numbers (floors, stores, 8 640 m² of shop space, parking), floor colours, services and photos.
+- Leasing page: shop space per floor with unit sizes computed from the floor plan, and the leasing contact.
+- Contacts page with six departments and the Telegram bot; Careers page that says there are no open jobs yet and takes a CV by e-mail.
+- Header with a rotating info line (hours, parking, bot, info desk), parking and directions shortcuts, and a full menu with every page.
+- Dark footer with all sections, contacts, social links and payment methods.
+- Home page opens with a photo of the mall and the search on top of it, shortcuts to parking, directions and the bot, and photos of the atrium, food court terrace and kids' zone.
+- Floor map: info desk, ATM, baby room, prayer room, kids' zone and food court are drawn with their own icons; on wide screens a selected store shows a card on the map itself.
+- Seven generated photos of the invented mall (exterior, atrium, parking, food court, lobby, empty shop, kids' zone).
+
+### Fixed
+- On phones the selected store's card under the map no longer squeezes its text into a narrow column.
+- The menu button has a name for screen readers on phones, and the current page in the menu is marked by weight and background, not by colour alone.
+
 ## 2026-12-21 — Telegram bot (0.5.0)
 Source: Stage 5 of docs/STAGES.md (TZ: "Telegram bot — sayt bilan bir bazaga ulangan")
 

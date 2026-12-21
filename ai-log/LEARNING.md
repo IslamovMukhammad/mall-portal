@@ -14,6 +14,22 @@
 - **Holat:** needs review | understood
 -->
 
+## 2026-12-21 — Grid ichidagi jadval nega butun sahifani kengaytirib yubordi (min-width: auto)
+- **Faza / stage:** 4 (Stage 6, 0.6.0)
+- **Qaror / vaziyat:** /parking 360 px telefonda 436 px kenglikka chiqdi. Jadval `overflow-x-auto` ichida edi, lekin u o'zi grid elementi ichida turgan. Grid va flex elementlari sukut bo'yicha `min-width: auto`, ya'ni ichidagi eng keng narsadan torayolmaydi. `min-w-0` qo'shildi.
+- **Nega:** `min-w-0` grid ustuniga "kerak bo'lsa tora, ichidagini o'zi skroll qilsin" deydi. Shunda jadval o'z qutisida skroll bo'ladi, sahifa esa yon tomonga siljimaydi.
+- **Muqobil:** jadvalni telefonda kartalarga aylantirish (ko'proq kod) yoki `overflow-x: hidden` (muammoni yashiradi, kontentni kesadi).
+- **Tekshiruv savoli:** Nega `overflow-x-auto` bitta o'zi yetmadi?
+- **Holat:** needs review
+
+## 2026-12-21 — Faqat ikonkali tugma va ekran o'quvchi (aria-label)
+- **Faza / stage:** 4 (Stage 6, 0.6.0)
+- **Qaror / vaziyat:** Telefonda "Menyu" yozuvi yashirilgan, faqat ☰ ikonka qolgan edi. Lighthouse "button-name" xatosini topdi. Tugmaga `aria-label="Menyu"` berildi. Menyudagi joriy sahifa endi faqat rang bilan emas, fon va qalin shrift bilan ham belgilanadi (qorong'i temada ko'k rang kontrasti 3.6:1 edi).
+- **Nega:** Ko'rmaydigan foydalanuvchi uchun nomsiz tugma shunchaki "button" bo'lib eshitiladi. Rangni ajrata olmaydigan odam faqat rang bilan berilgan ma'noni ko'rmaydi.
+- **Muqobil:** yozuvni har doim ko'rsatish (telefonda joy yetmaydi).
+- **Tekshiruv savoli:** `aria-label` qachon kerak, qachon ortiqcha?
+- **Holat:** needs review
+
 ## 2026-12-20 — Hajmni boshqarish: "hammasi chala" emas, "qismlari ishlaydigan" (vertical slice)
 - **Faza / stage:** 1 (Brainstorm)
 - **Qaror / vaziyat:** TZ 8–13 haftalik, bizda 7 kun. Barcha modullarni parallel boshlamasdan, har kuni bitta modulni boshidan oxirigacha (baza → sahifa → deploy) tugatamiz; bo'sh saytni birinchi build kunida deploy qilamiz.

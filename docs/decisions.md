@@ -11,6 +11,11 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-21 — On phones the selected store is shown in a card under the map, not in a popover on it
+Why: at 360 px the map is zoomed to 1.6× on select, and a 290-unit SVG popover ran past the right edge with its close button off-screen; the card under the map already existed and reads at full width.
+Rejected: zooming out to fit store + popover (the store becomes too small to tap); a bottom sheet (more code and focus handling for the same information).
+Revisit when: user testing shows people miss the card under the map.
+
 ## 2026-12-21 — Visitor pages release 0.6.0 (about, parking, how to get here, contacts, careers, leasing, new header/footer, map popover); admin moves to 0.7.0, tenants/coupons to 0.8.0, Wi-Fi to 0.9.0
 Why: developer's request after comparing with Tashkent City Mall (docs/research/tcmall-teardown-2026-12-21.md): the site looked too simple next to real malls. Visitor-facing gaps (parking, directions, about, contacts) are cheaper and more visible than admin work, and the bot's links already lead here.
 Rejected: copying TCM's look (cream, copper, serif) — we keep our own wayfinding identity and take only the solutions.
