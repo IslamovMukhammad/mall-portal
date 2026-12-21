@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Onest, Unbounded } from "next/font/google";
 import "./globals.css";
+import { siteUrl } from "@/lib/site-url";
 
 const onest = Onest({ variable: "--font-onest", subsets: ["latin", "latin-ext", "cyrillic"] });
 const unbounded = Unbounded({
@@ -10,7 +11,7 @@ const unbounded = Unbounded({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
+  metadataBase: siteUrl(),
   title: { default: "Infinity Mall — do'konlar, xarita, aksiyalar", template: "%s · Infinity Mall" },
   description:
     "Infinity Mall (demo): kerakli do'konni toping, qaysi qavatda ekanini ko'ring va aksiyalardan xabardor bo'ling.",

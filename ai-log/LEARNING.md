@@ -77,3 +77,11 @@
 - **Muqobil:** Oddiy `fetch` — sahifa almashganda so'rov uzilib qolishi mumkin.
 - **Tekshiruv savoli:** `server-only` importi bo'lmasa, qanday xato yashirin qolishi mumkin edi?
 - **Holat:** needs review
+
+## 2026-12-21 — Deploy xatosini topish: GitHub ❌ → Vercel build log → sabab
+- **Faza / stage:** 4, Stage 1 (dasturchi o'zi topdi)
+- **Qaror / vaziyat:** Vercel build `NEXT_PUBLIC_SITE_URL` da `https://` yo'qligi uchun yiqildi: `new URL("mall-portal-two.vercel.app")` — "Invalid URL". Dasturchi GitHub'dagi commit yonidagi ❌ dan Vercel log'iga o'tib, sababni o'zi topdi va tuzatdi.
+- **Nega muhim:** `NEXT_PUBLIC_` qiymatlar build vaqtida kodga yoziladi — shuning uchun xato "ishlayotganda" emas, build paytida chiqadi. URL'da protokol (https://) bo'lmasa, u to'liq manzil emas, nisbiy yo'l deb qaraladi.
+- **Muqobil:** Kod protokolni o'zi qo'shib qo'yishi mumkin edi — lekin bu xatoni yashiradi; aniq xabar bilan yiqilish yaxshiroq ("fail loudly").
+- **Tekshiruv savoli:** Nega `NEXT_PUBLIC_SITE_URL` ni o'zgartirgandan keyin Redeploy kerak bo'ladi?
+- **Holat:** understood — dasturchi xatoni mustaqil topdi va tuzatdi
