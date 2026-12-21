@@ -2,10 +2,10 @@
 
 <p align="center">
   A website and Telegram bot that help shoppers in Tashkent find a store, see it on the floor map and catch current promotions before they visit.<br>
-  <sub>Version 0.0.0 · web + Telegram bot · Next.js · Supabase · grammY</sub>
+  <sub>Version 0.1.0 · web + Telegram bot · Next.js · Supabase · grammY</sub>
 </p>
 
-<p align="center"><b>Status: planning done, build starts 2026-12-21 · live demo by 2026-12-27</b> · <a href="#part-2-for-engineers">For engineers</a></p>
+<p align="center"><a href="https://mall-portal-two.vercel.app"><b>Live demo</b></a> · <a href="#part-2-for-engineers">For engineers</a></p>
 
 > **Demo project.** "Infinity Mall" is an invented name. The idea comes from a real brief by a Tashkent shopping mall. Its 3 floors, 30 stores and promotions are demo data.
 
@@ -19,16 +19,24 @@ A shopper in Tashkent who wants shoes, cosmetics or a kids' clothing store can't
 
 Infinity Mall Portal gives the mall one digital front door: a fast, mobile-first website and a Telegram bot. Both read from the same database. Marketing staff update stores and promotions in one admin panel, and management sees what shoppers search for.
 
-## What it will do (MVP, in build)
+## Find a store in two taps
 
-- **Find a store in 2–3 taps:** search by name or product, filter by category and floor. Uzbek Latin and Cyrillic spellings both work.
-- **See it on the floor map:** an interactive map of 3 floors that switches to the right floor and highlights the store.
-- **Store page:** what the store sells, photos, opening hours, and one tap to call or open the store's Telegram.
-- **Promotions:** current offers with their store and dates. Expired offers disappear on their own.
-- **Telegram bot:** the same search, promotions, address and hours inside Telegram, with "Show on map" buttons.
-- **Admin and analytics:** staff manage stores and promotions. Day/week/month reports show searches (including searches with no results), store views and contact clicks.
+<img src="docs/readme/stores-search.png" alt="Store directory with the search 'krossovka' showing three stores, each with a coloured floor-and-unit plate" width="100%">
 
-Screenshots will be added when the first screens ship (Stage 1, version 0.1.0).
+Type a store name or what you need ("krossovka", "atir") and the list narrows as you type. Each store carries its unit code on a plate in its floor's colour, like the signs in the corridor. Uzbek Latin, Cyrillic and every apostrophe form work, so "норд" finds Nord Sport. Filters narrow by floor, category or "has a promotion".
+
+## Know where it is and what it sells before you go
+
+<img src="docs/readme/store-page.png" alt="Nord Sport store page with products, floor 3 unit 3-04, opening hours and a call button" width="100%">
+
+A store page shows what the store sells, its floor and unit, opening hours, and a button to call before you go. Similar stores on the same page help when the first choice is closed.
+
+## Coming next (in build)
+
+- **Floor map** (0.2.0): an interactive map of 3 floors that highlights the store.
+- **Home page and promotions** (0.3.0).
+- **Telegram bot** (0.4.0): the same search and promotions inside Telegram.
+- **Admin panel and analytics reports** (0.5.0).
 
 ---
 
@@ -36,23 +44,27 @@ Screenshots will be added when the first screens ship (Stage 1, version 0.1.0).
 
 ## How it fits together
 
-- **Web app** (`web/`, Next.js 16, App Router): public pages, admin panel (`/admin`), the analytics endpoint (`/api/events`) and the health check (`/api/health`).
-- **Telegram bot** (`web/src/bot`, grammY): runs as a webhook route (`/api/telegram`) in the same app.
+- **Web app** (`web/`, Next.js 16, App Router): public pages, the analytics endpoint (`/api/events`) and the health check (`/api/health`). The admin panel (`/admin`) arrives in Stage 5.
+- **Telegram bot** (Stage 4, `web/src/bot`, grammY): will run as a webhook route (`/api/telegram`) in the same app.
 - **Database** (Supabase Postgres): stores, floors, categories, promotions and anonymous events. Row Level Security is on. Admin login uses Supabase Auth.
-- **Floor map** (`web/public/maps/floor-*.svg`): hand-drawn SVG. Each store zone's `id` equals `stores.unit_code`.
+- **Floor map** (Stage 2, `web/public/maps/floor-*.svg`): hand-drawn SVG. Each store zone's `id` will equal `stores.unit_code`.
 
 Details: [Architecture](docs/ARCHITECTURE.md).
 
 ## Run it locally
 
-Coming in Stage 1 (0.1.0). The app does not exist yet. The steps will be:
+You need Node.js 22+ and a free [Supabase](https://supabase.com) project.
+
+1. In the Supabase SQL editor, run `web/supabase/migrations/0001_init.sql`, then `web/supabase/seed.sql`.
+2. Then:
 
 ```bash
 git clone https://github.com/IslamovMukhammad/mall-portal.git
 cd mall-portal/web
-cp .env.example .env.local   # fill in your own Supabase and Telegram values
+cp .env.example .env.local   # fill in your Supabase URL, publishable key and secret key
 npm install
-npm run dev
+npm run dev                  # http://localhost:3000
+npm test                     # unit tests
 ```
 
 ## Deploy
