@@ -1,6 +1,6 @@
 ## Now
 Scope grew (decisions.md 2026-12-21): Stage 4 UI refresh 0.4.0 → bot 0.5.0 → admin core 0.6.0 → tenants/coupons/sales 0.7.0 → Wi-Fi monitor 0.8.0 → ship 1.0.0 on 2026-12-26.
-Now: Stage 4 — dark theme and a clearer floor map (docs/brainstorm/03).
+Now: Stage 4 — dark theme and a clearer floor map. No planned cuts; checkpoint with the developer on 2026-12-25.
 
 ## Open
 - [ ] Developer: fix Vercel NEXT_PUBLIC_SITE_URL to https://mall-portal-two.vercel.app (now points to someone else's mall-portal.vercel.app in sitemap, robots and og:image) and redeploy

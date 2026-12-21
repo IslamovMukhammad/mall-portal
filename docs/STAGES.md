@@ -3,7 +3,7 @@
 > Faza 3 da tuzildi (2026-12-21). Muddat: **2026-12-27**. Har bosqich 1 kunlik ish.
 > Har bosqich oxirida: ishlashini tekshirish, testlar, VERSION + CHANGELOG, `python3 scripts/docs_check.py`, `git tag`, deploy.
 > **2026-12-21 yangilandi** (`decisions.md`: "Scope grows"): admin panel, ijarachilar, kuponlar, Wi-Fi monitori qo'shildi; bosqichlar 4–8 qayta raqamlandi.
-> Kech qolsak, qisqartirish tartibi: (1) captive portal demo → (2) savdo demo → (3) 2FA → (4) Wi-Fi monitorning tafsilotlari. Sayt, bot, admin yadrosi va ship qisqarmaydi.
+> **Qisqartirish yo'q** (dasturchi qarori, 2026-12-21): hamma bosqich to'liq va professional darajada. 1–2 kun qolganda (25-dek) holatni birga baholaymiz.
 
 ## Boshlashdan oldin — dasturchi o'zi qiladi
 - [ ] Vercel akkaunti (GitHub bilan) — 21-dek ertalab

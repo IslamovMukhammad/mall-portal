@@ -11,6 +11,11 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-21 — No planned cuts: the full ~8-day scope stays, deadline 2026-12-27, checkpoint when 1–2 days are left (supersedes the "cut in this order" part of "Scope grows")
+Why: developer's decision — everything must work fully, smoothly and at a professional level; progress will decide, not a cut list made in advance.
+Rejected: a fixed cut order now (developer wants to see the real pace first).
+Revisit when: 2026-12-25, or as soon as 2 days remain — developer and AI review what is done, what is left and what quality bar each part meets.
+
 ## 2026-12-21 — Scope grows: full UI refresh, tenants and tiers, coupons via the bot, sales demo, Wi-Fi/network monitor and captive-portal demo, all before 2026-12-27
 Why: developer's decision after the admin-panel brainstorm (docs/brainstorm/04). The TZ already asks for roles, analytics, KPIs and separate footfall measurement; Wi-Fi is that measurement. Real Wi-Fi controllers, SMS and POS are not available, so those parts use simulated data, clearly labelled on screen, behind an adapter that a real API can replace. The estimate is ~8 days of work for 6 days; stages 1–3 finished two days early.
 Rejected: keeping the original MVP (developer wants a stronger admin); building real integrations now (no hardware, no SMS provider, legal review needed).
