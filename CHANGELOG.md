@@ -17,6 +17,20 @@ Source: <who asked>, <date> (<their words or the reason>)
 Then: git tag -a vX.Y.Z -m "Short description" && git push --tags
 -->
 
+## 2026-12-21 — Telegram bot (0.5.0)
+Source: Stage 5 of docs/STAGES.md (TZ: "Telegram bot — sayt bilan bir bazaga ulangan")
+
+### Added
+- Telegram bot @infinity_mall_app on the same database as the website: menu for finding a store, promotions, categories, floor map, address and hours, contact.
+- Typing any word searches stores exactly like the website (Latin and Cyrillic, "норд" finds Nord Sport); one match opens the store card, several show a list.
+- Store cards have "Xaritada ko'rish" and "Saytda ochish" buttons; `t.me/infinity_mall_app?start=store_<slug>` opens a store directly.
+- The bot reads the database without a cache, so changes show up at once.
+- Bot searches and store views appear in analytics with source "bot"; no Telegram user id is stored.
+- Setup guide for the bot, Upstash and Vercel in docs/DEPLOY.md.
+
+### Changed
+- Requests to the bot's webhook without the right secret are refused (401) before any call to Telegram.
+
 ## 2026-12-21 — Dark theme and a clearer floor map (0.4.0)
 Source: developer's proposal, 2026-12-21 (docs/brainstorm/03: "temный tema... xaritani tushunadigan va ajrata oladigan qilib")
 

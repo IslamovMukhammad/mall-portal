@@ -2,7 +2,7 @@
 
 <p align="center">
   A website and Telegram bot that help shoppers in Tashkent find a store, see it on the floor map and catch current promotions before they visit.<br>
-  <sub>Version 0.4.0 · web + Telegram bot · Next.js · Supabase · grammY</sub>
+  <sub>Version 0.5.0 · web + Telegram bot · Next.js · Supabase · grammY</sub>
 </p>
 
 <p align="center"><a href="https://mall-portal-two.vercel.app"><b>Live demo</b></a> · <a href="#part-2-for-engineers">For engineers</a></p>
@@ -51,9 +51,12 @@ The whole site has a dark theme. It follows the phone's setting, and the switch 
 
 Every promotion names its store, its floor and its last day ("31-dekabrgacha"), with a button to the store on the map. Ended promotions disappear by themselves: the database only returns the ones running now.
 
+## Ask in Telegram
+
+The same search and promotions live in the Telegram bot [@infinity_mall_app](https://t.me/infinity_mall_app). Type "krossovka" or "норд" and the bot answers with the store card and buttons that open the store on the website's floor map. The bot and the website read the same database.
+
 ## Coming next (in build)
 
-- **Telegram bot** (0.4.0): the same search and promotions inside Telegram.
 - **Admin panel and analytics reports** (0.5.0).
 
 ---

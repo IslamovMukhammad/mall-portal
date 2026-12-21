@@ -83,7 +83,7 @@ AI bu akkauntlarni ochmaydi, parol va tokenlarni ko'rmaydi (AGENTS.md: sirlar fa
 - [ ] Ikkala temada Lighthouse Accessibility 100, Performance ≥ 80
 - [ ] 360 px va desktop'da tekshirildi; VERSION = 0.4.0, CHANGELOG, tag, deploy
 
-## Stage 5 — Telegram bot · 0.5.0 · 22–23-dek
+## Stage 5 — Telegram bot · 0.5.0 · ✅ 21-dek
 **Maqsad:** sayt bilan bitta bazadan ishlaydigan bot (kupon olish Stage 7 da qo'shiladi).
 
 **Vazifalar:**

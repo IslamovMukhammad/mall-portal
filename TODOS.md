@@ -1,10 +1,10 @@
 ## Now
-Stage 5 bot code done and tested (86 tests); waiting for the developer to enter all keys at once (docs/DEPLOY.md, "Telegram bot").
-Then: set webhook, test the live bot, release 0.5.0. Checkpoint 2026-12-25.
+Stage 5 released as 0.5.0: @infinity_mall_app answers live (developer tested). Dev bot (local polling) not yet tested by hand.
+Now: deep study of Tashkent City Mall (desktop + mobile) → parking, directions, about, leasing, contacts, careers, images (docs/brainstorm/05).
 
 ## Open
-- [ ] Developer: two bots in BotFather (prod + dev); Upstash Redis; fill web/.env.local, web/.env.production.local and Vercel; redeploy (docs/DEPLOY.md)
-- [ ] Stage 5: run bot:set-webhook, test the live bot and bot:dev, release 0.5.0
+- [ ] Test the dev bot locally (npm --prefix web run bot:dev) by hand
+- [ ] Study Tashkent City Mall desktop + mobile; write the teardown and the new-pages plan
 
 ## Phases
 - [ ] 4. Build: stage by stage, VERSION + CHANGELOG + git tag per stage
@@ -12,6 +12,7 @@ Then: set webhook, test the live bot, release 0.5.0. Checkpoint 2026-12-25.
 - [ ] 6. Reflect: PORTFOLIO.md, ai-log/PROGRESS.md
 
 ## Done
+- [x] Stage 5: Telegram bot live, webhook with secret, two bots, setup guide (0.5.0)
 - [x] Developer: Vercel NEXT_PUBLIC_SITE_URL fixed to mall-portal-two (0.4.0)
 - [x] Stage 4: dark theme (Auto/Light/Dark), clearer map X1–X7, mobile header (0.4.0)
 - [x] Stage 3: home page, promotions, SEO, Lighthouse ≥ 84, CLS 0; soft 404 decided (0.3.0)
