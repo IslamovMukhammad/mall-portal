@@ -11,6 +11,11 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-21 — Two Telegram bots (prod on the webhook, dev on local polling); webhook secret checked before grammY
+Why: Telegram delivers a bot's updates either to a webhook or to polling, not both, so testing on a laptop would break the live bot. The secret header is compared in constant time before grammY runs, because grammY calls Telegram's getMe before its own secret check — measured: unauthenticated requests caused an outbound call and a 500 with a bad token; now they get 401 with no call.
+Rejected: one bot for both (local tests break production); relying only on grammY's secret check.
+Revisit when: a staging environment exists — then a third (staging) bot.
+
 ## 2026-12-21 — Dark theme via a data-theme attribute set by an inline boot script, choice kept in localStorage
 Why: the theme must be known before the first paint (no white flash) without reading cookies on the server — reading cookies would make every page dynamic and lose the prerendered store pages (Cache Components). All colours already come from 7 tokens, so the dark theme is one CSS block of token values; every text pair is contrast-tested in both themes (tests/theme.test.ts, 24 cases).
 Rejected: a cookie read in the root layout (dynamic rendering everywhere); a theme library such as next-themes (one more dependency for ~30 lines); following only prefers-color-scheme without a switch (no user choice).
