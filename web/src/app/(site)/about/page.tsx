@@ -17,8 +17,8 @@ export default function AboutPage() {
         image="/images/exterior.jpg"
         alt="Infinity Mall binosi kechqurun: ohaktosh va shisha fasad, bronza ustunlar"
         crumb="Biz haqimizda"
-        title="Shahar markazidagi uch qavatli savdo markazi"
-        lead="Infinity Mall — kundalik xarid, oilaviy dam olish va uchrashuvlar uchun joy. Har bir qavat o'z rangiga ega, shuning uchun adashmaysiz."
+        title="Infinity Mall haqida"
+        lead="Shahar markazidagi uch qavatli savdo markazi: kundalik xarid, oilaviy dam olish va uchrashuvlar uchun joy. Har bir qavat o'z rangiga ega, shuning uchun adashmaysiz."
       />
 
       <div className="shell">

@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Stagger } from "@/components/Stagger";
 import { Suspense } from "react";
+import { CategoryIcon } from "@/components/CategoryIcon";
 import { SearchBox } from "@/components/SearchBox";
 import { StoreCard } from "@/components/StoreCard";
 import { Track } from "@/components/Track";
@@ -146,7 +148,7 @@ function CategoryNav({ filters, categories, stores }: { filters: CatalogFilters;
                     className={item}
                   >
                     <span className="inline-flex items-center gap-2">
-                      <span aria-hidden>{c.icon}</span>
+                      <CategoryIcon slug={c.slug} size={18} className="shrink-0 text-muted" />
                       {c.name_uz}
                     </span>
                     <span className="text-sm tabular-nums text-muted">{count(c.slug)}</span>
@@ -213,11 +215,11 @@ async function Results({ filters }: { filters: CatalogFilters }) {
         </div>
 
         {results.length ? (
-          <ul className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
+          <Stagger className="grid grid-cols-2 gap-3 sm:gap-5 xl:grid-cols-3 2xl:grid-cols-4">
             {results.map((s) => (
               <StoreCard key={s.id} store={s} hasPromo={promoSet.has(s.id)} />
             ))}
-          </ul>
+          </Stagger>
         ) : (
           <div className="rounded-2xl bg-mist px-6 py-12">
             <p className="text-lg font-medium">

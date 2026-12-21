@@ -28,13 +28,13 @@ export function InfoTicker() {
     <div
       role="region"
       aria-label="E'lonlar"
-      className="bg-ink text-on-ink"
+      className="bg-[#15233b] text-white"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)}
       onBlur={() => setPaused(false)}
     >
-      <div className="shell flex h-9 items-center justify-center text-[13px]">
+      <div className="shell flex h-9 items-center justify-center text-sm">
         <Link
           key={i}
           href={m.href}

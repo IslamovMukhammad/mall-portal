@@ -154,7 +154,7 @@ export function Directions({
         )}
 
         <div aria-live="polite" className="mt-5 rounded-2xl bg-mist p-5">
-          <p className="text-sm text-muted">{tab === "metro" ? "Bog'iston metro bekatidan" : tab === "parking" ? "Parkovkaga" : r.label}</p>
+          <p className="text-muted">{tab === "metro" ? "Bog'iston metro bekatidan" : tab === "parking" ? "Parkovkaga" : r.label}</p>
           <p className="mt-1 font-display text-2xl font-bold">
             {r.distance} <span className="font-sans text-base font-normal text-muted">· {r.time}</span>
           </p>
@@ -178,12 +178,12 @@ export function Directions({
         <div className="mt-6 space-y-4 rounded-2xl p-5 ring-1 ring-line">
           <dl className="space-y-4">
             <div>
-              <dt className="text-sm text-muted">Manzil</dt>
+              <dt className="text-muted">Manzil</dt>
               <dd className="font-semibold">{address}</dd>
             </div>
             {phone && (
               <div>
-                <dt className="text-sm text-muted">Telefon</dt>
+                <dt className="text-muted">Telefon</dt>
                 <dd>
                   <a href={`tel:${phone.replace(/\s/g, "")}`} className="font-semibold hover:underline">
                     {phone}
@@ -192,12 +192,12 @@ export function Directions({
               </div>
             )}
             <div>
-              <dt className="text-sm text-muted">Ish vaqti</dt>
+              <dt className="text-muted">Ish vaqti</dt>
               <dd className="font-semibold">{hours}</dd>
-              <dd className="text-sm text-muted">Parkovka: {PARKING.hours}</dd>
+              <dd className="text-muted">Parkovka: {PARKING.hours}</dd>
             </div>
             <div>
-              <dt className="text-sm text-muted">Metro</dt>
+              <dt className="text-muted">Metro</dt>
               <dd className="flex items-center gap-2 font-semibold">
                 <span
                   aria-hidden
@@ -219,7 +219,7 @@ export function Directions({
               Navigatorda ochish
             </a>
           ) : (
-            <p className="text-sm text-muted">Demo: manzil va metro bekati o&apos;ylab topilgan.</p>
+            <p className="text-muted">Demo: manzil va metro bekati o&apos;ylab topilgan.</p>
           )}
         </div>
       </div>

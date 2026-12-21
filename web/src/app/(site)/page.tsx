@@ -3,6 +3,7 @@ import Link from "next/link";
 import type { ComponentType } from "react";
 import { PromoCard } from "@/components/PromoCard";
 import { IconBalloon, IconCup, IconInfo, IconStore } from "@/components/icons";
+import { Stagger } from "@/components/Stagger";
 import { StoreCard } from "@/components/StoreCard";
 import { groupOf } from "@/lib/catalog";
 import { getCatalog, getPromotions, getSettings } from "@/lib/data";
@@ -46,7 +47,7 @@ export default async function HomePage() {
           fill
           priority
           sizes="100vw"
-          className="-z-10 object-cover"
+          className="hero-settle -z-10 object-cover"
         />
         <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#0d1525]/90 via-[#0d1525]/35 to-[#0d1525]/0" />
         <div className="shell flex min-h-[560px] flex-col justify-end pb-12 pt-28 text-white sm:min-h-[min(72vh,46rem)] sm:pb-16">
@@ -78,7 +79,7 @@ export default async function HomePage() {
 
       {/* What is inside: four big doors, like the mall's own directory signs. */}
       <section aria-label="Bo'limlar" className="shell py-10 sm:py-14">
-        <ul className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
+        <Stagger className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
           {sections.map(({ href, title, text, Icon, colour }) => (
             <li key={title}>
               <Link
@@ -98,7 +99,7 @@ export default async function HomePage() {
               </Link>
             </li>
           ))}
-        </ul>
+        </Stagger>
       </section>
 
       {/* Featured stores on the night-lapis band. */}
@@ -118,11 +119,11 @@ export default async function HomePage() {
               Barcha do&apos;konlar
             </Link>
           </div>
-          <ul className="mt-10 grid gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-4">
+          <Stagger className="mt-10 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
             {featured.map((s) => (
               <StoreCard key={s.id} store={s} hasPromo={promoSet.has(s.id)} />
             ))}
-          </ul>
+          </Stagger>
         </div>
       </section>
 
@@ -137,11 +138,11 @@ export default async function HomePage() {
           </Link>
         </div>
         {promos.length ? (
-          <ul className="mt-8 grid gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
+          <Stagger className="mt-8 grid gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
             {promos.slice(0, 3).map((p) => (
               <PromoCard key={p.id} promo={p} mallName={settings.mall_name} />
             ))}
-          </ul>
+          </Stagger>
         ) : (
           <p className="mt-6 text-muted">Hozir faol aksiya yo&apos;q. Yangi aksiyalar shu yerda chiqadi.</p>
         )}
@@ -153,7 +154,7 @@ export default async function HomePage() {
           <h2 id="floors" className="font-display text-3xl font-bold tracking-tight sm:text-5xl">
             Qavatlar
           </h2>
-          <ul className="mt-8 grid gap-4 sm:gap-5 md:grid-cols-3">
+          <Stagger className="mt-8 grid gap-4 sm:gap-5 md:grid-cols-3">
             {floors.map((f) => {
               const count = stores.filter((s) => s.floor_id === f.id).length;
               const [, what] = f.name_uz.split(": ");
@@ -180,7 +181,7 @@ export default async function HomePage() {
                 </li>
               );
             })}
-          </ul>
+          </Stagger>
         </div>
       </section>
 
@@ -194,7 +195,7 @@ export default async function HomePage() {
             Biz haqimizda
           </Link>
         </div>
-        <ul className="mt-8 grid gap-4 sm:gap-5 md:grid-cols-3">
+        <Stagger className="mt-8 grid gap-4 sm:gap-5 md:grid-cols-3">
           {[
             { img: "/images/atrium.jpg", alt: "Uch qavatli atrium va eskalatorlar", title: "Atrium", text: "Uch qavat bitta yorug' maydon atrofida", href: "/map" },
             { img: "/images/food-court.jpg", alt: "Foodcourt terrasa kechqurun", title: "Foodcourt terrasa", text: "3-qavat, shaharga qaragan", href: "/map?qavat=3" },
@@ -217,7 +218,7 @@ export default async function HomePage() {
               </Link>
             </li>
           ))}
-        </ul>
+        </Stagger>
       </section>
     </>
   );
