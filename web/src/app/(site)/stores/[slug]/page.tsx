@@ -29,8 +29,10 @@ export async function generateMetadata({ params }: PageProps<"/stores/[slug]">):
   };
 }
 
+// An unknown slug shows the not-found page with a noindex tag. With Cache Components the
+// status stays 200 because the page shell is already sent (docs: loading.md "Status codes");
+// see decisions.md 2026-12-21 "soft 404".
 export default function StorePage({ params }: PageProps<"/stores/[slug]">) {
-  // params are URL data: read them inside <Suspense> so the page shell can be shown at once.
   return (
     <Suspense fallback={<div className="mx-auto max-w-5xl px-4 pt-10 text-muted sm:px-6">Yuklanmoqda…</div>}>
       {params.then(({ slug }) => (

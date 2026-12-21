@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { FloorMap, type MapStore } from "@/components/FloorMap";
+import { Track } from "@/components/Track";
 import { getCatalog } from "@/lib/data";
 
 export const metadata: Metadata = {
@@ -18,7 +19,10 @@ export default function MapPage({ searchParams }: PageProps<"/map">) {
       <div className="mt-6">
         <Suspense fallback={<div className="h-[440px] rounded-2xl border border-line bg-mist" />}>
           {searchParams.then((sp) => (
-            <MapContent slug={typeof sp.store === "string" ? sp.store : undefined} />
+            <MapContent
+              slug={typeof sp.store === "string" ? sp.store : undefined}
+              level={typeof sp.qavat === "string" ? Number(sp.qavat) : undefined}
+            />
           ))}
         </Suspense>
       </div>
@@ -26,7 +30,7 @@ export default function MapPage({ searchParams }: PageProps<"/map">) {
   );
 }
 
-async function MapContent({ slug }: { slug?: string }) {
+async function MapContent({ slug, level }: { slug?: string; level?: number }) {
   const { stores } = await getCatalog();
   const mapStores: MapStore[] = stores.map((s) => ({
     id: s.id,
@@ -38,6 +42,12 @@ async function MapContent({ slug }: { slug?: string }) {
     short: s.short_description_uz,
     closed: s.is_temporarily_closed,
   }));
+  const opened = slug ? stores.find((s) => s.slug === slug) : undefined;
   // key: a new deep link remounts the map on the right floor and zoom.
-  return <FloorMap key={slug ?? "none"} stores={mapStores} initialSlug={slug} />;
+  return (
+    <>
+      <Track type="map_open" store_id={opened?.id} />
+      <FloorMap key={`${slug ?? ""}:${level ?? ""}`} stores={mapStores} initialSlug={slug} initialLevel={level} />
+    </>
+  );
 }

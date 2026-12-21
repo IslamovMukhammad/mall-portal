@@ -34,9 +34,19 @@ function fit(name: string, width: number) {
   return name.length > max ? `${name.slice(0, max - 1)}…` : name;
 }
 
-export function FloorMap({ stores, initialSlug }: { stores: MapStore[]; initialSlug?: string }) {
+export function FloorMap({
+  stores,
+  initialSlug,
+  initialLevel,
+}: {
+  stores: MapStore[];
+  initialSlug?: string;
+  initialLevel?: number;
+}) {
   const initial = stores.find((s) => s.slug === initialSlug);
-  const [level, setLevel] = useState(initial?.level ?? 1);
+  const [level, setLevel] = useState(
+    initial?.level ?? (FLOOR_PLANS.some((p) => p.level === initialLevel) ? initialLevel! : 1),
+  );
   const [selectedSlug, setSelectedSlug] = useState<string | undefined>(initial?.slug);
   const zoomRef = useRef<ReactZoomPanPinchRef>(null);
 

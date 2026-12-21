@@ -15,6 +15,7 @@ export const metadata: Metadata = {
   title: { default: "Infinity Mall — do'konlar, xarita, aksiyalar", template: "%s · Infinity Mall" },
   description:
     "Infinity Mall (demo): kerakli do'konni toping, qaysi qavatda ekanini ko'ring va aksiyalardan xabardor bo'ling.",
+  openGraph: { siteName: "Infinity Mall", locale: "uz_UZ", type: "website" },
 };
 
 export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#ffffff" };

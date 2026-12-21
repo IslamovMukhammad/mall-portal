@@ -1,6 +1,7 @@
 import "server-only";
 import { cacheLife, cacheTag } from "next/cache";
 import { publicClient } from "@/lib/supabase/public";
+import { activePromotions, type Promotion } from "@/lib/promotions";
 import type { CatalogStore, Category, Floor, Settings, Store } from "@/lib/types";
 
 /**
@@ -57,4 +58,25 @@ export async function getSettings(): Promise<Settings> {
   const { data, error } = await publicClient().from("settings").select("*").single();
   if (error) throw new Error(`Supabase: ${error.message}`);
   return data as Settings;
+}
+
+/** Promotions that are running now, soonest ending first, with their store (if any). */
+export async function getPromotions(): Promise<(Promotion & { store: CatalogStore | null })[]> {
+  "use cache";
+  cacheLife("minutes");
+  cacheTag("promotions", "catalog");
+
+  const { data, error } = await publicClient()
+    .from("promotions")
+    .select("id, store_id, title_uz, description_uz, conditions_uz, image_url, starts_at, ends_at, is_published");
+  if (error) throw new Error(`Supabase: ${error.message}`);
+
+  const { stores } = await getCatalog();
+  const byId = new Map(stores.map((s) => [s.id, s]));
+  // RLS already returns only running promotions; filtering again keeps a cached list from
+  // showing a promotion that ended while the cache was warm.
+  return activePromotions(data as Promotion[], new Date()).map((p) => ({
+    ...p,
+    store: p.store_id ? (byId.get(p.store_id) ?? null) : null,
+  }));
 }
