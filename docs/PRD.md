@@ -3,7 +3,7 @@
 > Faza 1 da birinchi versiya (nima va nega), Faza 3 da batafsil versiya.
 > Stakeholder hal qilishi kerak bo'lgan savollar → `OPEN_QUESTIONS.md`. Taxminlar **ASSUMPTION** deb belgilanadi.
 
-- **Versiya:** 0.1 · **Sana:** 2026-12-20 · **Holat:** draft
+- **Versiya:** 0.2 · **Sana:** 2026-12-21 · **Holat:** planning (Faza 3)
 - **Loyiha:** Infinity Mall onlayn portali (demo nom; haqiqiy savdo markazi nomi berilmagan)
 - **Manbalar:** buyurtmachining 3 ta ovozli xabari va TZ v1.0 (`projects/mall-portal/inputs/`),
   brainstorm: `docs/brainstorm/01-materiallar-tahlili.md`, `docs/brainstorm/02-ovozli-suhbat.md`
@@ -122,10 +122,27 @@ Bu versiyada QILINMAYDI (TZ ning 2–3-bosqichlari yoki muddatga sig'maydi):
 | Admin: analitika | Davr tanlash (kun/hafta/oy), qidiruvlar, ko'rishlar, kontakt bosishlar |
 | Telegram bot | Menyu: Do'kon topish, Qavatlar xaritasi, Aksiyalar, Biz haqimizda, Manzil/ish vaqti, Bog'lanish |
 
-## 9. Texnik yo'nalish (Faza 3 da to'ldiriladi)
+## 9. Texnik yo'nalish
 
-Batafsil: `ARCHITECTURE.md`, `decisions.md`. Bitta ma'lum cheklov: bot va sayt bitta bazadan
-ishlashi kerak (F9), shuning uchun faqat statik fayllar yetmaydi.
+Batafsil: [`ARCHITECTURE.md`](ARCHITECTURE.md), [`STAGES.md`](STAGES.md), [`decisions.md`](decisions.md).
+
+- Bitta Next.js 16 ilova: sayt, admin panel va Telegram bot webhook'i (`/api/telegram`, grammY).
+- Supabase: Postgres (bitta baza — F9), admin login, rasmlar.
+- Xarita: o'zimiz chizgan SVG, har bir do'kon zonasi `unit_code` bilan bazaga bog'langan.
+- Analitika: o'zimizning `events` jadvali, kun/hafta/oy hisobotlari.
+- Hosting: Vercel (demo). Haqiqiy foydalanish uchun pullik tarif kerak (savol #14).
+
+### Qabul mezonlari (MVP)
+
+| Talab | Qanday tekshiriladi |
+|---|---|
+| F2, F5 | "nike", "poyabzal" va kirillcha "найк" qidiruvi to'g'ri do'konlarni chiqaradi; natija xaritaga bog'langan |
+| F4 | 30 do'konning har biri uchun "Xaritada ko'rish" to'g'ri qavat va zonani yoritadi (avtomatik test) |
+| F7 | Muddati o'tgan yoki boshlanmagan aksiya ko'rinmaydi (test) |
+| F8, F9 | Botdagi qidiruv natijasi saytdagi bilan bir xil; admin o'zgarishi botda darrov ko'rinadi |
+| F10 | Admin bo'lmagan foydalanuvchi `/admin` ga kira olmaydi (test) |
+| F11 | Hisobot kun/hafta/oy bo'yicha `events` jadvalidagi sonlarga mos (test) |
+| Mobil | 360 px kenglikda barcha sahifalar ishlaydi; Lighthouse mobil Performance ≥ 80 |
 
 ## 10. Xavf va taxminlar
 

@@ -11,22 +11,57 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
-## 2026-12-20 — Primary persona: the visitor planning a trip from home
-Why: developer's call — a visitor already inside the mall can find a store by walking around; the site's main value is planning before the visit (which floor, which stores, current promotions).
-Rejected: in-mall visitor first (QR wayfinding, "you are here") — it is Stage 2 in the client's TZ and needs real floor plans.
-Revisit when: the client confirms QR wayfinding as an MVP priority, or analytics show most traffic comes from QR codes inside the mall.
+## 2026-12-21 — Tests: Vitest for logic, Playwright for one end-to-end smoke path
+Why: the risky logic is pure functions (search normalisation, active-promo filter, report aggregation, bot handlers) — fast unit tests protect them. One Playwright path (search → store → map) checks the whole site before release.
+Rejected: full E2E coverage (no time in 7 days); no tests (AGENTS.md requires tests for important logic).
+Revisit when: a bug escapes to production — add a test for it first.
 
-## 2026-12-20 — Hard deadline 2026-12-27; MVP is the public website only
-Why: developer's instruction — submission is due on 2026-12-27, 7 days from today. The client's TZ sizes the full scope at 8–13 weeks for a team, so only the visitor-facing site fits: home, store catalog with search, interactive floor map, store card, promotions.
-Rejected: all 8 TZ modules in one week (bot, admin roles + 2FA, analytics would all end half-done); 1–2 weeks (developer moved the deadline).
-Revisit when: the site MVP is deployed before 2026-12-26 — then add, in order, Russian language, a simple admin panel, the Telegram bot.
+## 2026-12-21 — Repository layout: the app lives in web/, docs stay at the root
+Why: the template's docs, ai-log and scripts stay untouched; Vercel builds only web/ (Root Directory = web).
+Rejected: Next.js at the repo root (mixes app config with mentor files; Next's app/ folder would clash with the template's names).
+Revisit when: a second app (e.g. a Mini App or a separate bot worker) appears — then consider a monorepo tool.
+
+## 2026-12-21 — Floor map: hand-drawn inline SVG, one file per floor, store zone id = stores.unit_code
+Why: Infinity Mall is invented, so 2GIS/Yandex indoor plans do not exist for it; vendors (Mappedin, MapsPeople, Pointr) are paid or need hardware; inline SVG needs no library, renders on the server and is highlighted with CSS. MEGA Kazakhstan uses the same approach (RESEARCH.md §2.1).
+Rejected: Mapplic (paid), Leaflet CRS.Simple (overkill for 3 floors), PNG + image map (blurry, poor on mobile — Keruen), vendor SDKs.
+Revisit when: real DWG plans or A-to-B routing are needed — move the data to GeoJSON/IMDF or a vendor.
+
+## 2026-12-21 — Telegram bot: grammY with a webhook route in the same app
+Why: grammY is maintained (1.48.0, 2026-11-22) and has a Next.js webhook adapter; a webhook needs no always-on server. Requests without the correct X-Telegram-Bot-Api-Secret-Token are rejected.
+Rejected: Telegraf (last release 2024-02-29), aiogram/python-telegram-bot (second language), long polling in production (needs an always-on process).
+Revisit when: a Telegram Mini App is added (Stage 2 of the TZ) — then validate initData on the server.
+
+## 2026-12-21 — Hosting: Vercel Hobby for the demo
+Why: zero-config for Next.js, preview deploys per branch, 300 s functions are enough for the bot webhook; rollback = promote a previous deployment.
+Rejected: Cloudflare Workers (10 ms CPU on free, Next.js through an adapter), Render/Railway free (services sleep, the bot's first reply would wait ~1 min).
+Revisit when: the portal is used commercially — Vercel Hobby is non-commercial only; the client needs Vercel Pro ($20/mo) or another host (OPEN_QUESTIONS #14).
+
+## 2026-12-21 — Database, auth and file storage: Supabase (Postgres)
+Why: one Postgres for site + bot (TZ requirement), built-in auth for the admin login, storage for photos, pg_trgm for search, SQL date_trunc for day/week/month reports. Free tier: 500 MB DB, 1 GB storage (supabase.com/pricing, 2026-12-20).
+Rejected: Neon (no auth/storage), Turso/SQLite (no pg_trgm), Firebase (NoSQL makes reports and search hard; functions need a paid plan), PocketBase (pre-1.0, needs an always-on server).
+Revisit when: the free project pauses (7 idle days) during review — add a daily ping; for a real client, Supabase Pro ($25/mo).
+
+## 2026-12-21 — Stack: one Next.js 16 app (TypeScript, Tailwind) holds the site, admin panel and bot webhook
+Why: one language, one deploy and one codebase for 5 build days; the bot and the site share types and the search function. Next.js renders on the server (SEO) and is what the strongest local competitor (Tashkent City Mall) and big mall groups (Westfield, Mall of the Emirates, ICONSIAM) use (RESEARCH.md §1, §3).
+Rejected: Astro + separate API (more wiring); Python aiogram + FastAPI + Astro (second language and second deploy); Payload/Directus CMS (too heavy to learn in 5 days; Directus licence limits).
+Revisit when: the bot needs long jobs (mass broadcasts) that do not fit a 10 s webhook — then move the bot to its own worker.
+
+## 2026-12-20 — Analytics is in the MVP, built incrementally
+Why: developer's instruction ("analytics too, done properly"). The TZ acceptance criterion is a day/week/month report of searches, store-card views, phone/Telegram clicks and promotion views. Logging each event while its module is built (Dec 21–24) costs little; the report page ships with the admin panel on Dec 25.
+Rejected: a third-party analytics script only (cannot join events to store IDs or feed the admin report); building analytics last as a separate stage (no events would exist to test the report).
+Revisit when: build is more than a day behind — then the report shows totals only, without the week/month breakdown.
 
 ## 2026-12-20 — Telegram bot is in the MVP; phases 1–3 finish on day 1 (supersedes "MVP is the public website only")
 Why: developer's override — the bot must ship within the week (deadline 2026-12-27 unchanged), and brainstorm, research and planning all close today (2026-12-20) to free build days. The TZ requires the bot to share one database with the site, so a real backend + database replaces the JSON-files idea.
 Rejected: postponing the bot to a later stage (developer said no); spending 3 days on phases 1–3 (developer wants them in 1).
 Revisit when: build falls more than one day behind the plan in docs/brainstorm/02-ovozli-suhbat.md — then cut the admin panel first, not the site or the bot.
 
-## 2026-12-20 — Analytics is in the MVP, built incrementally
-Why: developer's instruction ("analytics too, done properly"). The TZ acceptance criterion is a day/week/month report of searches, store-card views, phone/Telegram clicks and promotion views. Logging each event while its module is built (Dec 21–24) costs little; the report page ships with the admin panel on Dec 25.
-Rejected: a third-party analytics script only (cannot join events to store IDs or feed the admin report); building analytics last as a separate stage (no events would exist to test the report).
-Revisit when: build is more than a day behind — then the report shows totals only, without the week/month breakdown.
+## 2026-12-20 — Hard deadline 2026-12-27; MVP is the public website only
+Why: developer's instruction — submission is due on 2026-12-27, 7 days from today. The client's TZ sizes the full scope at 8–13 weeks for a team, so only the visitor-facing site fits: home, store catalog with search, interactive floor map, store card, promotions.
+Rejected: all 8 TZ modules in one week (bot, admin roles + 2FA, analytics would all end half-done); 1–2 weeks (developer moved the deadline).
+Revisit when: the site MVP is deployed before 2026-12-26 — then add, in order, Russian language, a simple admin panel, the Telegram bot.
+
+## 2026-12-20 — Primary persona: the visitor planning a trip from home
+Why: developer's call — a visitor already inside the mall can find a store by walking around; the site's main value is planning before the visit (which floor, which stores, current promotions).
+Rejected: in-mall visitor first (QR wayfinding, "you are here") — it is Stage 2 in the client's TZ and needs real floor plans.
+Revisit when: the client confirms QR wayfinding as an MVP priority, or analytics show most traffic comes from QR codes inside the mall.

@@ -45,3 +45,19 @@
 - **Muqobil:** Python aiogram + FastAPI alohida serverda — bot og'ir ishlar (ommaviy xabar) qilsa yaxshiroq.
 - **Tekshiruv savoli:** Webhook va long polling farqi nima, nega bizga webhook mos?
 - **Holat:** needs review
+
+## 2026-12-21 — RLS va service_role kaliti: nega ba'zi kalit brauzerga chiqadi, ba'zisi yo'q
+- **Faza / stage:** 3 (Planning)
+- **Qaror / vaziyat:** `NEXT_PUBLIC_SUPABASE_ANON_KEY` brauzerga chiqadi; `SUPABASE_SERVICE_ROLE_KEY` faqat serverda. Har jadvalda RLS yoqiladi: anon faqat ochiq ma'lumotni o'qiydi.
+- **Nega:** `NEXT_PUBLIC_` bilan boshlangan har qanday o'zgaruvchi brauzer kodiga qo'shiladi — uni har kim ko'ra oladi. Anon kalit xavfsiz, chunki RLS nima qilish mumkinligini cheklaydi. Service kaliti esa RLS'ni chetlab o'tadi — u oshkor bo'lsa, butun baza ochiq.
+- **Muqobil:** Hamma so'rovni faqat serverdan service kaliti bilan qilish — ishlaydi, lekin bitta xato butun bazani ochadi; RLS ikkinchi himoya qatlami.
+- **Tekshiruv savoli:** `TELEGRAM_BOT_TOKEN` ni nega `NEXT_PUBLIC_TELEGRAM_BOT_TOKEN` deb nomlab bo'lmaydi?
+- **Holat:** understood — 2026-12-21 dasturchi javobi: "service role key — master key, hamma narsani ko'radi va o'zgartiradi" (to'g'ri). Qo'shimcha: `NEXT_PUBLIC_` o'zgaruvchilar brauzer JS'iga kiradi, ya'ni har kim ko'radi — shu sababli master kalit u yerga tushmasligi kerak.
+
+## 2026-12-21 — "Avtomatik yopiladigan aksiya" uchun cron emas, so'rovdagi filtr
+- **Faza / stage:** 3 (Planning)
+- **Qaror / vaziyat:** Aksiya faol = `now()` `starts_at` va `ends_at` orasida. Har so'rov shu filtr bilan o'qiydi; hech narsani o'chirish yoki "yopish" kerak emas.
+- **Nega:** Cron (rejali vazifa) ishlamay qolsa, muddati o'tgan aksiya ko'rinib qoladi. Filtr esa har doim to'g'ri — holat saqlanmaydi, hisoblanadi.
+- **Muqobil:** Har kecha cron bilan `is_active = false` qilish — hisobot yoki xabarnoma kerak bo'lsa foydali, lekin ishonchliligi pastroq.
+- **Tekshiruv savoli:** Agar aksiya 23:59 da tugasa, sahifa keshi (5 daqiqa) tufayli nima bo'lishi mumkin?
+- **Holat:** needs review
