@@ -14,6 +14,14 @@
 - **Holat:** needs review | understood
 -->
 
+## 2026-12-21 — Autentifikatsiya va avtorizatsiya: "kimsan?" va "nima qila olasan?"
+- **Faza / stage:** 4 (Stage 8)
+- **Qaror / vaziyat:** Supabase Auth faqat **kimligingizni** tasdiqlaydi (email + parol, imzolangan token). **Nima qila olishingizni** biz o'zimiz `admins` jadvalidagi rol bo'yicha `can()` funksiyasida hal qilamiz. Har bir sahifa va har bir server action `requireAdmin()` ni chaqiradi; `proxy.ts` faqat tezkor yo'naltirish qiladi, unga ishonilmaydi.
+- **Nega:** Brauzerdan kelgan hech narsaga (yashirin tugma, URL, forma maydoni) ishonib bo'lmaydi: server action'ni istalgan odam to'g'ridan-to'g'ri chaqira oladi. Shuning uchun tekshiruv serverda, har safar.
+- **Muqobil:** RLS siyosatlari (tekshiruv bazaning o'zida) — ikkinchi himoya qatlami sifatida yaxshi, keyinroq qo'shish mumkin.
+- **Tekshiruv savoli:** Agar menyuda "O'chirish" tugmasini analitikdan yashirsak, nega bu yetarli emas?
+- **Holat:** needs review
+
 ## 2026-12-21 — `prefers-reduced-motion`: harakatni foydalanuvchi o'chira oladi
 - **Faza / stage:** 4 (0.7.1)
 - **Qaror / vaziyat:** Kartalar ketma-ket paydo bo'ladi, hero rasmi sekin joyiga tushadi. Lekin qurilmada "Reduce motion" yoqilgan bo'lsa (bu Mac'da yoqilgan ekan), hech narsa harakatlanmaydi va hech narsa yashirilmaydi. Birinchi ekrandagi ro'yxatlar umuman yashirilmaydi, shunda yuklanishda miltillash bo'lmaydi.

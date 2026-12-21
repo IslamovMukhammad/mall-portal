@@ -11,6 +11,21 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-21 — Admin roles are checked in server code; the admin tables stay closed by RLS
+Why: one pure function `can(admin, action, target)` decides every page and action, with a test for each role (tests/admin-roles.test.ts); the `admins` row is read fresh on each request, so removing a role works at once. Writes go through the server with the secret key after that check, as ARCHITECTURE §5 planned.
+Rejected: RLS policies per role (stronger at the database, but harder to test and to explain for 4 roles in this stage); caching the admin with `use cache: private` (a removed admin would keep access for up to 5 minutes).
+Revisit when: tenants get direct database access (e.g. a tenant mobile app), then RLS per store becomes necessary.
+
+## 2026-12-21 — Admin login: email + password, no public sign-up, limited tries
+Why: the developer chose it (2026-12-21); 5 tries a minute per IP and 10 per 15 minutes per email, one message for every failure so the form does not reveal accounts. Accounts are created by a superadmin in Supabase.
+Rejected: magic link (needs email delivery set up; must not log in just by opening the link).
+Revisit when: real staff use it: add 2FA (Supabase MFA) for superadmins.
+
+## 2026-12-21 — Rate limit falls back to memory when Redis does not answer
+Why: it used to "fail open" (allow everything) on a Redis error; for the login form that would remove the protection exactly when Redis is down.
+Rejected: failing closed (a Redis outage would lock every admin out).
+Revisit when: never for login; the per-instance memory counter is weaker but never zero.
+
 ## 2026-12-21 — Take tcmall.uz's page structure, keep Infinity Mall's own look
 Why: the developer showed that 0.6.0 read like a list (chips, quick links, a 1024 px column) next to TCM's sectioned pages (1672 px wide, big section cards, a dark band of store cards, a grouped category list). Structure is what made it read clearly; TCM's copper, cream and serif are its brand.
 Rejected: copying TCM's style (another brand's identity; bad for a portfolio piece); keeping chips with wrapping (still 11 buttons above every list).

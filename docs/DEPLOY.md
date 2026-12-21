@@ -82,5 +82,39 @@ U prod botga "xabarlarni `https://mall-portal-two.vercel.app/api/telegram` ga yu
 | `bot:dev`: "This bot has a webhook" | `.env.local` ga prod token qo'yilgan. U yerda **dev** token bo'lishi kerak |
 | Tugmalar ishlamaydi | `TELEGRAM_LINK_BASE_URL` / `NEXT_PUBLIC_SITE_URL` `https://` bilan boshlanishi kerak |
 
+## Admin panel (0.8.0)
+
+Admin panel `/admin` da. Kirish email + parol bilan (Supabase Auth). Hisobni faqat superadmin beradi, o'zi ro'yxatdan o'tish yo'q.
+
+### 1. Migratsiya (bir marta)
+Supabase → **SQL Editor** → `web/supabase/migrations/0002_admin_roles.sql` faylining ichini qo'yib, **Run**. U `admins` jadvaliga `role` va `store_id` ustunlarini qo'shadi.
+
+### 2. Ochiq ro'yxatdan o'tishni o'chirish
+Supabase → **Authentication → Sign In / Providers** → **Allow new users to sign up** ni **o'chiring**. Aks holda istalgan odam publishable key bilan hisob ochishi mumkin. Panelga baribir kira olmaydi (ruxsat `admins` jadvalida), lekin bazada keraksiz hisoblar paydo bo'ladi.
+
+### 3. Birinchi superadmin
+1. Supabase → **Authentication → Users → Add user → Create new user**. Email va kuchli parolni **o'zingiz** kiriting (parolni hech kimga, AI'ga ham, yubormang), **Auto Confirm User** belgilansin.
+2. SQL Editor'da (emailni o'zingiznikiga almashtiring):
+   ```sql
+   insert into public.admins (user_id, email, role)
+   select id, email, 'superadmin' from auth.users where email = 'SIZNING@EMAIL';
+   ```
+3. `/admin/login` da kiring.
+
+### Rollar
+| Rol | Nima qila oladi |
+|---|---|
+| `superadmin` | Hammasi: do'konlar, aksiyalar, analitika va eksport, o'zgarishlar jurnali, adminlar |
+| `content` | Do'konlar va aksiyalar (qo'shish, tahrirlash, o'chirish), analitikani ko'rish |
+| `tenant` | Faqat o'z do'koni (`store_id`) va uning aksiyalari |
+| `analyst` | Faqat analitika va eksport |
+
+Ijarachi qo'shish (do'kon `slug` i bilan):
+```sql
+insert into public.admins (user_id, email, role, store_id)
+select u.id, u.email, 'tenant', s.id from auth.users u, public.stores s
+where u.email = 'IJARACHI@EMAIL' and s.slug = 'nord-sport';
+```
+
 ## Rollback
 Faza 5 da yoziladi (Vercel → Deployments → oldingi deploy → **Promote to Production**; webhook o'zgarmaydi).
