@@ -14,6 +14,14 @@
 - **Holat:** needs review | understood
 -->
 
+## 2026-12-21 — `prefers-reduced-motion`: harakatni foydalanuvchi o'chira oladi
+- **Faza / stage:** 4 (0.7.1)
+- **Qaror / vaziyat:** Kartalar ketma-ket paydo bo'ladi, hero rasmi sekin joyiga tushadi. Lekin qurilmada "Reduce motion" yoqilgan bo'lsa (bu Mac'da yoqilgan ekan), hech narsa harakatlanmaydi va hech narsa yashirilmaydi. Birinchi ekrandagi ro'yxatlar umuman yashirilmaydi, shunda yuklanishda miltillash bo'lmaydi.
+- **Nega:** Ba'zi odamlarda harakat bosh aylanishi yoki ko'ngil aynishiga sabab bo'ladi; ular tizimda harakatni o'chirib qo'yadi. Sayt bu istakni hurmat qilishi kerak (WCAG 2.3.3). Bundan tashqari, skript ishlamasa ham kontent ko'rinib turishi shart.
+- **Muqobil:** animatsiya kutubxonasi (Framer Motion, GSAP) — kuchliroq, lekin bizga 30 qatorli komponent va CSS yetadi, bundle ham kichik qoladi.
+- **Tekshiruv savoli:** Nega kartalarni CSS'da darhol `opacity: 0` qilib qo'ymadik, balki faqat JavaScript ishga tushgandan keyin yashirdik?
+- **Holat:** needs review
+
 ## 2026-12-21 — Header'ni uch qismga bo'lish: `grid-cols-[1fr_auto_1fr]`
 - **Faza / stage:** 4 (Stage 7, 0.7.0)
 - **Qaror / vaziyat:** Header'da hamma narsa o'ngga to'planib qolgan edi. Uni uch ustunli grid qildik: chap va o'ng ustun `1fr` (teng), o'rtadagi logotip `auto`. Shunda logotip doim aniq o'rtada turadi, chap va o'ng tomondagi tugmalar soni har xil bo'lsa ham.

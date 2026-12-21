@@ -57,3 +57,18 @@ Top three problems:
 ```
 
 Skrinshotlar va to'liq hisobotlar repoga qo'shilmadi (vaqtinchalik papkada qoldi).
+
+## Tuzatilgandan keyin (0.7.1)
+
+| Muammo (A bo'limi) | Holat | Dalil |
+|---|---|---|
+| 1. Bo'sh do'kon plitkalari | Tuzatildi: qavat rangida plitka + toifa ikonkasi, telefonda 2 ustun | `/stores` 390 px skrinshoti |
+| 2. Emoji toifa belgilari | Tuzatildi: 10 ta SVG ikonka | `/stores` va `/map` da `emoji` FAIL yo'q |
+| 3. About sarlavhasi 4 qator | Tuzatildi: "Infinity Mall haqida" | `/about` da `headline-lines` FAIL yo'q |
+| 4. Harakat yo'q | Tuzatildi: ketma-ket paydo bo'lish + hero | Bosh sahifada `still-page` FAIL yo'q (harakat yoqilgan Chrome'da); reduced motion'da `reduced-hidden` yo'q |
+| 5. Matn 14 px | Qisman: kartalar va panel 16 px (kompyuterda) | `/stores` va `/how-to-get-here` hali 14 px deb o'lchanadi: telefondagi 2 ustunli kartalar va xarita yozuvlari |
+| 6. Qorong'i temada oq info-satr | Tuzatildi | ikkala temada to'q |
+
+Lighthouse (telefon, yorug'): `/`, `/stores`, `/about` — accessibility, best practices va SEO 100, performance 99–100, CLS 0.
+
+**Eslatma:** bu Mac'da tizimda "Reduce motion" yoqilgan, headless Chrome ham uni oladi. Harakatni o'lchash uchun inspektor `--force-prefers-no-reduced-motion` bilan ishga tushirildi (docs/lessons.md).

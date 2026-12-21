@@ -17,6 +17,19 @@ Source: <who asked>, <date> (<their words or the reason>)
 Then: git tag -a vX.Y.Z -m "Short description" && git push --tags
 -->
 
+## 2026-12-21 — Design review fixes (0.7.1)
+Source: developer, 2026-12-21 ("o'zing kerakli bo'lgan haqiqiy muammolarni tuzatish"), after the design-taste review (docs/research/taste-review-2026-12-21.md)
+
+### Changed
+- Store categories use line icons drawn in the site's own style instead of emoji, in the store list, on the map zones, in the map list and in the map's category note.
+- Store cards: the tile takes a light wash of the store's floor colour with its category icon in the corner; phones show two cards per row instead of one card per screen.
+- Store cards read at 16px on wider screens, and so does the secondary text on the directions panel.
+- The "Biz haqimizda" title is short enough to fit two lines on a phone.
+- The information line above the header stays dark in both themes.
+
+### Added
+- Card lists rise in one after another as they scroll into view, and page photographs settle into place on load; nothing moves when the visitor's device asks for reduced motion.
+
 ## 2026-12-21 — Wider pages and a mall-style layout (0.7.0)
 Source: developer, 2026-12-21 (screenshots of tcmall.uz: "bosh qismini yaxshilab e'tibor bersang… kartochkalar bilan ajratib qo'yilgan… keng kompyuterni u ekrandan bu ekrangacha sig'adigan darajada")
 
