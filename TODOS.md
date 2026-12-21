@@ -8,6 +8,7 @@ Next: Stage 3 — home page and promotions (0.3.0).
 - [ ] Stage 3: promo_view event; SEO metadata, Open Graph, sitemap.xml, robots.txt
 - [ ] Stage 3: test the active-promotion filter (not started / ended / running)
 - [ ] Stage 3: proper HTTP 404 for unknown store URLs
+- [ ] Stage 3: log map_open also when the map opens from a deep link (now only on selection)
 - [ ] Stage 3: Lighthouse mobile check (target ≥ 80); release 0.3.0
 - [ ] Developer by 2026-12-24: Upstash account; BotFather bot token in web/.env.local and Vercel
 

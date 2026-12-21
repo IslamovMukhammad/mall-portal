@@ -92,4 +92,4 @@
 - **Nega:** (1) Klaviatura va ekran o'quvchi bilan ishlaydi. (2) Test seed'dagi 30 do'konning har biri o'z qavatida zonaga ega ekanini tekshira oladi — TZ'dagi "noto'g'ri do'konni ko'rsatmaslik". (3) Haqiqiy reja kelsa, faqat ma'lumot almashadi.
 - **Muqobil:** Inkscape'da chizilgan tayyor SVG fayl — dizayner uchun qulay, lekin interaktivlik va test uchun uni parse qilish kerak.
 - **Tekshiruv savoli:** Agar yangi do'kon bazaga `unit_code = '3-11'` bilan qo'shilsa, qaysi test yiqiladi va nega bu yaxshi?
-- **Holat:** needs review
+- **Holat:** needs review — 2026-12-21 javob: "floor plan testi yiqiladi, chunki qavat va do'konlar soni oldindan aniq" (yo'nalish to'g'ri). Aniqrog'i: `tests/floorplan.test.ts` dagi "has a zone for every store, on the store's own floor" yiqiladi — seed'da 3-11 bor, rejada esa yo'q; do'kon saytda bor, xaritada ko'rinmas bo'lib qolardi. Dasturchi kodni o'qimaganini aytdi — test faylini birga o'qish kerak.
