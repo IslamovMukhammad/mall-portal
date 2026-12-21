@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { PromoRow } from "@/components/PromoRow";
+import { PromoCard } from "@/components/PromoCard";
 import { getPromotions } from "@/lib/data";
 
 export const metadata: Metadata = {
@@ -11,15 +11,15 @@ export const metadata: Metadata = {
 export default async function PromotionsPage() {
   const promos = await getPromotions();
   return (
-    <div className="mx-auto max-w-5xl px-4 pt-8 sm:px-6 sm:pt-12">
-      <h1 className="font-display text-3xl font-bold tracking-tight sm:text-4xl">Aksiyalar</h1>
-      <p className="mt-2 max-w-[60ch] text-muted">
+    <div className="shell pt-8 sm:pt-12">
+      <h1 className="font-display text-4xl font-bold tracking-tight sm:text-6xl">Aksiyalar</h1>
+      <p className="mt-3 max-w-[60ch] text-muted">
         Hozir amal qilayotgan chegirmalar. Muddati tugagan aksiyalar bu yerdan o'zi olib tashlanadi.
       </p>
       {promos.length ? (
-        <ul className="mt-6 divide-y divide-line border-t border-line">
+        <ul className="mt-8 grid gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3 2xl:grid-cols-4">
           {promos.map((p) => (
-            <PromoRow key={p.id} promo={p} />
+            <PromoCard key={p.id} promo={p} />
           ))}
         </ul>
       ) : (

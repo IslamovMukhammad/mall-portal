@@ -1,23 +1,44 @@
 import Image from "next/image";
 import Link from "next/link";
-import { IconParking, IconPin, IconSend } from "@/components/icons";
-import { PromoRow } from "@/components/PromoRow";
-import { Reveal } from "@/components/Reveal";
-import { PARKING, TARIFF } from "@/lib/mall";
+import type { ComponentType } from "react";
+import { PromoCard } from "@/components/PromoCard";
+import { IconBalloon, IconCup, IconInfo, IconStore } from "@/components/icons";
+import { StoreCard } from "@/components/StoreCard";
+import { groupOf } from "@/lib/catalog";
 import { getCatalog, getPromotions, getSettings } from "@/lib/data";
+import { FACTS, PARKING } from "@/lib/mall";
 
 const FLOOR_BG: Record<number, string> = { 1: "bg-floor-1", 2: "bg-floor-2", 3: "bg-floor-3" };
+const FLOOR_HEX: Record<number, string> = { 1: "#2f62c8", 2: "#b7791a", 3: "#c63d59" };
 
 export default async function HomePage() {
-  const [settings, { categories, stores, floors }, promos] = await Promise.all([
+  const [settings, { stores, floors, promoStoreIds }, promos] = await Promise.all([
     getSettings(),
     getCatalog(),
     getPromotions(),
   ]);
+  const promoSet = new Set(promoStoreIds);
+  const cafes = stores.filter((s) => groupOf(s.category.slug).slug === "kafe").length;
+  const kids = stores.filter((s) => s.category.slug === "bolalar").length;
+
+  // Featured: stores with a running promotion first, then one per category, up to eight.
+  const featured = [
+    ...stores.filter((s) => promoSet.has(s.id)),
+    ...stores.filter((s, i, all) => all.findIndex((x) => x.category_id === s.category_id) === i),
+  ]
+    .filter((s, i, all) => all.findIndex((x) => x.id === s.id) === i)
+    .slice(0, 8);
+
+  const sections: { href: string; title: string; text: string; Icon: ComponentType<{ size?: number }>; colour: string }[] = [
+    { href: "/stores", title: "Do'konlar", text: `${stores.length} ta do'kon, ${FACTS.floors} qavat`, Icon: IconStore, colour: FLOOR_HEX[1] },
+    { href: "/stores?guruh=kafe", title: "Kafe va taomlar", text: `${cafes} ta kafe, terrasa 3-qavatda`, Icon: IconCup, colour: FLOOR_HEX[2] },
+    { href: "/stores?toifa=bolalar", title: "Bolalar uchun", text: `${kids} ta do'kon va o'yin zonasi`, Icon: IconBalloon, colour: FLOOR_HEX[3] },
+    { href: "/about#amenities", title: "Xizmatlar", text: `Info-stoyka, bankomat, ${PARKING.spaces} o'rinli parkovka`, Icon: IconInfo, colour: "#5b7aa8" },
+  ];
 
   return (
     <>
-      {/* Hero: the building at blue hour, with search on top of it */}
+      {/* Hero: the building at blue hour. The mall introduces itself; search stays one field away. */}
       <section className="relative isolate overflow-hidden">
         <Image
           src="/images/exterior.jpg"
@@ -27,171 +48,177 @@ export default async function HomePage() {
           sizes="100vw"
           className="-z-10 object-cover"
         />
-        <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#0d1525]/90 via-[#0d1525]/40 to-[#0d1525]/5" />
-        <div className="mx-auto flex min-h-[520px] max-w-5xl flex-col justify-end px-4 pb-12 pt-28 text-white sm:min-h-[620px] sm:px-6">
-          <h1 className="max-w-[16ch] font-display text-4xl font-bold leading-[1.05] tracking-tight sm:text-6xl">
-            Kerakli do'konni uydan turib toping
+        <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#0d1525]/90 via-[#0d1525]/35 to-[#0d1525]/0" />
+        <div className="shell flex min-h-[560px] flex-col justify-end pb-12 pt-28 text-white sm:min-h-[min(72vh,46rem)] sm:pb-16">
+          <h1 className="font-display text-5xl font-bold leading-[0.95] tracking-tight sm:text-7xl lg:text-8xl">
+            {settings.mall_name}
           </h1>
-          <p className="mt-4 max-w-[52ch] text-lg opacity-90">
-            {settings.mall_name}da {stores.length} ta do'kon. Qidiring, qaysi qavatda ekanini ko'ring va borishdan oldin
-            qo'ng'iroq qiling.
+          <p className="mt-5 max-w-[46ch] text-lg opacity-90 sm:text-xl">
+            Toshkent markazidagi uch qavat: {stores.length} ta do&apos;kon, shaharga qaragan foodcourt terrasa va bolalar
+            zonasi. {settings.hours_uz}.
           </p>
-          <form action="/stores" method="get" role="search" className="mt-8 flex max-w-xl gap-2">
+          <form action="/stores" method="get" role="search" className="mt-8 flex w-full max-w-xl gap-2">
             <label htmlFor="home-search" className="sr-only">
-              Do'kon yoki mahsulotni qidirish
+              Do&apos;kon yoki mahsulotni qidirish
             </label>
             <input
               id="home-search"
               name="q"
               type="search"
               enterKeyHint="search"
-              placeholder="Masalan: krossovka"
+              placeholder="Do'kon yoki mahsulot, masalan: krossovka"
               className="min-w-0 flex-1 rounded-xl border border-white/30 bg-white/95 px-4 py-3.5 text-base text-[#15233b] outline-none placeholder:text-[#5b6577] focus:ring-2 focus:ring-white/60"
             />
-            <button type="submit" className="rounded-xl bg-floor-1 px-5 py-3.5 font-medium text-white hover:brightness-110">
+            <button type="submit" className="rounded-xl bg-[#2350a8] px-5 py-3.5 font-medium text-white hover:brightness-110">
               Qidirish
             </button>
           </form>
         </div>
       </section>
 
-      <div className="mx-auto max-w-5xl px-4 sm:px-6">
-      <ul className="mt-8 flex flex-wrap gap-2">
-        {categories.map((c) => (
-          <li key={c.id}>
-            <Link
-              href={`/stores?toifa=${c.slug}`}
-              className="inline-flex gap-1.5 whitespace-nowrap rounded-full border border-line px-3.5 py-1.5 text-sm font-medium hover:border-ink"
-            >
-              <span aria-hidden>{c.icon}</span>
-              {c.name_uz}
-            </Link>
-          </li>
-        ))}
-      </ul>
-
-      {/* Before the visit: parking, directions, the bot */}
-      <Reveal>
-        <section aria-label="Tashrifdan oldin" className="mt-12 grid gap-3 sm:grid-cols-3">
-          {[
-            { href: "/parking", Icon: IconParking, title: "Parkovka", text: `${PARKING.spaces} o'rin, ish kunlari ${TARIFF.weekdayFreeHours} soat bepul` },
-            { href: "/how-to-get-here", Icon: IconPin, title: "Qanday borish", text: "Metro, avtobus, taksi va mashinada" },
-            { href: "https://t.me/infinity_mall_app", Icon: IconSend, title: "Telegram bot", text: "Do'kon va aksiyalarni Telegram'da toping" },
-          ].map(({ href, Icon, title, text }) => (
-            <Link
-              key={title}
-              href={href}
-              {...(href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-              className="group flex items-start gap-4 rounded-2xl border border-line p-5 transition-[border-color,transform] duration-200 hover:-translate-y-0.5 hover:border-ink"
-            >
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-mist">
-                <Icon size={22} />
-              </span>
-              <span>
-                <span className="block font-semibold">{title}</span>
-                <span className="mt-0.5 block text-sm text-muted">{text}</span>
-              </span>
-            </Link>
-          ))}
-        </section>
-      </Reveal>
-
-      {/* Inside the mall: three places, each with its photo */}
-      <Reveal>
-        <section aria-labelledby="inside" className="mt-16">
-          <h2 id="inside" className="font-display text-2xl font-bold">
-            Infinity Mall ichida
-          </h2>
-          <ul className="mt-5 grid gap-4 md:grid-cols-3">
-            {[
-              { img: "/images/atrium.jpg", alt: "Uch qavatli atrium va eskalatorlar", title: "Atrium", text: "Uch qavat bitta yorug' maydon atrofida", href: "/map" },
-              { img: "/images/food-court.jpg", alt: "Foodcourt terrasa kechqurun", title: "Foodcourt terrasa", text: "3-qavat, shaharga qaragan", href: "/map?qavat=3" },
-              { img: "/images/kids-zone.jpg", alt: "Bolalar o'yin zonasi", title: "Bolalar zonasi", text: "3-qavat, atrium yonida", href: "/map?qavat=3" },
-            ].map((p) => (
-              <li key={p.title}>
-                <Link href={p.href} className="group block overflow-hidden rounded-2xl border border-line">
-                  <span className="block overflow-hidden">
-                    <Image src={p.img} alt={p.alt} width={1920} height={1080} sizes="(min-width: 768px) 320px, 100vw" className="aspect-[4/3] object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
-                  </span>
-                  <span className="block p-4">
-                    <span className="block font-semibold">{p.title}</span>
-                    <span className="mt-0.5 block text-sm text-muted">{p.text}</span>
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </section>
-      </Reveal>
-
-      {/* The directory board at the mall entrance: one coloured band per floor. */}
-      <section aria-labelledby="floors" className="mt-16">
-        <h2 id="floors" className="font-display text-2xl font-bold">
-          Qavatlar bo'yicha
-        </h2>
-        <ul className="mt-5 flex flex-col gap-3">
-          {[...floors].reverse().map((f) => {
-            const count = stores.filter((s) => s.floor_id === f.id).length;
-            const [, what] = f.name_uz.split(": ");
-            return (
-              <li key={f.id} className="flex items-stretch overflow-hidden rounded-2xl border border-line">
+      {/* What is inside: four big doors, like the mall's own directory signs. */}
+      <section aria-label="Bo'limlar" className="shell py-10 sm:py-14">
+        <ul className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
+          {sections.map(({ href, title, text, Icon, colour }) => (
+            <li key={title}>
+              <Link
+                href={href}
+                className="band-solid group flex h-full min-h-[190px] flex-col justify-between rounded-3xl p-5 transition-transform duration-200 hover:-translate-y-1 sm:min-h-[250px] sm:p-7"
+              >
                 <span
-                  className={`${FLOOR_BG[f.level]} flex w-16 shrink-0 items-center justify-center font-display text-3xl font-bold text-white sm:w-24 sm:text-4xl`}
-                  aria-hidden
+                  className="flex h-14 w-14 items-center justify-center rounded-2xl text-white shadow-[inset_0_-6px_12px_rgb(0_0_0/0.18)] transition-transform duration-300 group-hover:scale-105 sm:h-20 sm:w-20"
+                  style={{ background: colour }}
                 >
-                  {f.level}
+                  <Icon size={34} />
                 </span>
-                <div className="flex min-w-0 flex-1 flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5">
-                  <div className="min-w-0">
-                    <p className="font-semibold">
-                      {f.level}-qavat <span className="font-normal text-muted">({count} ta do'kon)</span>
-                    </p>
-                    {what && <p className="mt-0.5 text-muted">{what[0].toUpperCase() + what.slice(1)}</p>}
-                  </div>
-                  <div className="flex shrink-0 gap-2">
-                    <Link
-                      href={`/stores?qavat=${f.level}`}
-                      className="rounded-lg border border-line px-3 py-2 text-sm font-medium hover:border-ink"
-                    >
-                      Do'konlar
-                    </Link>
-                    <Link
-                      href={`/map?qavat=${f.level}`}
-                      className="rounded-lg border border-line px-3 py-2 text-sm font-medium hover:border-ink"
-                    >
-                      Xarita
-                    </Link>
-                  </div>
-                </div>
-              </li>
-            );
-          })}
+                <span>
+                  <span className="block font-display text-lg font-bold sm:text-2xl">{title}</span>
+                  <span className="mt-1 block text-sm text-white/85 sm:text-base">{text}</span>
+                </span>
+              </Link>
+            </li>
+          ))}
         </ul>
       </section>
 
-      <section aria-labelledby="promos" className="mt-16">
-        <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-          <h2 id="promos" className="font-display text-2xl font-bold">
-            Hozirgi aksiyalar
-          </h2>
-          {promos.length > 3 && (
-            <Link href="/promotions" className="whitespace-nowrap font-medium underline underline-offset-4">
-              Hammasi ({promos.length})
+      {/* Featured stores on the night-lapis band. */}
+      <section aria-labelledby="featured" className="band-ink py-14 sm:py-20">
+        <div className="shell">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <h2 id="featured" className="font-display text-3xl font-bold tracking-tight sm:text-5xl">
+                Tanlangan do&apos;konlar
+              </h2>
+              <p className="mt-3 max-w-[52ch] text-white/85">Aksiyasi bor do&apos;konlar va har toifadan bittadan.</p>
+            </div>
+            <Link
+              href="/stores"
+              className="rounded-full px-7 py-3 font-medium text-white ring-1 ring-white/50 transition-colors hover:bg-white hover:text-[#15233b]"
+            >
+              Barcha do&apos;konlar
             </Link>
-          )}
+          </div>
+          <ul className="mt-10 grid gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-4">
+            {featured.map((s) => (
+              <StoreCard key={s.id} store={s} hasPromo={promoSet.has(s.id)} />
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* Running promotions as cards. */}
+      <section aria-labelledby="promos" className="shell py-14 sm:py-20">
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <h2 id="promos" className="font-display text-3xl font-bold tracking-tight sm:text-5xl">
+            Aksiyalar
+          </h2>
+          <Link href="/promotions" className="rounded-full px-7 py-3 font-medium ring-1 ring-line hover:bg-mist">
+            Barcha aksiyalar
+          </Link>
         </div>
         {promos.length ? (
-          <ul className="mt-3 divide-y divide-line border-t border-line">
+          <ul className="mt-8 grid gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
             {promos.slice(0, 3).map((p) => (
-              <PromoRow key={p.id} promo={p} />
+              <PromoCard key={p.id} promo={p} mallName={settings.mall_name} />
             ))}
           </ul>
         ) : (
-          <p className="mt-3 text-muted">Hozir faol aksiya yo'q. Yangi aksiyalar shu yerda chiqadi.</p>
+          <p className="mt-6 text-muted">Hozir faol aksiya yo&apos;q. Yangi aksiyalar shu yerda chiqadi.</p>
         )}
       </section>
 
-      </div>
+      {/* The directory board at the entrance: one coloured column per floor. */}
+      <section aria-labelledby="floors" className="bg-mist py-14 sm:py-20">
+        <div className="shell">
+          <h2 id="floors" className="font-display text-3xl font-bold tracking-tight sm:text-5xl">
+            Qavatlar
+          </h2>
+          <ul className="mt-8 grid gap-4 sm:gap-5 md:grid-cols-3">
+            {floors.map((f) => {
+              const count = stores.filter((s) => s.floor_id === f.id).length;
+              const [, what] = f.name_uz.split(": ");
+              return (
+                <li key={f.id} className="flex flex-col overflow-hidden rounded-3xl bg-paper ring-1 ring-line">
+                  <span className={`${FLOOR_BG[f.level]} flex items-end justify-between px-6 pb-4 pt-8 text-white`}>
+                    <span className="font-display text-6xl font-bold leading-none">{f.level}</span>
+                    <span className="text-sm font-medium opacity-90">{count} ta do&apos;kon</span>
+                  </span>
+                  <span className="flex flex-1 flex-col justify-between gap-5 p-6">
+                    <span>
+                      <span className="block font-semibold">{f.level}-qavat</span>
+                      {what && <span className="mt-1 block text-muted">{what[0].toUpperCase() + what.slice(1)}</span>}
+                    </span>
+                    <span className="flex gap-2">
+                      <Link href={`/stores?qavat=${f.level}`} className="rounded-full px-4 py-2 text-sm font-medium ring-1 ring-line hover:bg-mist">
+                        Do&apos;konlar
+                      </Link>
+                      <Link href={`/map?qavat=${f.level}`} className="rounded-full px-4 py-2 text-sm font-medium ring-1 ring-line hover:bg-mist">
+                        Xaritada
+                      </Link>
+                    </span>
+                  </span>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      </section>
+
+      {/* Inside the mall: three places, each with its photo. */}
+      <section aria-labelledby="inside" className="shell py-14 sm:py-20">
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <h2 id="inside" className="font-display text-3xl font-bold tracking-tight sm:text-5xl">
+            {settings.mall_name} ichida
+          </h2>
+          <Link href="/about" className="rounded-full px-7 py-3 font-medium ring-1 ring-line hover:bg-mist">
+            Biz haqimizda
+          </Link>
+        </div>
+        <ul className="mt-8 grid gap-4 sm:gap-5 md:grid-cols-3">
+          {[
+            { img: "/images/atrium.jpg", alt: "Uch qavatli atrium va eskalatorlar", title: "Atrium", text: "Uch qavat bitta yorug' maydon atrofida", href: "/map" },
+            { img: "/images/food-court.jpg", alt: "Foodcourt terrasa kechqurun", title: "Foodcourt terrasa", text: "3-qavat, shaharga qaragan", href: "/map?qavat=3" },
+            { img: "/images/kids-zone.jpg", alt: "Bolalar o'yin zonasi", title: "Bolalar zonasi", text: "3-qavat, atrium yonida", href: "/map?qavat=3" },
+          ].map((p) => (
+            <li key={p.title}>
+              <Link href={p.href} className="group relative block overflow-hidden rounded-3xl">
+                <Image
+                  src={p.img}
+                  alt={p.alt}
+                  width={1920}
+                  height={1080}
+                  sizes="(min-width: 768px) 33vw, 100vw"
+                  className="aspect-[4/3] object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                />
+                <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0d1525]/85 to-transparent p-6 pt-16 text-white">
+                  <span className="block font-display text-xl font-bold">{p.title}</span>
+                  <span className="mt-1 block text-sm opacity-85">{p.text}</span>
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
     </>
   );
 }
