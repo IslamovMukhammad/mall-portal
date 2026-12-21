@@ -11,6 +11,26 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-21 — Visitor pages release 0.6.0 (about, parking, how to get here, contacts, careers, leasing, new header/footer, map popover); admin moves to 0.7.0, tenants/coupons to 0.8.0, Wi-Fi to 0.9.0
+Why: developer's request after comparing with Tashkent City Mall (docs/research/tcmall-teardown-2026-12-21.md): the site looked too simple next to real malls. Visitor-facing gaps (parking, directions, about, contacts) are cheaper and more visible than admin work, and the bot's links already lead here.
+Rejected: copying TCM's look (cream, copper, serif) — we keep our own wayfinding identity and take only the solutions.
+Revisit when: the 2026-12-25 checkpoint.
+
+## 2026-12-21 — Infinity Mall facts are computed from the floor-plan geometry (1 map unit = 0.1 m); parking is 2 underground levels with 600 spaces to match the generated image
+Why: one source of truth — unit areas, leasable area and floor area come from web/src/lib/floorplan.ts, so the about page, leasing page and map cannot disagree; a test checks it. Images were checked against the facts (docs/brainstorm/05 §3): the parking image shows two levels, so the facts say two levels; a kids' zone is added on floor 3 because an image shows one.
+Rejected: hand-typed numbers (drift); regenerating images to fit invented numbers.
+Revisit when: real floor plans arrive.
+
+## 2026-12-21 — "How to get here" uses a schematic map, not a real location
+Why: Infinity Mall is invented; pinning a real Tashkent address would show someone else's building. The developer did not object to this recommended option (docs/brainstorm/05 §5). A real map link appears once settings.map_url is filled.
+Rejected: a Yandex/Google map embed on a made-up spot.
+Revisit when: the mall has a real address.
+
+## 2026-12-21 — Generated images are shown without an "AI-generated" label (developer override)
+Why: developer's decision — the whole site is a demo (invented mall, stores and contacts are already labelled as demo in the footer and README), so a per-image label adds nothing and hurts the look. Images contain no real brands, logos or text.
+Rejected: a caption under every image (the AI's original proposal).
+Revisit when: the site is used for a real mall — real photos replace the generated ones.
+
 ## 2026-12-21 — Two Telegram bots (prod on the webhook, dev on local polling); webhook secret checked before grammY
 Why: Telegram delivers a bot's updates either to a webhook or to polling, not both, so testing on a laptop would break the live bot. The secret header is compared in constant time before grammY runs, because grammY calls Telegram's getMe before its own secret check — measured: unauthenticated requests caused an outbound call and a 500 with a bad token; now they get 401 with no call.
 Rejected: one bot for both (local tests break production); relying only on grammY's secret check.

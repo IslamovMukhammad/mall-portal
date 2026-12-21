@@ -31,6 +31,18 @@ describe("floor plans", () => {
     expect(new Set(codes).size).toBe(codes.length);
   });
 
+  it("keeps services apart from shops, the atrium and each other", () => {
+    for (const plan of FLOOR_PLANS) {
+      const solid = plan.amenities.filter((a) => a.kind !== "entrance");
+      for (const [i, a] of solid.entries()) {
+        expect(inside(a, OUTLINE), `${a.label} leaves the building`).toBe(true);
+        for (const u of plan.units) expect(overlaps(a, u), `${a.label} covers ${u.code}`).toBe(false);
+        if (a.kind !== "escalator") expect(overlaps(a, ATRIUM), `${a.label} covers the atrium`).toBe(false);
+        for (const b of solid.slice(i + 1)) expect(overlaps(a, b), `${a.label} overlaps ${b.label}`).toBe(false);
+      }
+    }
+  });
+
   it("keeps zones inside the building and apart from each other and the atrium", () => {
     for (const plan of FLOOR_PLANS) {
       for (const [i, u] of plan.units.entries()) {

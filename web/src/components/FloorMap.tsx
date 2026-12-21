@@ -78,13 +78,15 @@ export function FloorMap({
   const selected = stores.find((s) => s.slug === selectedSlug);
   const activeCategory = categories.find((c) => c.slug === category);
 
-  const focusUnit = useCallback((code: string) => {
+  const focusUnit = useCallback((code: string, zoomOnPhone = false) => {
     const time = prefersReducedMotion() ? 0 : 350;
+    // On a phone the whole floor is small: zoom in on a chosen store so its popover is readable.
+    const scale = zoomOnPhone && window.innerWidth < 640 ? 1.6 : 1;
     // Centre the zone without zooming (scale 1): on a wide screen the whole floor stays
     // visible; on a phone the map pans so the store is in view. Two frames: a floor
     // switch must render the target zone first.
     requestAnimationFrame(() =>
-      requestAnimationFrame(() => zoomRef.current?.zoomToElement(`unit-${code}`, 1, time)),
+      requestAnimationFrame(() => zoomRef.current?.zoomToElement(`unit-${code}`, scale, time)),
     );
   }, []);
 
@@ -92,7 +94,7 @@ export function FloorMap({
     (store: MapStore) => {
       setSelectedSlug(store.slug);
       setLevel(store.level);
-      focusUnit(store.unit_code);
+      focusUnit(store.unit_code, true);
       window.history.replaceState(null, "", mapUrl(store.slug, category));
       sendEvent({ type: "map_open", store_id: store.id });
     },
@@ -256,12 +258,13 @@ export function FloorMap({
                     />
                   );
                 })}
+                {selected && selected.level === level && <Popover store={selected} unit={plan.units.find((u) => u.code === selected.unit_code)} level={level} onClose={() => { setSelectedSlug(undefined); window.history.replaceState(null, "", mapUrl(undefined, category)); }} />}
               </svg>
             </TransformComponent>
           </TransformWrapper>
         </div>
 
-        <Legend level={level} hasEmpty={plan.units.some((u) => !byUnit.has(u.code))} />
+        <Legend level={level} hasEmpty={plan.units.some((u) => !byUnit.has(u.code))} kinds={plan.amenities.map((a) => a.kind)} />
 
         <div className="mt-4 min-h-[5.5rem] rounded-2xl border border-line p-4" aria-live="polite">
           {selected ? (
@@ -444,6 +447,46 @@ function AmenityIcon({ kind, x, y, size }: { kind: AmenityKind; x: number; y: nu
           <path d="M3 12h11M10 8l4 4-4 4" {...line} />
         </>
       )}
+      {kind === "info" && (
+        <>
+          <circle cx={12} cy={12} r={9} {...line} />
+          <path d="M12 11v6" {...line} />
+          <circle cx={12} cy={7.5} r={1.2} fill="currentColor" />
+        </>
+      )}
+      {kind === "atm" && (
+        <>
+          <rect x={3} y={6} width={18} height={12} rx={2} {...line} />
+          <circle cx={12} cy={12} r={2.5} {...line} />
+          <path d="M6 9.5v5M18 9.5v5" {...line} />
+        </>
+      )}
+      {kind === "baby" && (
+        <>
+          <path d="M4 10h13a3 3 0 0 1-3 6H8a4 4 0 0 1-4-4z" {...line} />
+          <path d="M17 10l2-4h2" {...line} />
+          <circle cx={8} cy={19} r={1.6} {...line} />
+          <circle cx={14} cy={19} r={1.6} {...line} />
+        </>
+      )}
+      {kind === "prayer" && (
+        <>
+          <path d="M5 21V11a7 7 0 0 1 14 0v10z" {...line} />
+          <path d="M9 21v-6a3 3 0 0 1 6 0v6" {...line} />
+        </>
+      )}
+      {kind === "kids" && (
+        <>
+          <circle cx={12} cy={8} r={5} {...line} />
+          <path d="M12 13l-1.5 2h3zM12 15c0 3-2 4-2 6" {...line} />
+        </>
+      )}
+      {kind === "food" && (
+        <>
+          <path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10" {...line} />
+          <path d="M17 21V3c-2 1-3 4-3 7h3" {...line} />
+        </>
+      )}
     </g>
   );
 }
@@ -461,6 +504,17 @@ function AmenityShape({ a }: { a: Amenity }) {
       </g>
     );
   }
+  if (a.kind === "kids" || a.kind === "food") {
+    return (
+      <g aria-hidden color="var(--color-ink)">
+        <rect x={a.x} y={a.y} width={a.w} height={a.h} rx={18} fill="var(--color-paper)" fillOpacity={0.6} stroke="var(--color-muted)" strokeWidth={1.5} strokeDasharray="5 5" />
+        <AmenityIcon kind={a.kind} x={a.x + 16} y={a.y + a.h / 2 - 16} size={32} />
+        <text x={a.x + 58} y={a.y + a.h / 2 + 6} fontSize={16} fontWeight={700} fill="var(--color-ink)">
+          {a.label}
+        </text>
+      </g>
+    );
+  }
   const icon = 32;
   return (
     <g aria-hidden color="var(--color-ink)">
@@ -473,13 +527,21 @@ function AmenityShape({ a }: { a: Amenity }) {
   );
 }
 
-function Legend({ level, hasEmpty }: { level: number; hasEmpty: boolean }) {
-  const items: { kind: AmenityKind; label: string }[] = [
-    { kind: "lift", label: "Lift" },
-    { kind: "escalator", label: "Eskalator" },
-    { kind: "wc", label: "Hojatxona" },
-    ...(level === 1 ? [{ kind: "entrance" as const, label: "Kirish" }] : []),
-  ];
+const LEGEND_LABEL: Record<AmenityKind, string> = {
+  lift: "Lift",
+  escalator: "Eskalator",
+  wc: "Hojatxona",
+  entrance: "Kirish",
+  info: "Info-stoyka",
+  atm: "Bankomat",
+  baby: "Ona va bola xonasi",
+  prayer: "Namozxona",
+  kids: "Bolalar zonasi",
+  food: "Foodcourt",
+};
+
+function Legend({ level, hasEmpty, kinds }: { level: number; hasEmpty: boolean; kinds: AmenityKind[] }) {
+  const items = [...new Set(kinds)].map((kind) => ({ kind, label: LEGEND_LABEL[kind] }));
   return (
     <ul aria-label="Xarita belgilari" className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-muted">
       {items.map((i) => (
@@ -505,5 +567,52 @@ function Legend({ level, hasEmpty }: { level: number; hasEmpty: boolean }) {
         </li>
       )}
     </ul>
+  );
+}
+
+/** A small card above (or below) the chosen store, drawn in map coordinates so it moves with zoom and pan. */
+function Popover({ store, unit, level, onClose }: { store: MapStore; unit?: Unit; level: number; onClose: () => void }) {
+  if (!unit) return null;
+  const w = 290;
+  const h = 104;
+  const below = unit.y < VIEWBOX.height / 2; // top-row stores get the card below them
+  const x = Math.min(Math.max(unit.x + unit.w / 2 - w / 2, 20), VIEWBOX.width - w - 20);
+  const y = below ? unit.y + unit.h + 12 : unit.y - h - 12;
+  const name = store.name.length > 24 ? `${store.name.slice(0, 23)}…` : store.name;
+  return (
+    <g className="map-popover" pointerEvents="all">
+      <rect x={x} y={y} width={w} height={h} rx={14} fill="var(--color-paper)" stroke={FLOOR_FILL[level]} strokeWidth={2.5} filter="drop-shadow(0 6px 14px rgb(0 0 0 / 0.18))" />
+      <text x={x + 18} y={y + 32} fontSize={19} fontWeight={700} fill="var(--color-ink)">
+        {store.categoryIcon ? `${store.categoryIcon} ` : ""}
+        {name}
+      </text>
+      <text x={x + 18} y={y + 56} fontSize={14} fill="var(--color-muted)">
+        {store.level}-qavat, {store.unit_code}-joy, {store.category}
+      </text>
+      <a href={`/stores/${store.slug}`}>
+        <text x={x + 18} y={y + 86} fontSize={15} fontWeight={700} fill={FLOOR_FILL[level]} textDecoration="underline">
+          Do&apos;kon sahifasi
+        </text>
+      </a>
+      <g
+        role="button"
+        tabIndex={0}
+        aria-label="Yopish"
+        onClick={(e) => {
+          e.stopPropagation();
+          onClose();
+        }}
+        onKeyDown={(e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            onClose();
+          }
+        }}
+        className="cursor-pointer"
+      >
+        <rect x={x + w - 40} y={y + 8} width={30} height={30} rx={8} fill="transparent" />
+        <path d={`M${x + w - 31} ${y + 17}l12 12M${x + w - 19} ${y + 17}l-12 12`} stroke="var(--color-muted)" strokeWidth={2} strokeLinecap="round" />
+      </g>
+    </g>
   );
 }

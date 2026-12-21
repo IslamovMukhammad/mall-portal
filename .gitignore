@@ -21,3 +21,6 @@ Thumbs.db
 
 # local AI tool state (keep shared config)
 .claude/settings.local.json
+
+# Original AI-generated images (large); optimised copies live in web/public/images
+design/

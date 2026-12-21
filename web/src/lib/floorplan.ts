@@ -14,7 +14,7 @@
 
 export type Rect = { x: number; y: number; w: number; h: number };
 export type Unit = Rect & { code: string };
-export type AmenityKind = "lift" | "escalator" | "wc" | "entrance";
+export type AmenityKind = "lift" | "escalator" | "wc" | "entrance" | "info" | "atm" | "baby" | "prayer" | "kids" | "food";
 export type Amenity = Rect & { kind: AmenityKind; label: string };
 export type FloorPlan = { level: number; units: Unit[]; amenities: Amenity[] };
 
@@ -51,10 +51,23 @@ function floor(level: number): FloorPlan {
     { kind: "escalator", label: "Eskalator", x: 385, y: 272, w: 100, h: 76 },
     { kind: "escalator", label: "Eskalator", x: 515, y: 272, w: 100, h: 76 },
   ];
+  // Small services sit in the corridor; "kids" and "food" are open areas drawn as zones.
   if (level === 1) {
     amenities.push(
       { kind: "entrance", label: "Kirish", x: 10, y: 200, w: 14, h: 45 },
       { kind: "entrance", label: "Kirish", x: 976, y: 355, w: 14, h: 45 },
+      { kind: "info", label: "Info", x: 150, y: 262, w: 80, h: 76 },
+      { kind: "atm", label: "Bankomat", x: 770, y: 262, w: 80, h: 76 },
+    );
+  }
+  if (level === 2) {
+    amenities.push({ kind: "baby", label: "Ona va bola", x: 770, y: 262, w: 90, h: 76 });
+  }
+  if (level === 3) {
+    amenities.push(
+      { kind: "kids", label: "Bolalar zonasi", x: 120, y: 250, w: 225, h: 100 },
+      { kind: "food", label: "Foodcourt", x: 655, y: 250, w: 155, h: 100 },
+      { kind: "prayer", label: "Namozxona", x: 820, y: 262, w: 70, h: 76 },
     );
   }
   return { level, units, amenities };
