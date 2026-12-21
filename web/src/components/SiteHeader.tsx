@@ -1,7 +1,10 @@
 import Link from "next/link";
 
-// Only pages that exist are linked. Map (Stage 2) and promotions (Stage 3) join later.
-const NAV = [{ href: "/stores", label: "Do'konlar" }];
+// Only pages that exist are linked. Promotions join in Stage 3.
+const NAV = [
+  { href: "/stores", label: "Do'konlar" },
+  { href: "/map", label: "Xarita" },
+];
 
 export function SiteHeader() {
   return (

@@ -110,6 +110,12 @@ async function StoreContent({ slug }: { slug: string }) {
             ))}
           </dl>
           <div className="mt-6 flex flex-col gap-2">
+            <Link
+              href={`/map?store=${store.slug}`}
+              className="rounded-xl border border-ink px-4 py-3 text-center font-medium hover:bg-mist"
+            >
+              Xaritada ko'rish
+            </Link>
             {store.phone && (
               <ContactLink
                 kind="phone"
