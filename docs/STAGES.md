@@ -19,7 +19,7 @@ AI bu akkauntlarni ochmaydi, parol va tokenlarni ko'rmaydi (AGENTS.md: sirlar fa
 **Vazifalar:**
 - [ ] `web/` da Next.js 16 + TypeScript + Tailwind loyihasi, ESLint, Vitest
 - [ ] Dizayn asoslari: ranglar, shrift, spacing (minimalistik premium), layout, header/footer, mobil menyu
-- [ ] Supabase migratsiyasi: barcha jadvallar, RLS, `pg_trgm` indeksi
+- [ ] Supabase migratsiyasi: barcha jadvallar, RLS, indekslar
 - [ ] `seed.sql`: Infinity Mall — 3 qavat, 10 toifa, 30 do'kon, 6 aksiya (demo, o'ylab topilgan)
 - [ ] `lib/search.ts`: normallashtirish (oʻ/o'/o‘, kirill→lotin) + unit testlar
 - [ ] `/stores`: qidiruv, toifa va qavat filtrlari, "Aksiya bor" filtri, serverda render

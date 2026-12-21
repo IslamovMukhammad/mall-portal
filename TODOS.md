@@ -8,7 +8,7 @@ Phase 4 starts today (2026-12-21): Stage 1 — foundation, catalog, store page (
 - [ ] Developer: confirm Node.js 22 LTS (node -v)
 - [ ] Stage 1: scaffold web/ (Next.js 16, TypeScript, Tailwind, ESLint, Vitest)
 - [ ] Stage 1: design basics (colors, type, layout, header/footer, mobile menu)
-- [ ] Stage 1: Supabase migration (tables, RLS, pg_trgm) and seed (Infinity Mall: 3 floors, 10 categories, 30 stores, 6 promotions)
+- [ ] Stage 1: Supabase migration (tables, RLS, indexes) and seed (Infinity Mall: 3 floors, 10 categories, 30 stores, 6 promotions)
 - [ ] Stage 1: lib/search.ts normalisation (Latin/Cyrillic) with unit tests
 - [ ] Stage 1: /stores with search and filters, /stores/[slug] store page
 - [ ] Stage 1: /api/events (search, search_zero, store_view, contact_click) and /api/health

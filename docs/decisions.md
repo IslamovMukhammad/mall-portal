@@ -11,6 +11,11 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-21 — Store search runs in TypeScript over a cached store list, not with pg_trgm (supersedes the pg_trgm part of "Database, auth and file storage: Supabase")
+Why: the mall has 30 demo stores (a real one has a few hundred). Filtering a cached list in memory takes well under a millisecond, and one normalize() function in web/src/lib/search.ts gives the website and the bot exactly the same results — tested in tests/search.test.ts (12 cases: apostrophe forms, Cyrillic, 2026 reform letters). Cross-script brand names ("найк" for Nike) are handled by a stores.aliases column.
+Rejected: pg_trgm in Postgres (the same normalisation would have to be written twice, in SQL and in TS); Supabase full-text search (no Uzbek dictionary).
+Revisit when: there are more than ~5,000 searchable items, or product search arrives — then move search into Postgres (pg_trgm on a normalised column).
+
 ## 2026-12-21 — Tests: Vitest for logic, Playwright for one end-to-end smoke path
 Why: the risky logic is pure functions (search normalisation, active-promo filter, report aggregation, bot handlers) — fast unit tests protect them. One Playwright path (search → store → map) checks the whole site before release.
 Rejected: full E2E coverage (no time in 7 days); no tests (AGENTS.md requires tests for important logic).

@@ -47,7 +47,7 @@ Shuning uchun TZ dagi "bot sayt bilan bir bazaga ulangan" talabi o'z-o'zidan baj
 |---|---|---|
 | Frontend | Next.js 16 (App Router), TypeScript, Tailwind CSS | 2026-12-21 — stack |
 | Backend | Next.js route handlers + server actions (alohida server yo'q) | 2026-12-21 — stack |
-| Database | Supabase Postgres (+ `pg_trgm`) | 2026-12-21 — database |
+| Database | Supabase Postgres | 2026-12-21 — database |
 | Hosting | Vercel (Hobby, demo uchun) | 2026-12-21 — hosting |
 | Auth | Supabase Auth (email + parol), faqat adminlar; `admins` jadvali bilan ruxsat | 2026-12-21 — database |
 | Rasmlar | Supabase Storage (`public` bucket), `next/image` | 2026-12-21 — database |
@@ -74,7 +74,7 @@ erDiagram
 | `settings` | `mall_name`, `address`, `hours`, `phone`, `telegram`, `instagram`, `map_url` | Bitta qator. Bosh sahifa va bot uchun |
 | `floors` | `id`, `level` (1–3), `name_uz`, `name_ru` | SVG fayl: `web/public/maps/floor-{level}.svg` |
 | `categories` | `id`, `slug`, `name_uz`, `name_ru`, `icon`, `sort` | Erkaklar, ayollar, bolalar kiyimi, poyabzal, kosmetika, ... |
-| `stores` | `id`, `slug` (unikal), `name`, `category_id`, `floor_id`, `unit_code` (SVG dagi `id`, unikal), `short_description_uz/ru`, `description_uz/ru`, `product_types` (text[]), `origin` (masalan "Turkiya"), `logo_url`, `photos` (text[]), `phone`, `telegram`, `instagram`, `hours`, `is_temporarily_closed`, `search_text`, `updated_at` | `unit_code` xarita bilan bog'lovchi kalit |
+| `stores` | `id`, `slug` (unikal), `name`, `category_id`, `floor_id`, `unit_code` (SVG dagi `id`, unikal), `short_description_uz/ru`, `description_uz/ru`, `product_types` (text[]), `origin` (masalan "Turkiya"), `aliases` (text[], boshqa yozilishlar: "найк"), `logo_url`, `photos` (text[]), `phone`, `telegram`, `instagram`, `hours`, `is_temporarily_closed`, `search_text`, `updated_at` | `unit_code` xarita bilan bog'lovchi kalit |
 | `promotions` | `id`, `store_id` (null = savdo markazi aksiyasi), `title_uz/ru`, `description_uz/ru`, `conditions_uz/ru`, `image_url`, `starts_at`, `ends_at`, `is_published` | **Faol** = `is_published` va `now()` `starts_at`–`ends_at` orasida |
 | `events` | `id`, `type`, `source` (`web` / `bot`), `store_id`, `promotion_id`, `query`, `results_count`, `created_at` | Shaxsiy ma'lumot **yo'q** (IP, Telegram ID yozilmaydi) |
 | `admins` | `user_id` (Supabase Auth), `email`, `created_at` | Kim admin panelga kira oladi |
@@ -86,11 +86,12 @@ erDiagram
 **Hisobot:** `date_trunc('day' | 'week' | 'month', created_at)` bo'yicha guruhlash. Masalan, kunlik
 kartochka ko'rishlar va eng ko'p bosilgan 10 ta do'kon.
 
-**Qidiruv:**
-- `stores.search_text` = kichik harfli lotin nom + toifa + `product_types`. Undagi `oʻ/o'/o‘` va `gʻ/g'` bir xil ko'rinishga keltiriladi.
-- So'rov ham shunday normallashtiriladi, kirill harflar lotinga o'giriladi.
-- So'rovdagi `ILIKE` + `pg_trgm` GIN indeksi.
-- Normallashtirish funksiyasi bitta joyda (`web/src/lib/search.ts`) turadi va sayt bilan bot uni umumiy ishlatadi.
+**Qidiruv** (`decisions.md` 2026-12-21 — search):
+- Barcha do'konlar ro'yxati keshlanadi (`'use cache'`). Qidiruv shu ro'yxat ustida TypeScript'da, `web/src/lib/search.ts` orqali bajariladi.
+- `normalize()` hamma yozuv turini bitta ko'rinishga keltiradi: kirill → lotin, oʻ/o'/o‘ → o, 2026 yilgi yangi harflar (ō, ğ, ş, ç) → bugungi yozilish.
+- Har bir so'z do'kon nomida yoki kalit so'zlarda (toifa, `product_types`, `aliases`) bo'lishi kerak.
+- Nomga mos kelgan natija yuqoriroq turadi.
+- Sayt ham, bot ham shu bitta funksiyani ishlatadi, shuning uchun natijalar bir xil chiqadi.
 
 ## 4. Asosiy oqimlar (flows)
 
