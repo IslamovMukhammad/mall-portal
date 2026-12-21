@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 import { ContactLink } from "@/components/ContactLink";
 import { FloorPlate } from "@/components/FloorPlate";
 import { StoreRow } from "@/components/StoreRow";
@@ -28,8 +29,19 @@ export async function generateMetadata({ params }: PageProps<"/stores/[slug]">):
   };
 }
 
-export default async function StorePage({ params }: PageProps<"/stores/[slug]">) {
-  const found = await findStore((await params).slug);
+export default function StorePage({ params }: PageProps<"/stores/[slug]">) {
+  // params are URL data: read them inside <Suspense> so the page shell can be shown at once.
+  return (
+    <Suspense fallback={<div className="mx-auto max-w-5xl px-4 pt-10 text-muted sm:px-6">Yuklanmoqda…</div>}>
+      {params.then(({ slug }) => (
+        <StoreContent slug={slug} />
+      ))}
+    </Suspense>
+  );
+}
+
+async function StoreContent({ slug }: { slug: string }) {
+  const found = await findStore(slug);
   if (!found) notFound();
   const { store, catalog } = found;
   const promoSet = new Set(catalog.promoStoreIds);
@@ -64,7 +76,9 @@ export default async function StorePage({ params }: PageProps<"/stores/[slug]">)
             </p>
           )}
         </div>
-        <FloorPlate level={store.floor.level} code={store.unit_code} size="lg" />
+        <div className="self-start">
+          <FloorPlate level={store.floor.level} code={store.unit_code} size="lg" />
+        </div>
       </header>
 
       <div className="mt-8 grid gap-10 md:grid-cols-[1fr_18rem]">

@@ -137,8 +137,8 @@ sequenceDiagram
 ## 5. Xavfsizlik
 
 - **Sirlar** faqat `.env.local` (lokal) va Vercel Environment Variables'da saqlanadi. Repoda faqat bo'sh qiymatli `.env.example` turadi.
-  - `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`: brauzerga chiqadi. Bu xavfsiz, chunki RLS himoya qiladi.
-  - `SUPABASE_SERVICE_ROLE_KEY`, `TELEGRAM_BOT_TOKEN`, `TELEGRAM_WEBHOOK_SECRET`, `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN`: **faqat server**. Hech qachon `NEXT_PUBLIC_` prefiksi bilan berilmaydi.
+  - `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` (`sb_publishable_…`): brauzerga chiqadi. Bu xavfsiz, chunki RLS himoya qiladi.
+  - `SUPABASE_SECRET_KEY` (`sb_secret_…`, service role), `TELEGRAM_BOT_TOKEN`, `TELEGRAM_WEBHOOK_SECRET`, `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN`: **faqat server**. Hech qachon `NEXT_PUBLIC_` prefiksi bilan berilmaydi.
 - **RLS (Row Level Security)** hamma jadvalda yoqiladi:
   - anon: `stores`, `categories`, `floors`, `settings` va faol `promotions` ni faqat o'qiy oladi;
   - `events`, `admins`, `audit_log` ga anon kira olmaydi.

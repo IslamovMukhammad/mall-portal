@@ -45,7 +45,7 @@ export function SearchBox({ autoFocus = false }: { autoFocus?: boolean }) {
           autoFocus={autoFocus}
           autoComplete="off"
           enterKeyHint="search"
-          placeholder="Do'kon nomi yoki mahsulot: krossovka, atir…"
+          placeholder="Do'kon yoki mahsulot, masalan: atir"
           className="w-full rounded-xl border border-line bg-paper px-4 py-3.5 text-base outline-none placeholder:text-muted focus:border-floor-1 focus:ring-2 focus:ring-floor-1/20"
         />
         {pending && (

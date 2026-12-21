@@ -52,7 +52,7 @@ async function Results({ filters }: { filters: CatalogFilters }) {
   const results = filterCatalog(stores, filters, promoStoreIds);
   const promoSet = new Set(promoStoreIds);
   const hasFilters = Boolean(filters.q || filters.category || filters.floor || filters.promo);
-  const chip = "shrink-0 rounded-full border px-3.5 py-1.5 text-sm font-medium";
+  const chip = "shrink-0 whitespace-nowrap rounded-full border px-3.5 py-1.5 text-sm font-medium";
 
   return (
     <>
