@@ -12,8 +12,15 @@ const memory = new Map<string, { count: number; resetAt: number }>();
 export async function rateLimit(key: string, limit: number, windowSec: number): Promise<Result> {
   const url = process.env.UPSTASH_REDIS_REST_URL;
   const token = process.env.UPSTASH_REDIS_REST_TOKEN;
-  if (url && token) return redisLimit(url, token, key, limit, windowSec);
+  if (url && token) {
+    const remote = await redisLimit(url, token, key, limit, windowSec);
+    if (remote) return remote;
+  }
+  return memoryLimit(key, limit, windowSec);
+}
 
+/** Per-instance counter: used when Redis is not configured or does not answer, so a limit never silently disappears. */
+function memoryLimit(key: string, limit: number, windowSec: number): Result {
   const now = Date.now();
   const entry = memory.get(key);
   if (!entry || entry.resetAt <= now) {
@@ -25,7 +32,7 @@ export async function rateLimit(key: string, limit: number, windowSec: number): 
   return { ok: entry.count <= limit, remaining: Math.max(0, limit - entry.count) };
 }
 
-async function redisLimit(url: string, token: string, key: string, limit: number, windowSec: number): Promise<Result> {
+async function redisLimit(url: string, token: string, key: string, limit: number, windowSec: number): Promise<Result | null> {
   const bucket = `rl:${key}:${Math.floor(Date.now() / (windowSec * 1000))}`;
   try {
     const res = await fetch(`${url}/pipeline`, {
@@ -37,6 +44,6 @@ async function redisLimit(url: string, token: string, key: string, limit: number
     const [[, count]] = (await res.json()) as [[unknown, number], unknown];
     return { ok: count <= limit, remaining: Math.max(0, limit - count) };
   } catch {
-    return { ok: true, remaining: limit }; // fail open: analytics must never break the site
+    return null; // Redis unreachable: fall back to the in-memory counter
   }
 }
