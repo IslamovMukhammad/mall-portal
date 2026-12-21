@@ -17,7 +17,7 @@ export default function MapPage({ searchParams }: PageProps<"/map">) {
         Do'konni bosing: u o'z qavatida rang bilan belgilanadi. Xaritani barmoq bilan surish va kattalashtirish mumkin.
       </p>
       <div className="mt-6">
-        <Suspense fallback={<div className="h-[440px] rounded-2xl border border-line bg-mist" />}>
+        <Suspense fallback={<div className="min-h-screen"><div className="h-[440px] rounded-2xl border border-line bg-mist" /></div>}>
           {searchParams.then((sp) => (
             <MapContent
               slug={typeof sp.store === "string" ? sp.store : undefined}

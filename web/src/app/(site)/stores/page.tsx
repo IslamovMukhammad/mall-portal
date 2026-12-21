@@ -21,7 +21,7 @@ export default function StoresPage({ searchParams }: PageProps<"/stores">) {
           <SearchBox />
         </Suspense>
       </div>
-      <Suspense fallback={<p className="mt-8 text-muted">Do'konlar yuklanmoqda…</p>}>
+      <Suspense fallback={<p className="mt-8 min-h-screen text-muted">Do'konlar yuklanmoqda…</p>}>
         {searchParams.then((sp) => (
           <Results filters={parseFilters(sp)} />
         ))}

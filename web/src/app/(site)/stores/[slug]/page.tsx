@@ -34,7 +34,7 @@ export async function generateMetadata({ params }: PageProps<"/stores/[slug]">):
 // see decisions.md 2026-12-21 "soft 404".
 export default function StorePage({ params }: PageProps<"/stores/[slug]">) {
   return (
-    <Suspense fallback={<div className="mx-auto max-w-5xl px-4 pt-10 text-muted sm:px-6">Yuklanmoqda…</div>}>
+    <Suspense fallback={<div className="mx-auto min-h-screen max-w-5xl px-4 pt-10 text-muted sm:px-6">Yuklanmoqda…</div>}>
       {params.then(({ slug }) => (
         <StoreContent slug={slug} />
       ))}
