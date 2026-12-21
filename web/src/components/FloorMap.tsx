@@ -195,7 +195,7 @@ export function FloorMap({
                   aria-label={n === null ? `${p.level}-qavat` : `${p.level}-qavat, ${n} ta do'kon`}
                   className={`whitespace-nowrap rounded-full border px-3 py-2 text-sm font-medium sm:px-4 ${
                     active ? `${FLOOR_TAB_ACTIVE[p.level]} text-white` : "border-line hover:border-ink"
-                  } ${n === 0 && !active ? "opacity-50" : ""}`}
+                  } ${n === 0 && !active ? "border-dashed text-muted" : ""}`}
                 >
                   {p.level}-qavat{n !== null && <span className="ml-1.5 tabular-nums">· {n}</span>}
                 </button>
