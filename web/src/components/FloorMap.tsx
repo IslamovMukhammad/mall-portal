@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { TransformComponent, TransformWrapper, type ReactZoomPanPinchRef } from "react-zoom-pan-pinch";
+import { CategoryIcon, categoryPath } from "@/components/CategoryIcon";
 import { FloorPlate } from "@/components/FloorPlate";
 import { sendEvent } from "@/lib/events";
 import { ATRIUM, FLOOR_PLANS, OUTLINE, VIEWBOX, type Amenity, type AmenityKind, type Unit } from "@/lib/floorplan";
@@ -16,12 +17,11 @@ export type MapStore = {
   level: number;
   category: string;
   categorySlug: string;
-  categoryIcon: string | null;
   short: string | null;
   closed: boolean;
 };
 
-export type MapCategory = { slug: string; name: string; icon: string | null };
+export type MapCategory = { slug: string; name: string };
 
 const FLOOR_FILL: Record<number, string> = { 1: "var(--color-floor-1)", 2: "var(--color-floor-2)", 3: "var(--color-floor-3)" };
 const FLOOR_TAB_ACTIVE: Record<number, string> = {
@@ -164,7 +164,7 @@ export function FloorMap({
               <option value="">Barcha toifalar</option>
               {categories.map((c) => (
                 <option key={c.slug} value={c.slug}>
-                  {c.icon} {c.name}
+                  {c.name}
                 </option>
               ))}
             </select>
@@ -274,7 +274,8 @@ export function FloorMap({
           ) : activeCategory ? (
             <p className="text-muted">
               <span className="font-medium text-ink">
-                {activeCategory.icon} {activeCategory.name}
+                <CategoryIcon slug={activeCategory.slug} size={18} className="mr-1.5 inline-block align-[-3px]" />
+                {activeCategory.name}
               </span>
               : {Object.values(counts).reduce((a, b) => a + b, 0)} ta do'kon. Qavat tugmalaridagi son har qavatda nechtasi
               borligini ko'rsatadi; do'konni bossangiz, u alohida belgilanadi.
@@ -303,9 +304,7 @@ export function FloorMap({
                 >
                   <FloorPlate level={s.level} code={s.unit_code} />
                   <span className="min-w-0 flex-1 truncate">{s.name}</span>
-                  <span aria-hidden className="shrink-0">
-                    {s.categoryIcon}
-                  </span>
+                  <CategoryIcon slug={s.categorySlug} size={18} className="shrink-0 text-muted" />
                 </button>
               </li>
             ))}
@@ -386,11 +385,11 @@ function UnitShape({
       <text x={unit.x + 14} y={unit.y + 28} fontSize={16} fontWeight={700} fill={textColour} opacity={0.8}>
         {unit.code}
       </text>
-      {/* X1: category icon — the same emoji as the category chips across the site */}
-      {store?.categoryIcon && (
-        <text x={unit.x + unit.w - 14} y={unit.y + 32} textAnchor="end" fontSize={24} aria-hidden>
-          {store.categoryIcon}
-        </text>
+      {/* X1: category icon — the same line icon as in the store directory */}
+      {store && (
+        <svg x={unit.x + unit.w - 40} y={unit.y + 12} width={26} height={26} viewBox="0 0 24 24" aria-hidden>
+          <path d={categoryPath(store.categorySlug)} fill="none" stroke={textColour} strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" opacity={0.75} />
+        </svg>
       )}
       {lines.map((line, i) => (
         <text key={i} x={unit.x + 14} y={firstLineY + i * lineHeight} fontSize={18} fontWeight={600} fill={textColour}>
@@ -571,7 +570,6 @@ function Popover({ store, unit, level, onClose }: { store: MapStore; unit?: Unit
     <g className="map-popover max-sm:hidden" pointerEvents="all">
       <rect x={x} y={y} width={w} height={h} rx={14} fill="var(--color-paper)" stroke={FLOOR_FILL[level]} strokeWidth={2.5} filter="drop-shadow(0 6px 14px rgb(0 0 0 / 0.18))" />
       <text x={x + 18} y={y + 32} fontSize={19} fontWeight={700} fill="var(--color-ink)">
-        {store.categoryIcon ? `${store.categoryIcon} ` : ""}
         {name}
       </text>
       <text x={x + 18} y={y + 56} fontSize={14} fill="var(--color-muted)">

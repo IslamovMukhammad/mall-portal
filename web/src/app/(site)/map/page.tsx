@@ -41,7 +41,6 @@ async function MapContent({ slug, level, category }: { slug?: string; level?: nu
     level: s.floor.level,
     category: s.category.name_uz,
     categorySlug: s.category.slug,
-    categoryIcon: s.category.icon,
     short: s.short_description_uz,
     closed: s.is_temporarily_closed,
   }));
@@ -49,7 +48,7 @@ async function MapContent({ slug, level, category }: { slug?: string; level?: nu
   const used = new Set(stores.map((s) => s.category.slug));
   const mapCategories: MapCategory[] = categories
     .filter((c) => used.has(c.slug))
-    .map((c) => ({ slug: c.slug, name: c.name_uz, icon: c.icon }));
+    .map((c) => ({ slug: c.slug, name: c.name_uz }));
   const opened = slug ? stores.find((s) => s.slug === slug) : undefined;
   // key: a new deep link remounts the map on the right floor and zoom.
   return (
