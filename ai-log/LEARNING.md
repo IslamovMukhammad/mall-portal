@@ -68,7 +68,7 @@
 - **Nega:** Sahifaning o'zgarmas qismi (sarlavha, qidiruv maydoni) oldindan tayyorlanadi va darrov ko'rinadi; natijalar oqim bilan keladi. Baza har so'rovda emas, daqiqada bir marta so'raladi. Admin o'zgartirsa, `revalidateTag("catalog")` keshni darrov yangilaydi (Stage 5).
 - **Muqobil:** Har so'rovda bazadan o'qish — sodda, lekin sekinroq va bazaga ko'proq yuk.
 - **Tekshiruv savoli:** Agar `searchParams` ni `<Suspense>` siz o'qisak, Next.js 16 nima deydi va nega?
-- **Holat:** needs review
+- **Holat:** understood — 2026-12-21 dasturchi javobi: "katalog keshlangan bo'lsa ham URL'dagi qidiruv/filtrga qarab ro'yxat o'zgaradi; Suspense sahifani qotirmasdan natijalar chiqquncha yuklanish holatini ko'rsatadi" (to'g'ri).
 
 ## 2026-12-21 — `server-only` va `sendBeacon`
 - **Faza / stage:** 4, Stage 1
