@@ -17,7 +17,7 @@ export function PageHero({
 }) {
   return (
     <section className="relative isolate overflow-hidden">
-      <Image src={image} alt={alt} fill priority sizes="100vw" className="-z-10 object-cover" />
+      <Image src={image} alt={alt} fill priority sizes="100vw" className="hero-settle -z-10 object-cover" />
       <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#0d1525]/90 via-[#0d1525]/45 to-[#0d1525]/10" />
       <div className="shell flex min-h-[360px] flex-col justify-end pb-10 pt-24 text-white sm:min-h-[440px]">
         {crumb && (
