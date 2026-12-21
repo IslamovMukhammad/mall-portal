@@ -11,6 +11,11 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-21 — Unknown store and promotion URLs return a "soft 404" (not-found page + noindex, HTTP 200)
+Why: with Cache Components the prerendered shell is sent first, so a not-found check inside the page cannot change the status; `instant = false` does not help either (Next 16 docs, file-conventions/loading.md "Status codes"). Next adds `<meta name="robots" content="noindex">`, so search engines skip these URLs. Tried and measured on a local production build: still 200.
+Rejected: checking every slug in Proxy (one database call per request, before every page); turning off Cache Components (loses prerendered store pages and instant navigation).
+Revisit when: analytics or an SEO audit needs real 404 codes — then keep a small cached slug list and check it in Proxy.
+
 ## 2026-12-21 — Floor plans are stored as data (unit code → rectangle) and drawn as SVG by React (supersedes the "one SVG file per floor" part of "Floor map: hand-drawn inline SVG")
 Why: each zone becomes a real focusable button with an aria-label (keyboard and screen-reader access), and a test can prove that all 30 seeded stores have a zone on their own floor and that zones do not overlap (tests/floorplan.test.ts, 4 cases). Static SVG files would need parsing for both.
 Rejected: SVG files in public/maps/ injected with dangerouslySetInnerHTML (no React handlers, harder to test); an <img> SVG (not interactive).

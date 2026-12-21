@@ -2,7 +2,7 @@
 
 <p align="center">
   A website and Telegram bot that help shoppers in Tashkent find a store, see it on the floor map and catch current promotions before they visit.<br>
-  <sub>Version 0.2.0 · web + Telegram bot · Next.js · Supabase · grammY</sub>
+  <sub>Version 0.3.0 · web + Telegram bot · Next.js · Supabase · grammY</sub>
 </p>
 
 <p align="center"><a href="https://mall-portal-two.vercel.app"><b>Live demo</b></a> · <a href="#part-2-for-engineers">For engineers</a></p>
@@ -18,6 +18,12 @@
 A shopper in Tashkent who wants shoes, cosmetics or a kids' clothing store can't easily find out from home which stores a mall has, on which floor, or whether there is a discount this week. Many Uzbek mall websites are down, have broken directories, or use Telegram only as a one-way news channel ([research](docs/RESEARCH.md)).
 
 Infinity Mall Portal gives the mall one digital front door: a fast, mobile-first website and a Telegram bot. Both read from the same database. Marketing staff update stores and promotions in one admin panel, and management sees what shoppers search for.
+
+## The mall's front door, on the phone
+
+<img src="docs/readme/home.png" alt="Home page with a search box, category chips, a board of three coloured floor bands and the current promotions" width="100%">
+
+The home page answers the three questions people ask before a visit: is there a store for what I need, which floor is it on, and is there a discount right now. The floor board works like the sign at the mall entrance; each band opens that floor's stores or map.
 
 ## Find a store in two taps
 
@@ -37,9 +43,12 @@ A store page shows what the store sells, its floor and unit, opening hours, and 
 
 "Show on map" opens the right floor with the store lit up in that floor's colour. Lifts, escalators, toilets and entrances are marked. On a phone you can pinch and drag; the map slides to the store you picked. The list beside the map does the same job for keyboard and screen-reader users.
 
+## Never miss a running promotion
+
+Every promotion names its store, its floor and its last day ("31-dekabrgacha"), with a button to the store on the map. Ended promotions disappear by themselves: the database only returns the ones running now.
+
 ## Coming next (in build)
 
-- **Home page and promotions** (0.3.0).
 - **Telegram bot** (0.4.0): the same search and promotions inside Telegram.
 - **Admin panel and analytics reports** (0.5.0).
 

@@ -17,6 +17,22 @@ Source: <who asked>, <date> (<their words or the reason>)
 Then: git tag -a vX.Y.Z -m "Short description" && git push --tags
 -->
 
+## 2026-12-21 — Home page and promotions (0.3.0)
+Source: Stage 3 of docs/STAGES.md (TZ: "Bosh sahifa", "Aksiyalar", "muddati o'tgan aksiya faol bo'lmaydi")
+
+### Added
+- Home page: search, categories, a floor directory board (one coloured band per floor), current promotions, opening hours, address and phone.
+- Promotions page `/promotions` and a page for each promotion with its store, dates, conditions and "Xaritada ko'rish".
+- Only running promotions are shown; ended and not-yet-started ones disappear on their own (database rule + tested app rule).
+- Dates in Uzbek, in Tashkent time ("31-dekabrgacha").
+- "Aksiyalar" in the main menu; the map opens on a floor from the home page (`/map?qavat=2`).
+- Link previews for Telegram and social apps (Open Graph image), `sitemap.xml` and `robots.txt`.
+- `promo_view` event; `map_open` is also logged when the map opens from a link.
+
+### Fixed
+- Pages no longer jump while results load (layout shift 0.32 → 0 on `/stores`).
+- The mobile header and section headings no longer wrap at 360 px.
+
 ## 2026-12-21 — Interactive floor map (0.2.0)
 Source: Stage 2 of docs/STAGES.md (TZ: "Interaktiv xarita", "noto'g'ri do'konni ko'rsatmaslik")
 

@@ -93,3 +93,19 @@
 - **Muqobil:** Inkscape'da chizilgan tayyor SVG fayl — dizayner uchun qulay, lekin interaktivlik va test uchun uni parse qilish kerak.
 - **Tekshiruv savoli:** Agar yangi do'kon bazaga `unit_code = '3-11'` bilan qo'shilsa, qaysi test yiqiladi va nega bu yaxshi?
 - **Holat:** needs review — 2026-12-21 javob: "floor plan testi yiqiladi, chunki qavat va do'konlar soni oldindan aniq" (yo'nalish to'g'ri). Aniqrog'i: `tests/floorplan.test.ts` dagi "has a zone for every store, on the store's own floor" yiqiladi — seed'da 3-11 bor, rejada esa yo'q; do'kon saytda bor, xaritada ko'rinmas bo'lib qolardi. Dasturchi kodni o'qimaganini aytdi — test faylini birga o'qish kerak.
+
+## 2026-12-21 — CLS (layout shift): yuklanish holatiga joy ajratish
+- **Faza / stage:** 4, Stage 3
+- **Qaror / vaziyat:** Lighthouse `/stores` da 68 ball berdi: CLS 0.322. Sabab — natijalar kelguncha bir qatorlik "Yuklanmoqda…" ko'rsatilardi, sahifa qisqa bo'lib footer ekranda ko'rinardi va natijalar kelganda pastga sakrardi. Fallback'ga `min-h-screen` berildi → CLS 0, ball 84.
+- **Nega:** Google CLS'ni foydalanuvchi tajribasining asosiy ko'rsatkichi (Core Web Vitals) sifatida o'lchaydi: sakrab ketgan sahifada odam noto'g'ri tugmani bosib qo'yadi.
+- **Muqobil:** Haqiqiy skeleton (kulrang qatorlar) — chiroyliroq, lekin ko'proq kod.
+- **Tekshiruv savoli:** Nega footer'ning sakrashi CLS'ga kiradi, lekin ekrandan pastda turgan narsaning siljishi kirmaydi?
+- **Holat:** needs review
+
+## 2026-12-21 — "Soft 404": nega noma'lum sahifa 200 qaytaradi
+- **Faza / stage:** 4, Stage 3
+- **Qaror / vaziyat:** Cache Components bilan sahifa qobig'i oldin yuboriladi, HTTP status birinchi baytda belgilanadi (200). Keyin `notFound()` faqat "topilmadi" sahifasini va `noindex` tegini chiqara oladi.
+- **Nega muhim:** Har bir yangi texnologiya (streaming, PPR) o'z narxi bilan keladi. Biz hujjatni o'qib, o'lchab (lokal build'da curl), keyin qaror qildik — taxmin qilmadik.
+- **Muqobil:** Proxy'da slug tekshirish — haqiqiy 404, lekin har so'rovda bazaga murojaat.
+- **Tekshiruv savoli:** Qidiruv tizimi 200 + noindex sahifani qanday ko'radi?
+- **Holat:** needs review
