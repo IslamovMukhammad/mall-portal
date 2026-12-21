@@ -2,7 +2,7 @@
 
 <p align="center">
   A website and Telegram bot that help shoppers in Tashkent find a store, see it on the floor map and catch current promotions before they visit.<br>
-  <sub>Version 0.6.0 · web + Telegram bot · Next.js · Supabase · grammY</sub>
+  <sub>Version 0.7.0 · web + Telegram bot · Next.js · Supabase · grammY</sub>
 </p>
 
 <p align="center"><a href="https://mall-portal-two.vercel.app"><b>Live demo</b></a> · <a href="#part-2-for-engineers">For engineers</a></p>
@@ -21,15 +21,15 @@ Infinity Mall Portal gives the mall one digital front door: a fast, mobile-first
 
 ## The mall's front door, on the phone
 
-<img src="docs/readme/home.png" alt="Home page: a photo of the mall at dusk with the search box on top, category chips, shortcuts to parking, directions and the Telegram bot, and photos of the atrium, food court terrace and kids' zone" width="100%">
+<img src="docs/readme/home.png" alt="Home page: a photo of Infinity Mall at dusk with its name and a search box, four big dark cards for stores, cafés, kids and services, and the featured stores band starting below" width="100%">
 
-The home page answers the questions people ask before a visit: is there a store for what I need, which floor is it on, is there a discount right now, and how do I get there. A line above the header rotates the opening hours, parking, the bot and the info desk. Further down, the floor board works like the sign at the mall entrance; each band opens that floor's stores or map.
+The home page introduces the mall the way a mall's own site does: its photo and name, then four big doors (stores, cafés, kids, services), featured stores on a dark band, running promotions, the three floors side by side and photos from inside. The header keeps the menu and map on the left and parking, directions and search on the right; a line above it rotates the opening hours, parking, the bot and the info desk.
 
 ## Find a store in two taps
 
-<img src="docs/readme/stores-search.png" alt="Store directory with the search 'krossovka' showing three stores, each with a coloured floor-and-unit plate" width="100%">
+<img src="docs/readme/stores-search.png" alt="Store directory: a dark toolbar with search and floor buttons, grouped categories on the left with 'Kiyim va poyabzal' selected, and a grid of store cards with name, category, floor plate and a map link" width="100%">
 
-Type a store name or what you need ("krossovka", "atir") and the list narrows as you type. Each store carries its unit code on a plate in its floor's colour, like the signs in the corridor. Uzbek Latin, Cyrillic and every apostrophe form work, so "норд" finds Nord Sport. Filters narrow by floor, category or "has a promotion".
+Type a store name or what you need ("krossovka", "atir") and the cards narrow as you type. Categories sit in four groups on the left (on a phone, behind one "Toifalar" button), and the toolbar filters by floor or "has a promotion". Each card carries the store's unit code on a plate in its floor's colour, like the signs in the corridor, and a link straight to the map. Uzbek Latin, Cyrillic and every apostrophe form work, so "норд" finds Nord Sport.
 
 ## Know where it is and what it sells before you go
 
@@ -52,6 +52,12 @@ The whole site has a dark theme. It follows the phone's setting, and the switch 
 <img src="docs/readme/parking.png" alt="Parking page: 600 spaces on two levels, a tariff table for weekdays and weekends, a 'how much will I pay' calculator showing 10 000 so'm for 3 hours, and a plan of zones A, B and C in the floor colours" width="100%">
 
 The parking page says how many spaces there are, what the first hours cost on a weekday or a weekend, and works out the price for the hours you plan to stay. Its zones use the same three colours as the floors, and "Mashinamni shu yerga qo'ydim" remembers the zone on your phone so you find the car later. "Qanday borish" shows the metro, bus stop, taxi drop-off and car park entrance on a simple map. "Biz haqimizda", "Ijara", "Kontaktlar" and "Karyera" give the mall in numbers, shop sizes per floor, every department's contact and a place for job openings.
+
+## Find the way there
+
+<img src="docs/readme/directions.png" alt="Directions page: tabs for route, metro and parking, five ways to arrive with the car selected, the steps to the car park entrance, the address card, and a schematic map with the route drawn to the parking entrance" width="100%">
+
+Pick how you are coming (car, bus, on foot, taxi or bike) or the metro and parking tabs, and the route is drawn on a map of the block around the mall with its distance, time and steps. The mall is invented, so the map is a schematic, not a street map.
 
 ## Never miss a running promotion
 

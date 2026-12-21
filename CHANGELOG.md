@@ -17,6 +17,24 @@ Source: <who asked>, <date> (<their words or the reason>)
 Then: git tag -a vX.Y.Z -m "Short description" && git push --tags
 -->
 
+## 2026-12-21 — Wider pages and a mall-style layout (0.7.0)
+Source: developer, 2026-12-21 (screenshots of tcmall.uz: "bosh qismini yaxshilab e'tibor bersang… kartochkalar bilan ajratib qo'yilgan… keng kompyuterni u ekrandan bu ekrangacha sig'adigan darajada")
+
+### Changed
+- Pages use the full width of a computer screen (up to 1600 px) instead of a narrow column in the middle.
+- The home page introduces the mall: a photo with its name, four big cards (stores, cafés, kids, services), featured stores on a dark band, promotion cards, the three floors side by side and photos from inside.
+- Category chips and the quick-link cards are gone from the home page; parking and directions stay in the header and the menu.
+- The store directory shows store cards in a grid, with categories grouped in a list on the left (Kiyim va poyabzal, Go'zallik va aksessuarlar, Uy va texnika, Kafe va taomlar) and a dark toolbar for search, floor and "Aksiya bor".
+- On phones the store categories open from one "Toifalar" button, and the map uses one category picker, so nothing scrolls sideways.
+- The header has three parts: menu and map on the left, the name in the middle, parking, directions, search and theme as round buttons on the right. The menu opens from the left.
+- On the floor map the zoom buttons sit on the map itself, and the category picker and floors share one row.
+- Promotions are shown as cards on the home page and on the promotions page.
+- Toolbars, tabs and group headers use a plain dark background so their buttons and text stay easy to read; the infinity pattern is kept for large dark bands.
+
+### Added
+- "Qanday borish" works like a directions page: tabs for route, metro and parking, five ways to arrive (car, bus, on foot, taxi, bike), and the chosen route drawn on the map with its distance, time and steps.
+- `?guruh=` filter for a group of categories, with tests.
+
 ## 2026-12-21 — Pages for visitors: parking, directions, about, leasing (0.6.0)
 Source: developer, 2026-12-21 ("parkovka xizmati… как добраться bo'lsin va karyerani shunchaki yozib qo'y… Infinity Mall haqida… to'liq ma'lumot bo'lishi kerak"), after a teardown of tcmall.uz
 

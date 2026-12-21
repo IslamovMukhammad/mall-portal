@@ -1,11 +1,11 @@
 ## Now
-Phase 4 (Build). 0.6.0 visitor pages done (parking, directions, about, leasing, contacts, careers, new header/footer, home hero); not yet pushed or deployed.
-Next: push + deploy 0.6.0 after the developer's OK, then Stage 7 — admin, roles, reports (0.7.0).
+Phase 4 (Build). 0.7.0 done: wide layout, mall-style home, grouped store directory, directions with routes, three-part header. 0.6.0 and 0.7.0 are not pushed or deployed yet.
+Next: push + deploy after the developer's OK, then Stage 8 — admin, roles, reports (0.8.0).
 
 ## Open
 - [ ] Test the dev bot locally (npm --prefix web run bot:dev) by hand
-- [ ] Push v0.6.0 and check the live site (/api/health shows 0.6.0)
-- [ ] Stage 7: admin login, roles, CRUD, analytics reports, CSV/Excel export (0.7.0)
+- [ ] Push v0.6.0 and v0.7.0 and check the live site (/api/health shows 0.7.0)
+- [ ] Stage 8: admin login, roles, CRUD, analytics reports, CSV/Excel export (0.8.0)
 
 ## Phases
 - [ ] 4. Build: stage by stage, VERSION + CHANGELOG + git tag per stage
@@ -13,6 +13,7 @@ Next: push + deploy 0.6.0 after the developer's OK, then Stage 7 — admin, role
 - [ ] 6. Reflect: PORTFOLIO.md, ai-log/PROGRESS.md
 
 ## Done
+- [x] Stage 7: wide layout, mall-style home, grouped directory, directions with routes, new header (0.7.0)
 - [x] Stage 6: visitor pages — parking, how to get here, about, leasing, contacts, careers; header/footer 2.0; home hero; 7 photos (0.6.0)
 - [x] Tashkent City Mall teardown (desktop + mobile) and new-pages plan (0.6.0)
 - [x] Stage 5: Telegram bot live, webhook with secret, two bots, setup guide (0.5.0)

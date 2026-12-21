@@ -11,6 +11,21 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-21 — Take tcmall.uz's page structure, keep Infinity Mall's own look
+Why: the developer showed that 0.6.0 read like a list (chips, quick links, a 1024 px column) next to TCM's sectioned pages (1672 px wide, big section cards, a dark band of store cards, a grouped category list). Structure is what made it read clearly; TCM's copper, cream and serif are its brand.
+Rejected: copying TCM's style (another brand's identity; bad for a portfolio piece); keeping chips with wrapping (still 11 buttons above every list).
+Revisit when: the stakeholder supplies a real brand book.
+
+## 2026-12-21 — Category groups live in code, not in the database
+Why: 10 categories map to 4 groups that change rarely; a constant with a test ("every seeded category is in exactly one group", unknown ones go to "Boshqa") is enough for the demo and needs no migration.
+Rejected: a `category_groups` table now (migration and admin UI before anyone needs to edit groups).
+Revisit when: the admin panel (0.8.0) needs staff to edit groups.
+
+## 2026-12-21 — The infinity pattern only on large dark bands, never behind buttons or small text
+Why: the developer found the floor and "Aksiya bor" buttons hard to read on the patterned toolbar; outlined buttons had no fill of their own. A plain gradient (`band-solid`) plus a translucent fill on each button fixed it without blur.
+Rejected: backdrop blur under each button (costs paint time and still mixes with the pattern); removing the pattern everywhere (the featured-stores band loses its identity).
+Revisit when: never, unless the band design changes.
+
 ## 2026-12-21 — On phones the selected store is shown in a card under the map, not in a popover on it
 Why: at 360 px the map is zoomed to 1.6× on select, and a 290-unit SVG popover ran past the right edge with its close button off-screen; the card under the map already existed and reads at full width.
 Rejected: zooming out to fit store + popover (the store becomes too small to tap); a bottom sheet (more code and focus handling for the same information).

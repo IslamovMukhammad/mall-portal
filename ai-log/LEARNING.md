@@ -14,6 +14,22 @@
 - **Holat:** needs review | understood
 -->
 
+## 2026-12-21 — Header'ni uch qismga bo'lish: `grid-cols-[1fr_auto_1fr]`
+- **Faza / stage:** 4 (Stage 7, 0.7.0)
+- **Qaror / vaziyat:** Header'da hamma narsa o'ngga to'planib qolgan edi. Uni uch ustunli grid qildik: chap va o'ng ustun `1fr` (teng), o'rtadagi logotip `auto`. Shunda logotip doim aniq o'rtada turadi, chap va o'ng tomondagi tugmalar soni har xil bo'lsa ham.
+- **Nega:** Flex'da `justify-between` bilan logotip faqat ikki tomon kengligi teng bo'lsagina o'rtada turadi. Grid'da ikkala `1fr` teng bo'lgani uchun markaz qat'iy.
+- **Muqobil:** logotipni `absolute left-1/2 -translate-x-1/2` qilish (ishlaydi, lekin tor ekranda tugmalar ustiga chiqib ketishi mumkin).
+- **Tekshiruv savoli:** Nega `justify-between` bilan logotip o'rtada turmay qolishi mumkin?
+- **Holat:** needs review
+
+## 2026-12-21 — Telefonda yonga suriladigan chiplar o'rniga `<details>` va `<select>`
+- **Faza / stage:** 4 (Stage 7, 0.7.0)
+- **Qaror / vaziyat:** Do'konlar sahifasida toifalar telefonda bitta "Toifalar" tugmasi orqali ochiladi (`<details>`). Xaritada bitta `<select>` ishlatiladi. Ikkalasi ham brauzerning o'z elementi: JavaScript'siz ishlaydi, klaviatura va ekran o'quvchi uchun tayyor.
+- **Nega:** 11 ta chip telefonda yonga surilishi kerak edi. Foydalanuvchi oxirgi chiplarni ko'rmaydi va qaysi biri tanlanganini tushunmaydi. Bitta tugma ham joy tejaydi, ham tanlangan toifani ko'rsatadi ("Toifalar: Sport").
+- **Muqobil:** o'zimiz yozgan modal yoki bottom sheet (chiroyliroq bo'lishi mumkin, lekin fokus, Escape va scroll lock'ni qo'lda boshqarish kerak).
+- **Tekshiruv savoli:** `<details>` ning JavaScript'li menyudan qanday afzalligi bor?
+- **Holat:** needs review
+
 ## 2026-12-21 — Grid ichidagi jadval nega butun sahifani kengaytirib yubordi (min-width: auto)
 - **Faza / stage:** 4 (Stage 6, 0.6.0)
 - **Qaror / vaziyat:** /parking 360 px telefonda 436 px kenglikka chiqdi. Jadval `overflow-x-auto` ichida edi, lekin u o'zi grid elementi ichida turgan. Grid va flex elementlari sukut bo'yicha `min-width: auto`, ya'ni ichidagi eng keng narsadan torayolmaydi. `min-w-0` qo'shildi.

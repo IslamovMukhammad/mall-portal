@@ -109,7 +109,20 @@ AI bu akkauntlarni ochmaydi, parol va tokenlarni ko'rmaydi (AGENTS.md: sirlar fa
 **Definition of Done:**
 - [x] 360 px da gorizontal skroll yo'q, ikkala temada Lighthouse a11y/BP/SEO 100, CLS 0; VERSION = 0.6.0, tag
 
-## Stage 7 — Admin yadrosi, rollar, hisobotlar · 0.7.0 · 23–24-dek
+## Stage 7 — Keng layout va mall uslubidagi tuzilma · 0.7.0 · ✅ 21-dek
+**Maqsad:** dasturchi ko'rsatgan kamchiliklarni TCM tuzilmasi bo'yicha tuzatish (`docs/brainstorm/06-tcm-tuzilmasi-boyicha-qayta-dizayn.md`).
+
+**Vazifalar:**
+- [x] Keng `shell` konteyner (max 1600 px), bo'limlarni fon bilan ajratish
+- [x] Bosh sahifa mall haqida: 4 ta bo'lim kartasi, tanlangan do'konlar bandi, aksiya kartalari, qavatlar
+- [x] Do'konlar: guruhlangan toifalar (chapda), kartalar to'ri, telefonda "Toifalar" tugmasi
+- [x] Qanday borish: tablar, 5 ta transport turi, sxemada yo'l
+- [x] Header 3 qismli, xaritada zoom tugmalari xarita ustida
+
+**Definition of Done:**
+- [x] 360 px da yon skroll yo'q; Lighthouse a11y/BP/SEO 100; VERSION = 0.7.0, tag
+
+## Stage 8 — Admin yadrosi, rollar, hisobotlar · 0.8.0 · 23–24-dek
 **Maqsad:** xodimlar kontentni boshqaradi, rahbariyat hisobot oladi.
 
 **Vazifalar:**
@@ -120,9 +133,9 @@ AI bu akkauntlarni ochmaydi, parol va tokenlarni ko'rmaydi (AGENTS.md: sirlar fa
 - [ ] **Mustaqil review** (yangi sessiya): auth, rollar, RLS, webhook
 
 **Definition of Done:**
-- [ ] Rolsiz foydalanuvchi `/admin` ga kira olmaydi, ijarachi faqat o'z do'konini ko'radi (testlar); eksport fayli ochiladi; VERSION = 0.7.0
+- [ ] Rolsiz foydalanuvchi `/admin` ga kira olmaydi, ijarachi faqat o'z do'konini ko'radi (testlar); eksport fayli ochiladi; VERSION = 0.8.0
 
-## Stage 8 — Ijarachilar, kuponlar, savdo · 0.8.0 · 24–25-dek
+## Stage 9 — Ijarachilar, kuponlar, savdo · 0.9.0 · 24–25-dek
 **Vazifalar:**
 - [ ] Ijarachi profili: mas'ul shaxs, kontakt, shartnoma muddati; status (faol / ta'mirda / vaqtincha yopiq / bo'sh joy / shartnoma tugayapti); tier (Silver/Gold/Platinum) va aksiya limiti
 - [ ] Kuponlar: admin/ijarachi yaratadi (kod, %, muddat, limitlar); bot orqali beriladi (rozilik so'raladi); do'konda kod bilan "ishlatildi"
@@ -130,9 +143,9 @@ AI bu akkauntlarni ochmaydi, parol va tokenlarni ko'rmaydi (AGENTS.md: sirlar fa
 - [ ] Maxfiylik siyosati sahifasi (Telegram ID, saqlash muddati) — ASSUMPTION, yurist ko'rigi kerak
 
 **Definition of Done:**
-- [ ] Kupon limiti va muddati testlangan; bir kupon ikki marta ishlatilmaydi; VERSION = 0.8.0
+- [ ] Kupon limiti va muddati testlangan; bir kupon ikki marta ishlatilmaydi; VERSION = 0.9.0
 
-## Stage 9 — Wi-Fi va tarmoq monitori (simulyatsiya) · 0.9.0 · 25–26-dek
+## Stage 10 — Wi-Fi va tarmoq monitori (simulyatsiya) · 0.10.0 · 25–26-dek
 **Vazifalar:**
 - [ ] Ma'lumot modeli: access point'lar (qavat, joy, holat), soatlik namunalar (mijozlar soni)
 - [ ] Simulyator: realistik kunlik yuklama, ba'zan nosozlik; ekranda "Simulyatsiya" belgisi
@@ -141,7 +154,7 @@ AI bu akkauntlarni ochmaydi, parol va tokenlarni ko'rmaydi (AGENTS.md: sirlar fa
 - [ ] Haqiqiy kontroller (UniFi va b.) uchun adapter interfeysi — keyin ulash uchun
 
 **Definition of Done:**
-- [ ] Simulyatsiya deterministik testlangan; VERSION = 0.9.0
+- [ ] Simulyatsiya deterministik testlangan; VERSION = 0.10.0
 
 ## Ship — yakuniy reliz · 1.0.0 · 26-dek (Faza 5)
 - [ ] `docs/DEPLOY.md`: noldan deploy, env ro'yxati, webhook o'rnatish, **rollback**

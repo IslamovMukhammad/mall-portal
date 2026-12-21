@@ -7,6 +7,8 @@ that prevents it next time. Newest first.
 - YYYY-MM-DD — <what happened> → Rule: <what we do from now on>
   e.g. 2026-12-20 — Deploy failed because .env was missing on the server → Rule: every new env var goes into .env.example in the same commit.
 -->
+- 2026-12-21 — Ran `npx prettier --write` on a file in a repo that has no Prettier config; it rewrapped the file at 80 columns (330 → 594 lines) → Rule: only run the formatters the project already uses (here: ESLint); never introduce a formatter by running it.
+- 2026-12-21 — Outlined pill buttons were placed on a patterned dark band; the pattern showed through and the buttons were hard to read (developer spotted it) → Rule: buttons and small text sit on a plain surface; give outlined buttons on dark backgrounds their own translucent fill.
 - 2026-12-21 — /parking scrolled sideways on a 360 px phone (436 px): a grid item's default min-width:auto let the wide tariff table push the whole column, even inside overflow-x-auto → Rule: a grid or flex child that holds a scrollable table gets min-w-0; check document.scrollWidth on every new page at 360 px.
 - 2026-12-21 — The map popover lived inside the zoomed SVG, so on a phone at 1.6× zoom its close button sat off-screen → Rule: on small screens show the selected item in an HTML card outside the zoomable area; keep in-map cards for wide screens.
 - 2026-12-21 — An icon-only menu button on phones had no accessible name (its text was hidden with `hidden sm:inline`) → Rule: every button that can lose its visible text gets an aria-label.
