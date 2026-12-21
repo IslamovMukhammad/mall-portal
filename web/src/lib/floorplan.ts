@@ -48,8 +48,8 @@ function floor(level: number): FloorPlan {
   const amenities: Amenity[] = [
     { kind: "lift", label: "Lift", x: 30, y: 255, w: 70, h: 90 },
     { kind: "wc", label: "Hojatxona", x: 900, y: 255, w: 70, h: 90 },
-    { kind: "escalator", label: "Eskalator", x: 390, y: 270, w: 90, h: 60 },
-    { kind: "escalator", label: "Eskalator", x: 520, y: 270, w: 90, h: 60 },
+    { kind: "escalator", label: "Eskalator", x: 385, y: 272, w: 100, h: 76 },
+    { kind: "escalator", label: "Eskalator", x: 515, y: 272, w: 100, h: 76 },
   ];
   if (level === 1) {
     amenities.push(

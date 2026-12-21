@@ -5,7 +5,8 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { TransformComponent, TransformWrapper, type ReactZoomPanPinchRef } from "react-zoom-pan-pinch";
 import { FloorPlate } from "@/components/FloorPlate";
 import { sendEvent } from "@/lib/events";
-import { ATRIUM, FLOOR_PLANS, OUTLINE, VIEWBOX, type Amenity, type Unit } from "@/lib/floorplan";
+import { ATRIUM, FLOOR_PLANS, OUTLINE, VIEWBOX, type Amenity, type AmenityKind, type Unit } from "@/lib/floorplan";
+import { countByLevel, floorForCategory, wrapLabel } from "@/lib/mapview";
 
 export type MapStore = {
   id: string;
@@ -14,9 +15,13 @@ export type MapStore = {
   unit_code: string;
   level: number;
   category: string;
+  categorySlug: string;
+  categoryIcon: string | null;
   short: string | null;
   closed: boolean;
 };
+
+export type MapCategory = { slug: string; name: string; icon: string | null };
 
 const FLOOR_FILL: Record<number, string> = { 1: "var(--color-floor-1)", 2: "var(--color-floor-2)", 3: "var(--color-floor-3)" };
 const FLOOR_TAB_ACTIVE: Record<number, string> = {
@@ -28,41 +33,56 @@ const FLOOR_TAB_ACTIVE: Record<number, string> = {
 const prefersReducedMotion = () =>
   typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-/** Shorten a store name so it fits its zone (≈10 px per character at the label size). */
-function fit(name: string, width: number) {
-  const max = Math.max(4, Math.floor((width - 24) / 10));
-  return name.length > max ? `${name.slice(0, max - 1)}…` : name;
+function mapUrl(slug?: string, category?: string) {
+  const p = new URLSearchParams();
+  if (slug) p.set("store", slug);
+  if (category) p.set("toifa", category);
+  const q = p.toString();
+  return q ? `/map?${q}` : "/map";
 }
 
 export function FloorMap({
   stores,
+  categories,
   initialSlug,
   initialLevel,
+  initialCategory,
 }: {
   stores: MapStore[];
+  categories: MapCategory[];
   initialSlug?: string;
   initialLevel?: number;
+  initialCategory?: string;
 }) {
   const initial = stores.find((s) => s.slug === initialSlug);
-  const [level, setLevel] = useState(
-    initial?.level ?? (FLOOR_PLANS.some((p) => p.level === initialLevel) ? initialLevel! : 1),
-  );
+  const validCategory = categories.some((c) => c.slug === initialCategory) ? initialCategory : undefined;
+  const [category, setCategory] = useState<string | undefined>(validCategory);
+  const counts = useMemo(() => (category ? countByLevel(stores, category) : {}), [stores, category]);
+  const [level, setLevel] = useState(() => {
+    if (initial) return initial.level;
+    const start = FLOOR_PLANS.some((p) => p.level === initialLevel) ? initialLevel! : 1;
+    return validCategory ? floorForCategory(start, countByLevel(stores, validCategory)) : start;
+  });
   const [selectedSlug, setSelectedSlug] = useState<string | undefined>(initial?.slug);
   const zoomRef = useRef<ReactZoomPanPinchRef>(null);
 
   const byUnit = useMemo(() => new Map(stores.map((s) => [s.unit_code, s])), [stores]);
   const plan = FLOOR_PLANS.find((p) => p.level === level)!;
   const floorStores = useMemo(
-    () => stores.filter((s) => s.level === level).sort((a, b) => a.unit_code.localeCompare(b.unit_code)),
-    [stores, level],
+    () =>
+      stores
+        .filter((s) => s.level === level && (!category || s.categorySlug === category))
+        .sort((a, b) => a.unit_code.localeCompare(b.unit_code)),
+    [stores, level, category],
   );
   const selected = stores.find((s) => s.slug === selectedSlug);
+  const activeCategory = categories.find((c) => c.slug === category);
 
   const focusUnit = useCallback((code: string) => {
     const time = prefersReducedMotion() ? 0 : 350;
-    // Centre the zone without zooming (scale 1): on a wide screen the whole floor
-    // stays visible; on a phone the map pans so the store is in view.
-    // Two frames: a floor switch must render the target zone first.
+    // Centre the zone without zooming (scale 1): on a wide screen the whole floor stays
+    // visible; on a phone the map pans so the store is in view. Two frames: a floor
+    // switch must render the target zone first.
     requestAnimationFrame(() =>
       requestAnimationFrame(() => zoomRef.current?.zoomToElement(`unit-${code}`, 1, time)),
     );
@@ -73,49 +93,111 @@ export function FloorMap({
       setSelectedSlug(store.slug);
       setLevel(store.level);
       focusUnit(store.unit_code);
-      // Keep the URL shareable (/map?store=slug) without a server round trip.
-      window.history.replaceState(null, "", `/map?store=${store.slug}`);
+      window.history.replaceState(null, "", mapUrl(store.slug, category));
       sendEvent({ type: "map_open", store_id: store.id });
     },
-    [focusUnit],
+    [focusUnit, category],
   );
+
+  const resetView = () => zoomRef.current?.resetTransform(prefersReducedMotion() ? 0 : 200);
 
   const switchFloor = (next: number) => {
     setLevel(next);
     if (selected && selected.level !== next) {
       setSelectedSlug(undefined);
-      window.history.replaceState(null, "", "/map");
+      window.history.replaceState(null, "", mapUrl(undefined, category));
     }
-    zoomRef.current?.resetTransform(prefersReducedMotion() ? 0 : 200);
+    resetView();
   };
 
-  // Deep link: /map?store=slug opens on the store's floor, zoomed to its zone.
+  /** On a phone the map is wider than the screen: slide to the first matching store. */
+  const focusFirstMatch = useCallback(
+    (slug: string, onLevel: number) => {
+      const first = stores
+        .filter((s) => s.level === onLevel && s.categorySlug === slug)
+        .sort((a, b) => a.unit_code.localeCompare(b.unit_code))[0];
+      if (first) focusUnit(first.unit_code);
+    },
+    [stores, focusUnit],
+  );
+
+  const chooseCategory = (slug: string | undefined) => {
+    setCategory(slug);
+    setSelectedSlug(undefined);
+    window.history.replaceState(null, "", mapUrl(undefined, slug));
+    if (slug) {
+      const nextLevel = floorForCategory(level, countByLevel(stores, slug));
+      setLevel(nextLevel);
+      focusFirstMatch(slug, nextLevel);
+    } else {
+      resetView();
+    }
+  };
+
+  // Deep links: /map?store=slug centres the store; /map?toifa=x slides to the first match.
   useEffect(() => {
     if (initial) focusUnit(initial.unit_code);
+    else if (validCategory) focusFirstMatch(validCategory, level);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const zoomBtn =
     "flex h-10 w-10 items-center justify-center rounded-lg border border-line bg-paper text-lg font-medium hover:border-ink";
+  const chip = "inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-3.5 py-1.5 text-sm font-medium";
+  const anyFocus = Boolean(selected || category);
 
   return (
     <div className="grid gap-6 lg:grid-cols-[1fr_17rem]">
       <div className="min-w-0">
-        <div className="flex flex-wrap items-center justify-between gap-3">
+        {/* X2: highlight every store of a category, on every floor */}
+        <nav aria-label="Toifa bo'yicha belgilash" className="-mx-4 overflow-x-auto px-4 sm:mx-0 sm:px-0">
+          <ul className="flex gap-2 pb-1 sm:flex-wrap">
+            <li>
+              <button
+                type="button"
+                onClick={() => chooseCategory(undefined)}
+                aria-pressed={!category}
+                className={`${chip} ${!category ? "border-ink bg-ink text-on-ink" : "border-line hover:border-ink"}`}
+              >
+                Hammasi
+              </button>
+            </li>
+            {categories.map((c) => {
+              const active = c.slug === category;
+              return (
+                <li key={c.slug}>
+                  <button
+                    type="button"
+                    onClick={() => chooseCategory(active ? undefined : c.slug)}
+                    aria-pressed={active}
+                    className={`${chip} ${active ? "border-ink bg-ink text-on-ink" : "border-line hover:border-ink"}`}
+                  >
+                    <span aria-hidden>{c.icon}</span>
+                    {c.name}
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+        </nav>
+
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
           <div role="group" aria-label="Qavatni tanlash" className="flex flex-wrap gap-2">
             {FLOOR_PLANS.map((p) => {
               const active = p.level === level;
+              const n = category ? (counts[p.level] ?? 0) : null;
               return (
                 <button
                   key={p.level}
                   type="button"
                   onClick={() => switchFloor(p.level)}
                   aria-pressed={active}
-                  className={`whitespace-nowrap rounded-full border px-4 py-2 text-sm font-medium ${
+                  aria-label={n === null ? `${p.level}-qavat` : `${p.level}-qavat, ${n} ta do'kon`}
+                  className={`whitespace-nowrap rounded-full border px-3 py-2 text-sm font-medium sm:px-4 ${
                     active ? `${FLOOR_TAB_ACTIVE[p.level]} text-white` : "border-line hover:border-ink"
-                  }`}
+                  } ${n === 0 && !active ? "opacity-50" : ""}`}
                 >
-                  {p.level}-qavat
+                  {p.level}-qavat{n !== null && <span className="ml-1.5 tabular-nums">· {n}</span>}
                 </button>
               );
             })}
@@ -127,17 +209,13 @@ export function FloorMap({
             <button type="button" className={zoomBtn} aria-label="Uzoqlashtirish" onClick={() => zoomRef.current?.zoomOut()}>
               −
             </button>
-            <button
-              type="button"
-              className={`${zoomBtn} w-auto px-3 text-sm`}
-              onClick={() => zoomRef.current?.resetTransform()}
-            >
+            <button type="button" className={`${zoomBtn} w-auto px-3 text-sm`} onClick={() => zoomRef.current?.resetTransform()}>
               Butun qavat
             </button>
           </div>
         </div>
 
-        <div className="relative mt-4 overflow-hidden rounded-2xl border border-line bg-mist">
+        <div className="relative mt-4 overflow-hidden rounded-2xl border border-line bg-paper">
           <TransformWrapper ref={zoomRef} minScale={1} maxScale={4} centerOnInit doubleClick={{ disabled: true }}>
             <TransformComponent wrapperClass="!w-full !h-[440px] sm:!h-auto" contentClass="!h-full sm:!w-full">
               <svg
@@ -146,23 +224,34 @@ export function FloorMap({
                 role="group"
                 aria-label={`${level}-qavat xaritasi`}
               >
-                <rect x={OUTLINE.x} y={OUTLINE.y} width={OUTLINE.w} height={OUTLINE.h} rx={28} fill="var(--color-paper)" stroke="var(--color-line)" strokeWidth={3} />
-                <rect x={ATRIUM.x} y={ATRIUM.y} width={ATRIUM.w} height={ATRIUM.h} rx={18} fill="none" stroke="var(--color-line)" strokeWidth={2} strokeDasharray="6 6" />
-                <text x={ATRIUM.x + ATRIUM.w / 2} y={ATRIUM.y + ATRIUM.h - 12} textAnchor="middle" fontSize={14} fill="var(--color-muted)">
+                {/* X5: the corridor is a different colour from the shops; the outer wall is solid */}
+                <rect x={OUTLINE.x} y={OUTLINE.y} width={OUTLINE.w} height={OUTLINE.h} rx={28} fill="var(--color-mist)" stroke="var(--color-muted)" strokeWidth={4} />
+                <rect x={ATRIUM.x} y={ATRIUM.y} width={ATRIUM.w} height={ATRIUM.h} rx={18} fill="var(--color-paper)" stroke="var(--color-line)" strokeWidth={2} strokeDasharray="7 6" />
+                <text x={ATRIUM.x + ATRIUM.w / 2} y={ATRIUM.y + 20} textAnchor="middle" fontSize={13} fill="var(--color-muted)">
                   Atrium
                 </text>
+                {/* X7: orientation on the upper floors */}
+                {level > 1 && (
+                  <text x={VIEWBOX.width / 2} y={ATRIUM.y + ATRIUM.h + 36} textAnchor="middle" fontSize={15} fontWeight={600} fill="var(--color-muted)">
+                    Chiqish 1-qavatda: eskalator yoki lift orqali tushing
+                  </text>
+                )}
                 {plan.amenities.map((a, i) => (
                   <AmenityShape key={i} a={a} />
                 ))}
                 {plan.units.map((u) => {
                   const store = byUnit.get(u.code);
+                  const isSelected = !!store && store.slug === selectedSlug;
+                  const matches = !!store && !!category && store.categorySlug === category;
                   return (
                     <UnitShape
                       key={u.code}
                       unit={u}
                       store={store}
                       level={level}
-                      selected={!!store && store.slug === selectedSlug}
+                      selected={isSelected}
+                      matches={matches}
+                      dimmed={anyFocus && !isSelected && !matches}
                       onSelect={store ? () => select(store) : undefined}
                     />
                   );
@@ -172,9 +261,11 @@ export function FloorMap({
           </TransformWrapper>
         </div>
 
+        <Legend level={level} hasEmpty={plan.units.some((u) => !byUnit.has(u.code))} />
+
         <div className="mt-4 min-h-[5.5rem] rounded-2xl border border-line p-4" aria-live="polite">
           {selected ? (
-            <div className="flex items-start gap-4">
+            <div className="flex flex-wrap items-start gap-4">
               <FloorPlate level={selected.level} code={selected.unit_code} />
               <div className="min-w-0 flex-1">
                 <p className="text-lg font-semibold">{selected.name}</p>
@@ -190,33 +281,48 @@ export function FloorMap({
                 Do'kon sahifasi
               </Link>
             </div>
+          ) : activeCategory ? (
+            <p className="text-muted">
+              <span className="font-medium text-ink">
+                {activeCategory.icon} {activeCategory.name}
+              </span>
+              : {Object.values(counts).reduce((a, b) => a + b, 0)} ta do'kon. Qavat tugmalaridagi son har qavatda nechtasi
+              borligini ko'rsatadi; do'konni bossangiz, u alohida belgilanadi.
+            </p>
           ) : (
-            <p className="text-muted">Xaritada yoki ro'yxatda do'konni tanlang: u rang bilan belgilanadi.</p>
+            <p className="text-muted">Toifani tanlang yoki do'konni bosing: u rang bilan belgilanadi.</p>
           )}
         </div>
       </div>
 
       <section aria-labelledby="floor-list" className="lg:border-l lg:border-line lg:pl-6">
         <h2 id="floor-list" className="font-display text-lg font-bold">
-          {level}-qavatdagi do'konlar
+          {level}-qavat: {activeCategory ? activeCategory.name.toLowerCase() : "do'konlar"}
         </h2>
-        <ul className="mt-3 divide-y divide-line">
-          {floorStores.map((s) => (
-            <li key={s.id}>
-              <button
-                type="button"
-                onClick={() => select(s)}
-                aria-pressed={s.slug === selectedSlug}
-                className={`flex w-full items-center gap-3 px-1 py-2.5 text-left hover:bg-mist ${
-                  s.slug === selectedSlug ? "font-semibold" : ""
-                }`}
-              >
-                <FloorPlate level={s.level} code={s.unit_code} />
-                <span className="min-w-0 truncate">{s.name}</span>
-              </button>
-            </li>
-          ))}
-        </ul>
+        {floorStores.length ? (
+          <ul className="mt-3 divide-y divide-line">
+            {floorStores.map((s) => (
+              <li key={s.id}>
+                <button
+                  type="button"
+                  onClick={() => select(s)}
+                  aria-pressed={s.slug === selectedSlug}
+                  className={`flex w-full items-center gap-3 px-1 py-2.5 text-left hover:bg-mist ${
+                    s.slug === selectedSlug ? "font-semibold" : ""
+                  }`}
+                >
+                  <FloorPlate level={s.level} code={s.unit_code} />
+                  <span className="min-w-0 flex-1 truncate">{s.name}</span>
+                  <span aria-hidden className="shrink-0">
+                    {s.categoryIcon}
+                  </span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p className="mt-3 text-muted">Bu qavatda bunday do'kon yo'q. Boshqa qavatni tanlang.</p>
+        )}
       </section>
     </div>
   );
@@ -227,24 +333,32 @@ function UnitShape({
   store,
   level,
   selected,
+  matches,
+  dimmed,
   onSelect,
 }: {
   unit: Unit;
   store?: MapStore;
   level: number;
   selected: boolean;
+  matches: boolean;
+  dimmed: boolean;
   onSelect?: () => void;
 }) {
-  const fill = selected ? FLOOR_FILL[level] : store ? "var(--color-paper)" : "var(--color-mist)";
-  const text = selected ? "#ffffff" : store ? "var(--color-ink)" : "var(--color-muted)";
-  const label = store ? fit(store.name, unit.w) : "Bo'sh";
+  const colour = FLOOR_FILL[level];
+  const textColour = selected ? "#ffffff" : store ? "var(--color-ink)" : "var(--color-muted)";
+  // X6: up to two lines (≈10.5 px per character at 18 px), never cut mid-word unless unavoidable.
+  const lines = store ? wrapLabel(store.name, Math.max(6, Math.floor((unit.w - 28) / 10.5))) : ["Bo'sh joy"];
   const interactive = !!onSelect;
+  const lineHeight = 21;
+  const firstLineY = unit.y + unit.h - 18 - (lines.length - 1) * lineHeight;
+
   return (
     <g
       id={`unit-${unit.code}`}
       role={interactive ? "button" : undefined}
       tabIndex={interactive ? 0 : undefined}
-      aria-label={store ? `${store.name}, ${unit.code}-joy` : undefined}
+      aria-label={store ? `${store.name}, ${store.category}, ${unit.code}-joy` : undefined}
       aria-pressed={interactive ? selected : undefined}
       onClick={onSelect}
       onKeyDown={(e) => {
@@ -253,7 +367,13 @@ function UnitShape({
           onSelect();
         }
       }}
-      className={interactive ? "cursor-pointer outline-none [&:focus-visible>rect]:stroke-[var(--color-ink)] [&:focus-visible>rect]:[stroke-width:5]" : undefined}
+      // X3: when a store or a category is in focus, everything else steps back.
+      opacity={dimmed ? 0.35 : 1}
+      className={`transition-opacity duration-200 ${
+        interactive
+          ? "cursor-pointer outline-none [&:focus-visible>rect:first-child]:stroke-[var(--color-ink)] [&:focus-visible>rect:first-child]:[stroke-width:5]"
+          : ""
+      }`}
     >
       <rect
         x={unit.x}
@@ -261,50 +381,129 @@ function UnitShape({
         width={unit.w}
         height={unit.h}
         rx={12}
-        fill={fill}
-        stroke={selected ? FLOOR_FILL[level] : "var(--color-line)"}
-        strokeWidth={selected ? 4 : 2}
-        className="transition-[fill] duration-200"
+        fill={selected ? colour : store ? "var(--color-paper)" : "var(--color-mist)"}
+        stroke={selected || matches ? colour : "var(--color-line)"}
+        strokeWidth={selected || matches ? 4 : 2}
+        strokeDasharray={store ? undefined : "6 5"}
       />
-      <text x={unit.x + 14} y={unit.y + 28} fontSize={15} fontWeight={700} fill={text} opacity={0.75}>
+      {matches && !selected && (
+        <rect x={unit.x} y={unit.y} width={unit.w} height={unit.h} rx={12} fill={colour} fillOpacity={0.14} pointerEvents="none" />
+      )}
+      {selected && (
+        // X3: a pulse around the chosen store (switched off for reduced motion in globals.css)
+        <rect x={unit.x - 6} y={unit.y - 6} width={unit.w + 12} height={unit.h + 12} rx={16} fill="none" stroke={colour} strokeWidth={3} className="map-pulse" pointerEvents="none" />
+      )}
+      <text x={unit.x + 14} y={unit.y + 28} fontSize={16} fontWeight={700} fill={textColour} opacity={0.8}>
         {unit.code}
       </text>
-      <text x={unit.x + 14} y={unit.y + unit.h - 22} fontSize={19} fontWeight={600} fill={text}>
-        {label}
-      </text>
+      {/* X1: category icon — the same emoji as the category chips across the site */}
+      {store?.categoryIcon && (
+        <text x={unit.x + unit.w - 14} y={unit.y + 32} textAnchor="end" fontSize={24} aria-hidden>
+          {store.categoryIcon}
+        </text>
+      )}
+      {lines.map((line, i) => (
+        <text key={i} x={unit.x + 14} y={firstLineY + i * lineHeight} fontSize={18} fontWeight={600} fill={textColour}>
+          {line}
+        </text>
+      ))}
     </g>
   );
 }
 
-const AMENITY_ICON: Record<Amenity["kind"], string> = { lift: "⇅", escalator: "⇗", wc: "WC", entrance: "" };
+/* X4: drawn pictograms instead of ⇅ / ⇗ glyphs, reused in the legend */
+function AmenityIcon({ kind, x, y, size }: { kind: AmenityKind; x: number; y: number; size: number }) {
+  const s = size / 24;
+  const line = { fill: "none", stroke: "currentColor", strokeWidth: 2, strokeLinecap: "round" as const, strokeLinejoin: "round" as const };
+  return (
+    <g transform={`translate(${x} ${y}) scale(${s})`} aria-hidden>
+      {kind === "lift" && (
+        <>
+          <rect x={4} y={2} width={16} height={20} rx={2} {...line} />
+          <path d="M9 9.5l3-3 3 3M9 14.5l3 3 3-3" {...line} />
+        </>
+      )}
+      {kind === "escalator" && (
+        <>
+          <path d="M2 20h5l10-13h5" {...line} />
+          <circle cx={13} cy={4} r={1.8} fill="currentColor" />
+          <path d="M13 7v4" {...line} />
+        </>
+      )}
+      {kind === "wc" && (
+        <>
+          <circle cx={7} cy={4} r={2} fill="currentColor" />
+          <path d="M7 8v13M4 11h6" {...line} />
+          <circle cx={17} cy={4} r={2} fill="currentColor" />
+          <path d="M17 8l-3 8h6l-3-8zM17 16v5" {...line} />
+        </>
+      )}
+      {kind === "entrance" && (
+        <>
+          <path d="M14 3h6v18h-6" {...line} />
+          <path d="M3 12h11M10 8l4 4-4 4" {...line} />
+        </>
+      )}
+    </g>
+  );
+}
 
 function AmenityShape({ a }: { a: Amenity }) {
   if (a.kind === "entrance") {
+    const left = a.x < VIEWBOX.width / 2;
     return (
-      <g aria-hidden>
+      <g aria-hidden color="var(--color-ink)">
         <rect x={a.x} y={a.y} width={a.w} height={a.h} rx={4} fill="var(--color-ink)" />
-        <text
-          x={a.x < 500 ? a.x + a.w + 8 : a.x - 8}
-          y={a.y + a.h / 2 + 5}
-          textAnchor={a.x < 500 ? "start" : "end"}
-          fontSize={14}
-          fontWeight={600}
-          fill="var(--color-ink)"
-        >
+        <AmenityIcon kind="entrance" x={left ? a.x + a.w + 8 : a.x - 36} y={a.y + a.h / 2 - 14} size={28} />
+        <text x={left ? a.x + a.w + 42 : a.x - 42} y={a.y + a.h / 2 + 6} textAnchor={left ? "start" : "end"} fontSize={16} fontWeight={700} fill="var(--color-ink)">
           {a.label}
         </text>
       </g>
     );
   }
+  const icon = 32;
   return (
-    <g aria-hidden>
-      <rect x={a.x} y={a.y} width={a.w} height={a.h} rx={10} fill="var(--color-mist)" stroke="var(--color-line)" strokeWidth={2} />
-      <text x={a.x + a.w / 2} y={a.y + a.h / 2 + 2} textAnchor="middle" fontSize={20} fontWeight={700} fill="var(--color-muted)">
-        {AMENITY_ICON[a.kind]}
-      </text>
-      <text x={a.x + a.w / 2} y={a.y + a.h - 10} textAnchor="middle" fontSize={11} fill="var(--color-muted)">
+    <g aria-hidden color="var(--color-ink)">
+      <rect x={a.x} y={a.y} width={a.w} height={a.h} rx={10} fill="var(--color-paper)" stroke="var(--color-muted)" strokeWidth={1.5} />
+      <AmenityIcon kind={a.kind} x={a.x + (a.w - icon) / 2} y={a.y + 12} size={icon} />
+      <text x={a.x + a.w / 2} y={a.y + a.h - 12} textAnchor="middle" fontSize={13} fontWeight={600} fill="var(--color-ink)">
         {a.label}
       </text>
     </g>
+  );
+}
+
+function Legend({ level, hasEmpty }: { level: number; hasEmpty: boolean }) {
+  const items: { kind: AmenityKind; label: string }[] = [
+    { kind: "lift", label: "Lift" },
+    { kind: "escalator", label: "Eskalator" },
+    { kind: "wc", label: "Hojatxona" },
+    ...(level === 1 ? [{ kind: "entrance" as const, label: "Kirish" }] : []),
+  ];
+  return (
+    <ul aria-label="Xarita belgilari" className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-muted">
+      {items.map((i) => (
+        <li key={i.kind} className="flex items-center gap-1.5">
+          <svg width={20} height={20} viewBox="0 0 20 20" className="text-ink" aria-hidden>
+            <AmenityIcon kind={i.kind} x={0} y={0} size={20} />
+          </svg>
+          {i.label}
+        </li>
+      ))}
+      <li className="flex items-center gap-1.5">
+        <span aria-hidden className="inline-block h-4 w-6 rounded" style={{ background: FLOOR_FILL[level] }} />
+        Tanlangan do'kon
+      </li>
+      <li className="flex items-center gap-1.5">
+        <span aria-hidden className="inline-block h-4 w-6 rounded border-2" style={{ borderColor: FLOOR_FILL[level] }} />
+        Toifa bo'yicha
+      </li>
+      {hasEmpty && (
+        <li className="flex items-center gap-1.5">
+          <span aria-hidden className="inline-block h-4 w-6 rounded border border-dashed border-muted bg-mist" />
+          Bo'sh joy
+        </li>
+      )}
+    </ul>
   );
 }

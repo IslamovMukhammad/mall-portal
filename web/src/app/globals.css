@@ -64,6 +64,16 @@
     outline-offset: 2px;
     border-radius: 4px;
   }
+  /* The pulse around a store chosen on the floor map. */
+  .map-pulse {
+    animation: map-pulse 1.6s ease-out infinite;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  @keyframes map-pulse {
+    0% { opacity: 0.9; transform: scale(1); }
+    100% { opacity: 0; transform: scale(1.06); }
+  }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; }
   }
