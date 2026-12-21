@@ -270,7 +270,7 @@ export function FloorMap({
           {selected ? (
             <div className="flex flex-wrap items-start gap-4">
               <FloorPlate level={selected.level} code={selected.unit_code} />
-              <div className="min-w-0 flex-1">
+              <div className="min-w-[10rem] flex-1">
                 <p className="text-lg font-semibold">{selected.name}</p>
                 <p className="text-muted">
                   {selected.level}-qavat, {selected.category}
@@ -279,7 +279,7 @@ export function FloorMap({
               </div>
               <Link
                 href={`/stores/${selected.slug}`}
-                className="shrink-0 rounded-xl bg-ink px-4 py-2.5 font-medium text-on-ink hover:bg-floor-1 hover:text-white"
+                className="w-full shrink-0 rounded-xl bg-ink px-4 py-2.5 text-center font-medium text-on-ink hover:bg-floor-1 hover:text-white sm:w-auto"
               >
                 Do'kon sahifasi
               </Link>
@@ -571,6 +571,7 @@ function Legend({ level, hasEmpty, kinds }: { level: number; hasEmpty: boolean; 
 }
 
 /** A small card above (or below) the chosen store, drawn in map coordinates so it moves with zoom and pan. */
+/** Desktop only: on phones the zoomed map is too narrow, so the card under the map shows the store instead. */
 function Popover({ store, unit, level, onClose }: { store: MapStore; unit?: Unit; level: number; onClose: () => void }) {
   if (!unit) return null;
   const w = 290;
@@ -580,7 +581,7 @@ function Popover({ store, unit, level, onClose }: { store: MapStore; unit?: Unit
   const y = below ? unit.y + unit.h + 12 : unit.y - h - 12;
   const name = store.name.length > 24 ? `${store.name.slice(0, 23)}…` : store.name;
   return (
-    <g className="map-popover" pointerEvents="all">
+    <g className="map-popover max-sm:hidden" pointerEvents="all">
       <rect x={x} y={y} width={w} height={h} rx={14} fill="var(--color-paper)" stroke={FLOOR_FILL[level]} strokeWidth={2.5} filter="drop-shadow(0 6px 14px rgb(0 0 0 / 0.18))" />
       <text x={x + 18} y={y + 32} fontSize={19} fontWeight={700} fill="var(--color-ink)">
         {store.categoryIcon ? `${store.categoryIcon} ` : ""}
