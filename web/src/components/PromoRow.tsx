@@ -11,7 +11,7 @@ export function PromoRow({ promo }: { promo: Promotion & { store: CatalogStore |
         {promo.store ? (
           <FloorPlate level={promo.store.floor.level} code={promo.store.unit_code} />
         ) : (
-          <span className="inline-flex min-w-[3.4rem] shrink-0 items-center justify-center rounded-md bg-ink px-2 py-1 font-display text-sm font-bold text-white">
+          <span className="inline-flex min-w-[3.4rem] shrink-0 items-center justify-center rounded-md bg-ink px-2 py-1 font-display text-sm font-bold text-on-ink">
             IM
           </span>
         )}

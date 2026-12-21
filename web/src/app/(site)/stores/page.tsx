@@ -81,7 +81,7 @@ async function Results({ filters }: { filters: CatalogFilters }) {
         <Link
           href={hrefWith(filters, { promo: !filters.promo })}
           aria-current={filters.promo ? "true" : undefined}
-          className={`${chip} ${filters.promo ? "border-ink bg-ink text-white" : "border-line hover:border-ink"}`}
+          className={`${chip} ${filters.promo ? "border-ink bg-ink text-on-ink" : "border-line hover:border-ink"}`}
         >
           Aksiya bor
         </Link>
@@ -96,7 +96,7 @@ async function Results({ filters }: { filters: CatalogFilters }) {
                 <Link
                   href={hrefWith(filters, { category: active ? undefined : c.slug })}
                   aria-current={active ? "true" : undefined}
-                  className={`${chip} inline-flex gap-1.5 ${active ? "border-ink bg-ink text-white" : "border-line hover:border-ink"}`}
+                  className={`${chip} inline-flex gap-1.5 ${active ? "border-ink bg-ink text-on-ink" : "border-line hover:border-ink"}`}
                 >
                   <span aria-hidden>{c.icon}</span>
                   {c.name_uz}

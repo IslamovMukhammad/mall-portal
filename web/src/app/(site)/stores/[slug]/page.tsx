@@ -123,7 +123,7 @@ async function StoreContent({ slug }: { slug: string }) {
                 kind="phone"
                 href={`tel:${store.phone.replace(/\s/g, "")}`}
                 storeId={store.id}
-                className="rounded-xl bg-ink px-4 py-3 text-center font-medium text-white hover:bg-floor-1"
+                className="rounded-xl bg-ink px-4 py-3 text-center font-medium text-on-ink hover:bg-floor-1 hover:text-white"
               >
                 Qo'ng'iroq qilish: {store.phone}
               </ContactLink>

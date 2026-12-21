@@ -146,7 +146,7 @@ export function FloorMap({
                 role="group"
                 aria-label={`${level}-qavat xaritasi`}
               >
-                <rect x={OUTLINE.x} y={OUTLINE.y} width={OUTLINE.w} height={OUTLINE.h} rx={28} fill="#fff" stroke="var(--color-line)" strokeWidth={3} />
+                <rect x={OUTLINE.x} y={OUTLINE.y} width={OUTLINE.w} height={OUTLINE.h} rx={28} fill="var(--color-paper)" stroke="var(--color-line)" strokeWidth={3} />
                 <rect x={ATRIUM.x} y={ATRIUM.y} width={ATRIUM.w} height={ATRIUM.h} rx={18} fill="none" stroke="var(--color-line)" strokeWidth={2} strokeDasharray="6 6" />
                 <text x={ATRIUM.x + ATRIUM.w / 2} y={ATRIUM.y + ATRIUM.h - 12} textAnchor="middle" fontSize={14} fill="var(--color-muted)">
                   Atrium
@@ -185,7 +185,7 @@ export function FloorMap({
               </div>
               <Link
                 href={`/stores/${selected.slug}`}
-                className="shrink-0 rounded-xl bg-ink px-4 py-2.5 font-medium text-white hover:bg-floor-1"
+                className="shrink-0 rounded-xl bg-ink px-4 py-2.5 font-medium text-on-ink hover:bg-floor-1 hover:text-white"
               >
                 Do'kon sahifasi
               </Link>
@@ -235,8 +235,8 @@ function UnitShape({
   selected: boolean;
   onSelect?: () => void;
 }) {
-  const fill = selected ? FLOOR_FILL[level] : store ? "#fff" : "var(--color-mist)";
-  const text = selected ? "#fff" : store ? "var(--color-ink)" : "var(--color-muted)";
+  const fill = selected ? FLOOR_FILL[level] : store ? "var(--color-paper)" : "var(--color-mist)";
+  const text = selected ? "#ffffff" : store ? "var(--color-ink)" : "var(--color-muted)";
   const label = store ? fit(store.name, unit.w) : "Bo'sh";
   const interactive = !!onSelect;
   return (

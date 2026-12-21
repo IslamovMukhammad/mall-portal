@@ -33,7 +33,7 @@ export default async function HomePage() {
           placeholder="Masalan: krossovka"
           className="min-w-0 flex-1 rounded-xl border border-line px-4 py-3.5 text-base outline-none focus:border-floor-1 focus:ring-2 focus:ring-floor-1/20"
         />
-        <button type="submit" className="rounded-xl bg-ink px-5 py-3.5 font-medium text-white hover:bg-floor-1">
+        <button type="submit" className="rounded-xl bg-ink px-5 py-3.5 font-medium text-on-ink hover:bg-floor-1 hover:text-white">
           Qidirish
         </button>
       </form>

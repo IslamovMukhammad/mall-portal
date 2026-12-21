@@ -4,6 +4,9 @@
  * Infinity Mall — wayfinding palette.
  * Each floor has its own colour, like mall signage: lapis (Registan tiles),
  * saffron, pomegranate. Text is lapis ink, not black.
+ *
+ * Every pair used for text is checked in tests/theme.test.ts (WCAG AA, >= 4.5:1),
+ * for both themes. Change a value here and the test tells you if it still passes.
  */
 @theme {
   --color-paper: #ffffff;
@@ -11,6 +14,8 @@
   --color-line: #dce1e8;
   --color-ink: #15233b;
   --color-muted: #5b6577;
+  --color-on-ink: #ffffff; /* text on an ink-coloured button */
+  --color-promo: #b2304a; /* "Aksiya bor" text */
 
   --color-floor-1: #2350a8;
   --color-floor-2: #975f0e; /* darker saffron so white text passes WCAG AA */
@@ -18,6 +23,28 @@
 
   --font-sans: var(--font-onest), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-unbounded), var(--font-onest), ui-sans-serif, sans-serif;
+}
+
+/*
+ * Dark theme: night lapis. Applied when the visitor picks "Qorong'i", or when
+ * they leave "Avtomatik" and their device is in dark mode. The theme script in
+ * layout.tsx sets data-theme before the first paint, so there is no white flash.
+ */
+:root[data-theme="dark"] {
+  --color-paper: #0d1525;
+  --color-mist: #152035;
+  --color-line: #2a3753;
+  --color-ink: #e8edf5;
+  --color-muted: #9aa7bd;
+  --color-on-ink: #0d1525;
+  --color-promo: #ff8597;
+  --color-floor-1: #3a6bd0;
+  --color-floor-2: #a2660f;
+  --color-floor-3: #c63d59;
+  color-scheme: dark;
+}
+:root[data-theme="light"] {
+  color-scheme: light;
 }
 
 @layer base {

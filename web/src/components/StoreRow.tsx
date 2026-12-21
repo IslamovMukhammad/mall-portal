@@ -14,7 +14,7 @@ export function StoreRow({ store, hasPromo }: { store: CatalogStore; hasPromo: b
         <span className="min-w-0 flex-1">
           <span className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
             <span className="text-lg font-semibold group-hover:underline">{store.name}</span>
-            {hasPromo && <span className="text-sm font-medium text-floor-3">Aksiya bor</span>}
+            {hasPromo && <span className="text-sm font-medium text-promo">Aksiya bor</span>}
             {store.is_temporarily_closed && <span className="text-sm text-muted">Vaqtincha yopiq</span>}
           </span>
           {store.short_description_uz && (

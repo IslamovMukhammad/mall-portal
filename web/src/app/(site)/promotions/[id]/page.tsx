@@ -73,7 +73,7 @@ async function PromotionContent({ id }: { id: string }) {
               <div className="mt-6 flex flex-col gap-2">
                 <Link
                   href={`/map?store=${store.slug}`}
-                  className="rounded-xl bg-ink px-4 py-3 text-center font-medium text-white hover:bg-floor-1"
+                  className="rounded-xl bg-ink px-4 py-3 text-center font-medium text-on-ink hover:bg-floor-1 hover:text-white"
                 >
                   Xaritada ko'rish
                 </Link>
