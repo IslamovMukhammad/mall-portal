@@ -100,7 +100,7 @@
 - **Nega:** Google CLS'ni foydalanuvchi tajribasining asosiy ko'rsatkichi (Core Web Vitals) sifatida o'lchaydi: sakrab ketgan sahifada odam noto'g'ri tugmani bosib qo'yadi.
 - **Muqobil:** Haqiqiy skeleton (kulrang qatorlar) — chiroyliroq, lekin ko'proq kod.
 - **Tekshiruv savoli:** Nega footer'ning sakrashi CLS'ga kiradi, lekin ekrandan pastda turgan narsaning siljishi kirmaydi?
-- **Holat:** needs review
+- **Holat:** understood — 2026-12-21 javob: "CLS faqat viewport ichidagi kutilmagan siljishlarni o'lchaydi; ko'rinmay turgan element siljishi hisobga olinmaydi (scroll paytida ko'rinsa, keyin ta'sir qiladi)" (to'g'ri, qo'shimchasi ham to'g'ri).
 
 ## 2026-12-21 — "Soft 404": nega noma'lum sahifa 200 qaytaradi
 - **Faza / stage:** 4, Stage 3

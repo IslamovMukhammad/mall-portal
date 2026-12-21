@@ -3,6 +3,7 @@ Stage 3 released as 0.3.0 (home page, promotions, SEO; Lighthouse mobile 84–91
 Next: Stage 4 — Telegram bot (0.4.0). Needs the developer's BotFather token and an Upstash account.
 
 ## Open
+- [ ] Developer: fix Vercel NEXT_PUBLIC_SITE_URL to https://mall-portal-two.vercel.app (now points to someone else's mall-portal.vercel.app in sitemap, robots and og:image) and redeploy
 - [ ] Developer: create the bot in BotFather; token into web/.env.local and Vercel (TELEGRAM_BOT_TOKEN)
 - [ ] Developer: Upstash Redis (free); URL and token into web/.env.local and Vercel
 - [ ] Stage 4: grammY bot at /api/telegram with the secret-token check
