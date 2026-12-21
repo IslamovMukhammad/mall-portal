@@ -9,5 +9,6 @@
 |---|---|---|---|---|---|---|
 | 2026-12-20 | Claude Code / claude-opus-5-5 | 1 | 7.3 (08:29–15:49, tanaffuslar bilan) | unknown | unknown | Brainstorm (matn + ovozli). Token va narx: `/cost` dan olinadi, dasturchidan so'raldi |
 | 2026-12-21 | Claude Code / claude-opus-5-5 (+ Gemini Deep Research, AI Pro obunasi) | 2–4 | 9.5 (02:01–11:33, tunda tanaffus bilan) | unknown | unknown | Research yakuni, planning, Stage 1 → 0.1.0 jonli. Token va narx: `/cost` dan, dasturchidan so'raldi |
+| 2026-12-21 (2) | Claude Code / claude-opus-5-5 (+ Gemini rasmlar, AI Pro obunasi) | 4 | 7.2 (11:46–18:55, tanaffuslar bilan) | unknown | unknown | 0.2.0 → 0.7.1 jonli, Stage 8 1-qadam (admin login). Token va narx: `/cost` dan, dasturchidan so'raladi |
 
-**Jami:** 16.8 soat · unknown token · $unknown
+**Jami:** 24.0 soat · unknown token · $unknown

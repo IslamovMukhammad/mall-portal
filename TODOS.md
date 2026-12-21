@@ -1,6 +1,6 @@
 ## Now
-Phase 4, Stage 8 (admin, 0.8.0). Step 1 done: /admin login, 4 roles, proxy, rate limit (committed, not pushed).
-Waiting on the developer: run migration 0002, turn off public sign-up, create the first superadmin (docs/DEPLOY.md "Admin panel"). Next: stores and promotions CRUD.
+Phase 4, Stage 8 (admin, 0.8.0). Step 1 done and hardened after a security review: /admin login, 4 roles, proxy, rate limit (committed, not pushed). Live site: 0.7.1.
+Tomorrow: developer runs migration 0002, turns off sign-up, creates the first superadmin (docs/DEPLOY.md "Admin panel"); then stores and promotions CRUD.
 
 ## Open
 - [ ] Test the dev bot locally (npm --prefix web run bot:dev) by hand
