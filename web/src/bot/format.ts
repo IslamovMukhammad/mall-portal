@@ -1,0 +1,94 @@
+/**
+ * Bot message texts and link builders. Pure functions: tested in tests/bot.test.ts.
+ * Messages use Telegram HTML, so every value from the database is escaped first
+ * (outside text is data, never markup).
+ */
+import type { PromotionWithStore } from "@/lib/catalog-source";
+import { untilLabel } from "@/lib/promotions";
+import type { CatalogStore, Settings } from "@/lib/types";
+
+export function escapeHtml(s: string): string {
+  return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+
+export const MENU = {
+  find: "🔍 Do'kon topish",
+  promos: "🏷 Aksiyalar",
+  categories: "🗂 Toifalar",
+  map: "🗺 Xarita",
+  visit: "📍 Manzil va ish vaqti",
+  contact: "📞 Bog'lanish",
+} as const;
+
+export function welcomeText(mallName: string): string {
+  return [
+    `Assalomu alaykum! Bu <b>${escapeHtml(mallName)}</b> boti (demo).`,
+    "",
+    "Do'kon nomini yoki kerakli narsani yozing, masalan: <i>krossovka</i>, <i>atir</i>, <i>Nord</i>.",
+    "Yoki pastdagi menyudan tanlang.",
+  ].join("\n");
+}
+
+export const ASK_QUERY = "Do'kon nomini yoki mahsulotni yozing, masalan: <i>atir</i> yoki <i>Nord</i>.";
+
+export function notFoundText(query: string): string {
+  return `«${escapeHtml(query)}» bo'yicha do'kon topilmadi.\nBoshqa so'z bilan yozing yoki ${MENU.categories} dan tanlang.`;
+}
+
+export function resultsHeader(query: string, count: number): string {
+  return `«${escapeHtml(query)}»: ${count} ta do'kon. Keraklisini tanlang:`;
+}
+
+export function storeCardText(store: CatalogStore, hasPromo: boolean): string {
+  const lines = [
+    `<b>${escapeHtml(store.name)}</b>${hasPromo ? "  🏷 Aksiya bor" : ""}`,
+    `${store.category.icon ?? ""} ${escapeHtml(store.category.name_uz)}`.trim(),
+    `📍 ${store.floor.level}-qavat, ${escapeHtml(store.unit_code)}-joy`,
+  ];
+  if (store.short_description_uz) lines.push(escapeHtml(store.short_description_uz));
+  if (store.is_temporarily_closed) lines.push("⚠️ Do'kon vaqtincha yopiq");
+  lines.push(`🕙 ${escapeHtml(store.hours ?? "Savdo markazi ish vaqtida")}`);
+  if (store.phone) lines.push(`📞 ${escapeHtml(store.phone)}`);
+  return lines.join("\n");
+}
+
+export function promotionsText(promos: PromotionWithStore[]): string {
+  if (!promos.length) return "Hozir faol aksiya yo'q. Yangi aksiyalar shu yerda chiqadi.";
+  const items = promos.map(
+    (p) => `🏷 <b>${escapeHtml(p.title_uz)}</b>\n${escapeHtml(p.store?.name ?? "Infinity Mall")}, ${untilLabel(p)}`,
+  );
+  return ["<b>Hozirgi aksiyalar</b>", "", ...items].join("\n\n");
+}
+
+export function visitText(s: Settings): string {
+  return [`<b>${escapeHtml(s.mall_name)}</b>`, `📍 ${escapeHtml(s.address_uz)}`, `🕙 ${escapeHtml(s.hours_uz)}`].join("\n");
+}
+
+export function contactText(s: Settings): string {
+  const lines = [`<b>Bog'lanish</b>`];
+  if (s.phone) lines.push(`📞 ${escapeHtml(s.phone)}`);
+  if (s.telegram) lines.push(`✈️ @${escapeHtml(s.telegram)}`);
+  if (s.instagram) lines.push(`📷 instagram.com/${escapeHtml(s.instagram)}`);
+  if (lines.length === 1) lines.push("Kontaktlar hali kiritilmagan.");
+  return lines.join("\n");
+}
+
+/** Absolute links into the website; Telegram only accepts public https URLs in buttons. */
+export function links(base: string) {
+  const b = base.replace(/\/$/, "");
+  return {
+    store: (slug: string) => `${b}/stores/${slug}`,
+    storeOnMap: (slug: string) => `${b}/map?store=${slug}`,
+    floor: (level: number) => `${b}/map?qavat=${level}`,
+    map: () => `${b}/map`,
+    category: (slug: string) => `${b}/stores?toifa=${slug}`,
+    search: (q: string) => `${b}/stores?q=${encodeURIComponent(q)}`,
+    promotion: (id: string) => `${b}/promotions/${id}`,
+    promotions: () => `${b}/promotions`,
+  };
+}
+
+/** Button text is plain (not HTML) but has a length limit; keep labels short. */
+export function shorten(s: string, max = 40): string {
+  return s.length > max ? `${s.slice(0, max - 1)}…` : s;
+}
