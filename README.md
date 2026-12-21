@@ -2,7 +2,7 @@
 
 <p align="center">
   A website and Telegram bot that help shoppers in Tashkent find a store, see it on the floor map and catch current promotions before they visit.<br>
-  <sub>Version 0.3.0 · web + Telegram bot · Next.js · Supabase · grammY</sub>
+  <sub>Version 0.4.0 · web + Telegram bot · Next.js · Supabase · grammY</sub>
 </p>
 
 <p align="center"><a href="https://mall-portal-two.vercel.app"><b>Live demo</b></a> · <a href="#part-2-for-engineers">For engineers</a></p>
@@ -39,9 +39,13 @@ A store page shows what the store sells, its floor and unit, opening hours, and 
 
 ## See exactly where it is
 
-<img src="docs/readme/floor-map.png" alt="Floor map of floor 3 with Nord Sport highlighted in the floor colour and a list of the floor's stores beside it" width="100%">
+<img src="docs/readme/floor-map.png" alt="Floor map of floor 1 with the shoe category highlighted: two shoe stores outlined, the floor buttons showing 2, 0 and 0 matches, and a legend under the map" width="100%">
 
-"Show on map" opens the right floor with the store lit up in that floor's colour. Lifts, escalators, toilets and entrances are marked. On a phone you can pinch and drag; the map slides to the store you picked. The list beside the map does the same job for keyboard and screen-reader users.
+Pick a category and every matching store lights up; the floor buttons say how many each floor has. Each zone carries its category icon, lifts, escalators, toilets and entrances have their own pictograms, and a legend explains them. "Show on map" from a store page opens the right floor with that store pulsing in the floor's colour. On a phone the map slides to the store; the list beside it does the same job for keyboard and screen-reader users.
+
+<img src="docs/readme/floor-map-dark.png" alt="The same floor map in the dark theme with Nord Sport selected on floor 3" width="100%">
+
+The whole site has a dark theme. It follows the phone's setting, and the switch in the header lets a visitor choose for themselves.
 
 ## Never miss a running promotion
 

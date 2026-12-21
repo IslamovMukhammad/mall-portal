@@ -11,6 +11,11 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-21 — Dark theme via a data-theme attribute set by an inline boot script, choice kept in localStorage
+Why: the theme must be known before the first paint (no white flash) without reading cookies on the server — reading cookies would make every page dynamic and lose the prerendered store pages (Cache Components). All colours already come from 7 tokens, so the dark theme is one CSS block of token values; every text pair is contrast-tested in both themes (tests/theme.test.ts, 24 cases).
+Rejected: a cookie read in the root layout (dynamic rendering everywhere); a theme library such as next-themes (one more dependency for ~30 lines); following only prefers-color-scheme without a switch (no user choice).
+Revisit when: user accounts exist — then the choice can be stored on the account.
+
 ## 2026-12-21 — No planned cuts: the full ~8-day scope stays, deadline 2026-12-27, checkpoint when 1–2 days are left (supersedes the "cut in this order" part of "Scope grows")
 Why: developer's decision — everything must work fully, smoothly and at a professional level; progress will decide, not a cut list made in advance.
 Rejected: a fixed cut order now (developer wants to see the real pace first).

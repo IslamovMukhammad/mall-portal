@@ -69,7 +69,7 @@ AI bu akkauntlarni ochmaydi, parol va tokenlarni ko'rmaydi (AGENTS.md: sirlar fa
 - [ ] Lighthouse mobil Performance ≥ 80 yoki sababi yozilgan
 - [ ] VERSION = 0.3.0, CHANGELOG, tag, deploy
 
-## Stage 4 — UI: qorong'i tema va tushunarli xarita · 0.4.0 · 21–22-dek
+## Stage 4 — UI: qorong'i tema va tushunarli xarita · 0.4.0 · ✅ 21-dek
 **Maqsad:** sayt qorong'i temada ham chiroyli; xaritada do'kon turi, qulayliklar va yo'nalish bir qarashda tushuniladi (`docs/brainstorm/03`).
 
 **Vazifalar:**

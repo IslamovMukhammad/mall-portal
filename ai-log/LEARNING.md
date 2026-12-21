@@ -109,3 +109,18 @@
 - **Muqobil:** Proxy'da slug tekshirish — haqiqiy 404, lekin har so'rovda bazaga murojaat.
 - **Tekshiruv savoli:** Qidiruv tizimi 200 + noindex sahifani qanday ko'radi?
 - **Holat:** needs review
+
+## 2026-12-21 — Qorong'i tema: "oq chaqnash" (FOUC) va nega cookie emas
+- **Faza / stage:** 4, Stage 4
+- **Qaror / vaziyat:** `<head>` dagi kichik skript sahifa chizilishidan oldin `localStorage` va `prefers-color-scheme` ga qarab `<html data-theme="dark|light">` qo'yadi. Ranglar 7 ta token orqali — qorong'i tema bitta CSS bloki.
+- **Nega:** React yuklanguncha kutsak, sahifa avval oq chiqib, keyin qorayadi (FOUC). Cookie'ni serverda o'qisak, har sahifa dinamik bo'lib qoladi va oldindan tayyorlangan (prerender) sahifalar yo'qoladi.
+- **Muqobil:** `next-themes` kutubxonasi — xuddi shu ishni qiladi, lekin qo'shimcha bog'liqlik.
+- **Tekshiruv savoli:** Nega `<html>` ga `suppressHydrationWarning` qo'yish kerak bo'ldi?
+- **Holat:** needs review
+
+## 2026-12-21 — O'lchov asbobining o'zini tekshirish (headless Chrome tizim temasiga ergashadi)
+- **Faza / stage:** 4, Stage 4
+- **Qaror / vaziyat:** "Yorug'" Lighthouse natijalari aslida qorong'i temada o'lchangan edi — macOS qorong'i rejimda, headless Chrome ham shunga ergashgan. Screenshot buni ko'rsatdi; majburiy yorug' rejim bilan qayta o'lchanganda yashirin kontrast xatosi (3.17:1) topildi va tuzatildi.
+- **Nega muhim:** Raqamga ishonishdan oldin u nimani o'lchaganini tekshirish kerak. "Testlar yashil" — testlar to'g'ri narsani tekshirsagina ma'noli.
+- **Tekshiruv savoli:** Bu xatoni qanday qilib birinchi o'lchovdayoq ushlash mumkin edi?
+- **Holat:** needs review

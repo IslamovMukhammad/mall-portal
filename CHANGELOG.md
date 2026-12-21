@@ -17,6 +17,24 @@ Source: <who asked>, <date> (<their words or the reason>)
 Then: git tag -a vX.Y.Z -m "Short description" && git push --tags
 -->
 
+## 2026-12-21 — Dark theme and a clearer floor map (0.4.0)
+Source: developer's proposal, 2026-12-21 (docs/brainstorm/03: "temный tema... xaritani tushunadigan va ajrata oladigan qilib")
+
+### Added
+- Dark theme: follows the device by default; a switch in the header cycles Auto / Light / Dark and remembers the choice. No white flash on load.
+- Floor map shows each store's category icon, the same icons as the category chips.
+- Highlight a category on the map: matching stores light up on every floor, the floor buttons show how many each floor has, and the link can be shared (`/map?toifa=poyabzal`).
+- When a store or category is chosen, the rest of the floor fades back; the chosen store pulses.
+- Drawn pictograms for lifts, escalators, toilets and entrances, with a legend under the map.
+- Upper floors show the way out ("Chiqish 1-qavatda").
+
+### Changed
+- Corridors and shops have different colours; long store names wrap onto two lines instead of being cut.
+- On phones the header uses two rows and the map slides to the first matching store.
+
+### Fixed
+- Floor buttons with no matching stores were too faint to read (contrast 3.2 → 4.5+).
+
 ## 2026-12-21 — Home page and promotions (0.3.0)
 Source: Stage 3 of docs/STAGES.md (TZ: "Bosh sahifa", "Aksiyalar", "muddati o'tgan aksiya faol bo'lmaydi")
 
