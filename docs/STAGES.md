@@ -2,7 +2,8 @@
 
 > Faza 3 da tuzildi (2026-12-21). Muddat: **2026-12-27**. Har bosqich 1 kunlik ish.
 > Har bosqich oxirida: ishlashini tekshirish, testlar, VERSION + CHANGELOG, `python3 scripts/docs_check.py`, `git tag`, deploy.
-> Kech qolsak: avval Stage 5 dagi analitika hisoboti qisqaradi (faqat jami sonlar), keyin admin panel. Sayt va bot qisqarmaydi (`decisions.md`).
+> **2026-12-21 yangilandi** (`decisions.md`: "Scope grows"): admin panel, ijarachilar, kuponlar, Wi-Fi monitori qo'shildi; bosqichlar 4–8 qayta raqamlandi.
+> Kech qolsak, qisqartirish tartibi: (1) captive portal demo → (2) savdo demo → (3) 2FA → (4) Wi-Fi monitorning tafsilotlari. Sayt, bot, admin yadrosi va ship qisqarmaydi.
 
 ## Boshlashdan oldin — dasturchi o'zi qiladi
 - [ ] Vercel akkaunti (GitHub bilan) — 21-dek ertalab
@@ -13,7 +14,7 @@
 
 AI bu akkauntlarni ochmaydi, parol va tokenlarni ko'rmaydi (AGENTS.md: sirlar faqat `.env` da).
 
-## Stage 1 — Poydevor, katalog va do'kon kartochkasi · 0.1.0 · 21-dek
+## Stage 1 — Poydevor, katalog va do'kon kartochkasi · 0.1.0 · ✅ 21-dek
 **Maqsad:** ishlab turgan sayt internetda. Do'konni qidirib, kartochkasini ochish mumkin.
 
 **Vazifalar:**
@@ -35,7 +36,7 @@ AI bu akkauntlarni ochmaydi, parol va tokenlarni ko'rmaydi (AGENTS.md: sirlar fa
 - [ ] Testlar: search normallashtirish, events validatsiyasi — `npm test` yashil
 - [ ] VERSION = 0.1.0, CHANGELOG, `git tag -a v0.1.0`
 
-## Stage 2 — Interaktiv qavat xaritasi · 0.2.0 · 22-dek
+## Stage 2 — Interaktiv qavat xaritasi · 0.2.0 · ✅ 21-dek
 **Maqsad:** do'konni bossa, xarita kerakli qavatda ochilib, do'konni yoritadi.
 
 **Vazifalar:**
@@ -51,7 +52,7 @@ AI bu akkauntlarni ochmaydi, parol va tokenlarni ko'rmaydi (AGENTS.md: sirlar fa
 - [ ] Telefonda pinch-zoom va bosish ishlaydi
 - [ ] VERSION = 0.2.0, CHANGELOG, tag, deploy
 
-## Stage 3 — Bosh sahifa va aksiyalar · 0.3.0 · 23-dek
+## Stage 3 — Bosh sahifa va aksiyalar · 0.3.0 · ✅ 21-dek
 **Maqsad:** savdo markazining "vitrinasi" va aksiyalar bo'limi.
 
 **Vazifalar:**
@@ -68,54 +69,74 @@ AI bu akkauntlarni ochmaydi, parol va tokenlarni ko'rmaydi (AGENTS.md: sirlar fa
 - [ ] Lighthouse mobil Performance ≥ 80 yoki sababi yozilgan
 - [ ] VERSION = 0.3.0, CHANGELOG, tag, deploy
 
-## Stage 4 — Telegram bot · 0.4.0 · 24-dek
-**Maqsad:** sayt bilan bitta bazadan ishlaydigan bot.
+## Stage 4 — UI: qorong'i tema va tushunarli xarita · 0.4.0 · 21–22-dek
+**Maqsad:** sayt qorong'i temada ham chiroyli; xaritada do'kon turi, qulayliklar va yo'nalish bir qarashda tushuniladi (`docs/brainstorm/03`).
+
+**Vazifalar:**
+- [ ] Rang tokenlari uchun qorong'i qiymatlar, `on-ink` tokeni, xaritadagi `#fff` → token
+- [ ] Tema almashtirgich (Avtomatik / Yorug' / Qorong'i), `localStorage`, ochilishda chaqnashsiz
+- [ ] X1 zonada toifa belgisi · X2 toifa bo'yicha belgilash + qavat tugmalarida son · X3 tanlanmaganlarni xiralashtirish + pin
+- [ ] X4 lift/eskalator/WC/kirish SVG piktogrammalari + afsona · X5 yo'lak va do'kon ranglari · X6 ikki qatorli nomlar · X7 har qavatda yo'nalish
+- [ ] Testlar: kontrast (tokenlar juftligi ≥ 4.5), toifa bo'yicha belgilash mantiqi
+
+**Definition of Done:**
+- [ ] Ikkala temada Lighthouse Accessibility 100, Performance ≥ 80
+- [ ] 360 px va desktop'da tekshirildi; VERSION = 0.4.0, CHANGELOG, tag, deploy
+
+## Stage 5 — Telegram bot · 0.5.0 · 22–23-dek
+**Maqsad:** sayt bilan bitta bazadan ishlaydigan bot (kupon olish Stage 7 da qo'shiladi).
 
 **Vazifalar:**
 - [ ] grammY bot, `/api/telegram` webhook, secret header tekshiruvi
 - [ ] Menyu: Do'kon topish, Toifalar, Aksiyalar, Qavatlar xaritasi, Manzil va ish vaqti, Bog'lanish
-- [ ] Qidiruv natijasi: do'kon kartochkasi + [Xaritada ko'rish] [Saytda ochish] tugmalari
-- [ ] `/start store_<slug>` deep link; saytdagi kartochkada "Telegram'da ochish"
-- [ ] Hodisalar `source = bot`; rate limiting (Upstash)
-- [ ] `npm run bot:dev` (lokal polling) va `npm run bot:set-webhook` skriptlari
-- [ ] Testlar: handlerlar (qidiruv, aksiyalar) mock bilan
+- [ ] Qidiruv natijasi: do'kon kartochkasi + [Xaritada ko'rish] [Saytda ochish]; `/start store_<slug>`
+- [ ] Hodisalar `source = bot`; rate limiting (Upstash); `bot:dev`, `bot:set-webhook` skriptlari; testlar
 
 **Definition of Done:**
-- [ ] Botda "nord" qidiruvi saytdagi bilan bir xil natija beradi
-- [ ] Admin bazada aksiyani o'zgartirsa, bot darrov yangisini ko'rsatadi
-- [ ] Noto'g'ri secret bilan so'rov 401 oladi
-- [ ] VERSION = 0.4.0, CHANGELOG, tag, deploy
+- [ ] Botdagi qidiruv saytdagi bilan bir xil; noto'g'ri secret → 401; VERSION = 0.5.0, tag, deploy
 
-## Stage 5 — Admin panel va analitika · 0.5.0 · 25-dek
-**Maqsad:** marketing xodimi kontentni boshqaradi, rahbariyat hisobot ko'radi.
+## Stage 6 — Admin yadrosi, rollar, hisobotlar · 0.6.0 · 23–24-dek
+**Maqsad:** xodimlar kontentni boshqaradi, rahbariyat hisobot oladi.
 
 **Vazifalar:**
-- [ ] `/admin/login` (Supabase Auth), `admins` tekshiruvi, login rate limit
-- [ ] Do'konlar: ro'yxat, qo'shish, tahrirlash, o'chirish, rasm yuklash (Storage), zod validatsiya
-- [ ] Aksiyalar: qo'shish, tahrirlash, muddat, nashr qilish
-- [ ] `/admin/analytics`: davr (kun/hafta/oy); qidiruvlar, eng ko'p qidirilganlar, "0 natija" qidiruvlar, kartochka ko'rishlar, kontakt bosishlar, aksiya ko'rishlar; sayt/bot bo'yicha
-- [ ] Izoh: "Sayt ko'rishlari savdo markaziga tashrif emas" (TZ)
-- [ ] `audit_log` (vaqt qolsa)
-- [ ] **Mustaqil review** (yangi sessiya): admin auth, RLS, webhook, rate limit — topilganlari `decisions.md` / `lessons.md` ga
+- [ ] `/admin` login (Supabase Auth), rollar: superadmin, kontent-menejer, ijarachi, analitik; rate limit
+- [ ] Do'konlar va aksiyalar CRUD, rasm yuklash, `audit_log`
+- [ ] Dashboard: bugungi KPI
+- [ ] Analitika: kun/hafta/oy, manba (sayt/bot), top va "0 natija" qidiruvlar, do'kon voronkasi; **CSV va Excel eksport**; chop etiladigan hisobot
+- [ ] **Mustaqil review** (yangi sessiya): auth, rollar, RLS, webhook
 
 **Definition of Done:**
-- [ ] Admin bo'lmagan foydalanuvchi `/admin` ga kira olmaydi (test)
-- [ ] Yangi aksiya saytda va botda paydo bo'ladi
-- [ ] Hisobot kun/hafta/oy bo'yicha to'g'ri sonlarni ko'rsatadi (test: SQL agregatsiya)
-- [ ] VERSION = 0.5.0, CHANGELOG, tag, deploy
+- [ ] Rolsiz foydalanuvchi `/admin` ga kira olmaydi, ijarachi faqat o'z do'konini ko'radi (testlar); eksport fayli ochiladi; VERSION = 0.6.0
+
+## Stage 7 — Ijarachilar, kuponlar, savdo · 0.7.0 · 24–25-dek
+**Vazifalar:**
+- [ ] Ijarachi profili: mas'ul shaxs, kontakt, shartnoma muddati; status (faol / ta'mirda / vaqtincha yopiq / bo'sh joy / shartnoma tugayapti); tier (Silver/Gold/Platinum) va aksiya limiti
+- [ ] Kuponlar: admin/ijarachi yaratadi (kod, %, muddat, limitlar); bot orqali beriladi (rozilik so'raladi); do'konda kod bilan "ishlatildi"
+- [ ] Savdo (demo): oylik savdo qo'lda yoki CSV; tier bo'yicha grafik
+- [ ] Maxfiylik siyosati sahifasi (Telegram ID, saqlash muddati) — ASSUMPTION, yurist ko'rigi kerak
+
+**Definition of Done:**
+- [ ] Kupon limiti va muddati testlangan; bir kupon ikki marta ishlatilmaydi; VERSION = 0.7.0
+
+## Stage 8 — Wi-Fi va tarmoq monitori (simulyatsiya) · 0.8.0 · 25–26-dek
+**Vazifalar:**
+- [ ] Ma'lumot modeli: access point'lar (qavat, joy, holat), soatlik namunalar (mijozlar soni)
+- [ ] Simulyator: realistik kunlik yuklama, ba'zan nosozlik; ekranda "Simulyatsiya" belgisi
+- [ ] Admin: xaritada AP'lar (yashil/sariq/qizil), onlayn foydalanuvchilar grafigi, nosozliklar jurnali
+- [ ] Captive portal demo sahifasi (telefon + SMS kod test rejimida + rozilik)
+- [ ] Haqiqiy kontroller (UniFi va b.) uchun adapter interfeysi — keyin ulash uchun
+
+**Definition of Done:**
+- [ ] Simulyatsiya deterministik testlangan; VERSION = 0.8.0
 
 ## Ship — yakuniy reliz · 1.0.0 · 26-dek (Faza 5)
 - [ ] `docs/DEPLOY.md`: noldan deploy, env ro'yxati, webhook o'rnatish, **rollback**
-- [ ] Playwright smoke: qidiruv → kartochka → xarita
-- [ ] README: jonli havola, screenshotlar (demo ma'lumot bilan)
-- [ ] Deploydan keyin `GET /api/health` tekshiruvi
-- [ ] VERSION = 1.0.0, CHANGELOG, `git tag -a v1.0.0`
-- [ ] Zaxira vaqt: xatolarni tuzatish
+- [ ] Playwright smoke: qidiruv → kartochka → xarita; admin login
+- [ ] README: jonli havola, screenshotlar; `GET /api/health`; VERSION = 1.0.0, tag
 
 ## Reflect · 27-dek (Faza 6)
 - [ ] `PORTFOLIO.md` (dasturchi o'z so'zlari bilan), `ai-log/PROGRESS.md`, topshirish
 
-## Vaqt qolsa (P2)
-- Rus tili (`/ru`), kirillcha A–Z indeks
-- Ijarachi kabineti va moderatsiya
-- Supabase'ni uxlatmaslik uchun kunlik ping (Vercel Cron)
+## Keyingi bosqichlar (hujjatda)
+- Haqiqiy Wi-Fi kontroller va SMS provayder integratsiyasi, POS/fiskal savdo integratsiyasi
+- 2FA (agar Stage 6 da ulgurmasak), rus tili, ijarachining o'z kabineti

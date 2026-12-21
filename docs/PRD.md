@@ -3,7 +3,7 @@
 > Faza 1 da birinchi versiya (nima va nega), Faza 3 da batafsil versiya.
 > Stakeholder hal qilishi kerak bo'lgan savollar → `OPEN_QUESTIONS.md`. Taxminlar **ASSUMPTION** deb belgilanadi.
 
-- **Versiya:** 0.2 · **Sana:** 2026-12-21 · **Holat:** planning (Faza 3)
+- **Versiya:** 0.3 · **Sana:** 2026-12-21 · **Holat:** build (Faza 4); F15–F21 dasturchi takliflari qo'shildi (`brainstorm/03`, `04`)
 - **Loyiha:** Infinity Mall onlayn portali (demo nom; haqiqiy savdo markazi nomi berilmagan)
 - **Manbalar:** buyurtmachining 3 ta ovozli xabari va TZ v1.0 (`projects/mall-portal/inputs/`),
   brainstorm: `docs/brainstorm/01-materiallar-tahlili.md`, `docs/brainstorm/02-ovozli-suhbat.md`
@@ -79,6 +79,13 @@ Asosiy persona tanlovi: `decisions.md` (2026-12-20). Uydagi odam ham ko'pincha t
 | F12 | Admin o'zgarishlari jurnali (kim, qachon, nima) | Could |
 | F13 | Rus tili va interfeysda tilni almashtirish; qidiruv o'zbek lotin va kirill yozuvini tushunadi | Could |
 | F14 | Ijarachi kabineti va admin tasdig'i (moderatsiya) | Could |
+| F15 | **Taklif (dasturchi):** qorong'i tema (tizim sozlamasi + almashtirgich) va tushunarliroq xarita (toifa belgilari, afsona, toifa bo'yicha belgilash) | Should |
+| F16 | **Taklif:** admin rollari (superadmin, kontent-menejer, ijarachi, analitik), audit log | Should |
+| F17 | **Taklif:** hisobotlar kun/hafta/oy, CSV va Excel eksport, chop etiladigan haftalik/oylik hisobot | Should |
+| F18 | **Taklif:** ijarachi profili, do'kon statusi, tier (Silver/Gold/Platinum) | Should |
+| F19 | **Taklif:** kuponlar — yaratish, bot orqali berish, do'konda ishlatish, limitlar | Should |
+| F20 | **Taklif:** Wi-Fi va tarmoq monitori (access point holati xaritada, onlayn foydalanuvchilar) — simulyatsiya ma'lumoti | Could |
+| F21 | **Taklif:** ijarachi savdosi (demo) va Wi-Fi kirish sahifasi (captive portal) demosi | Could |
 
 Muhimlik dasturchi bilan kelishilgan ustuvorlikka mos (`docs/brainstorm/02-ovozli-suhbat.md`):
 Must = P0, Should = P1 (kech qolsak avval F11, keyin F10 qisqaradi), Could = P2.
@@ -158,6 +165,9 @@ Batafsil: [`ARCHITECTURE.md`](ARCHITECTURE.md), [`STAGES.md`](STAGES.md), [`deci
 | A6 | Demo: Infinity Mall, 3 qavat, 30 do'kon, o'ylab topilgan nomlar va rasmlar | #1, #2, #3 |
 | A7 | MVP da kontentni faqat admin kiritadi; ijarachi o'zi yangilashi keyin | #4, #7, #9 |
 | A8 | Demo ish vaqti 10:00–22:00, manzil Toshkent (umumiy) | #11 |
+| A9 | Kuponlar uchun xaridor Telegram ID orqali aniqlanadi (telefon emas); rozilik botda so'raladi; 12 oy saqlanadi. **A5 ni o'zgartiradi:** endi bitta shaxsiy ma'lumot bor | #19, #20 |
+| A10 | Wi-Fi, savdo va captive portal ma'lumotlari simulyatsiya; haqiqiy uskuna va SMS provayder noma'lum | #15, #16, #18 |
+| A11 | Tier'ni admin qo'lda belgilaydi; aksiya limiti Platinum 5 / Gold 3 / Silver 1 | #17 |
 
 **Xavflar**
 

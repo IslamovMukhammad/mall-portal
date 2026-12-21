@@ -11,6 +11,11 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-21 — Scope grows: full UI refresh, tenants and tiers, coupons via the bot, sales demo, Wi-Fi/network monitor and captive-portal demo, all before 2026-12-27
+Why: developer's decision after the admin-panel brainstorm (docs/brainstorm/04). The TZ already asks for roles, analytics, KPIs and separate footfall measurement; Wi-Fi is that measurement. Real Wi-Fi controllers, SMS and POS are not available, so those parts use simulated data, clearly labelled on screen, behind an adapter that a real API can replace. The estimate is ~8 days of work for 6 days; stages 1–3 finished two days early.
+Rejected: keeping the original MVP (developer wants a stronger admin); building real integrations now (no hardware, no SMS provider, legal review needed).
+Revisit when: any stage runs more than half a day late — cut in this order: captive-portal demo, sales demo, 2FA, Wi-Fi monitor details. Site, bot, admin core and ship are not cut.
+
 ## 2026-12-21 — Unknown store and promotion URLs return a "soft 404" (not-found page + noindex, HTTP 200)
 Why: with Cache Components the prerendered shell is sent first, so a not-found check inside the page cannot change the status; `instant = false` does not help either (Next 16 docs, file-conventions/loading.md "Status codes"). Next adds `<meta name="robots" content="noindex">`, so search engines skip these URLs. Tried and measured on a local production build: still 200.
 Rejected: checking every slug in Proxy (one database call per request, before every page); turning off Cache Components (loses prerendered store pages and instant navigation).

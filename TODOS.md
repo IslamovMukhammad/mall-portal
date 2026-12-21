@@ -1,16 +1,16 @@
 ## Now
-Stage 3 released as 0.3.0 (home page, promotions, SEO; Lighthouse mobile 84–91, CLS 0). Live after push.
-Next: Stage 4 — Telegram bot (0.4.0). Needs the developer's BotFather token and an Upstash account.
+Scope grew (decisions.md 2026-12-21): Stage 4 UI refresh 0.4.0 → bot 0.5.0 → admin core 0.6.0 → tenants/coupons/sales 0.7.0 → Wi-Fi monitor 0.8.0 → ship 1.0.0 on 2026-12-26.
+Now: Stage 4 — dark theme and a clearer floor map (docs/brainstorm/03).
 
 ## Open
 - [ ] Developer: fix Vercel NEXT_PUBLIC_SITE_URL to https://mall-portal-two.vercel.app (now points to someone else's mall-portal.vercel.app in sitemap, robots and og:image) and redeploy
 - [ ] Developer: create the bot in BotFather; token into web/.env.local and Vercel (TELEGRAM_BOT_TOKEN)
 - [ ] Developer: Upstash Redis (free); URL and token into web/.env.local and Vercel
-- [ ] Stage 4: grammY bot at /api/telegram with the secret-token check
-- [ ] Stage 4: menu (stores, categories, promotions, map, address and hours, contact); search shares lib/search.ts
-- [ ] Stage 4: store card with "Xaritada ko'rish" and "Saytda ochish"; /start store_<slug> deep link
-- [ ] Stage 4: bot events (source = bot), rate limit per chat; tests for handlers
-- [ ] Stage 4: bot:dev (polling) and bot:set-webhook scripts; release 0.4.0
+- [ ] Stage 4: dark values for colour tokens, on-ink token, map colours via tokens
+- [ ] Stage 4: theme switch (Auto / Light / Dark) without a flash on load
+- [ ] Stage 4: map X1–X3 (category icons, highlight by category with counts, dim others + pin)
+- [ ] Stage 4: map X4–X7 (amenity icons + legend, corridor colour, two-line names, directions on every floor)
+- [ ] Stage 4: tests (contrast pairs, category highlight), 360 px + Lighthouse in both themes, release 0.4.0
 
 ## Phases
 - [ ] 4. Build: stage by stage, VERSION + CHANGELOG + git tag per stage
