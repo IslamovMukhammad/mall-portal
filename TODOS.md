@@ -1,17 +1,10 @@
 ## Now
-Phases 1–3 done (PRD v0.2, RESEARCH, ARCHITECTURE, STAGES, decisions, README). Stack: Next.js 16 + Supabase + Vercel + grammY.
-Phase 4 starts today (2026-12-21): Stage 1 — foundation, catalog, store page (0.1.0). Developer first opens Vercel and Supabase accounts.
+Stage 1 (0.1.0) in build: web/ scaffold, search, DB schema + seed, /stores, /stores/[slug], /api/events, /api/health are written and tested (23 tests).
+Blocked on the developer: Supabase project + web/.env.local, then local run, Vercel deploy and the 0.1.0 release.
 
 ## Open
 - [ ] Developer: create Vercel account (GitHub login)
-- [ ] Developer: create Supabase account and project; keys go only into web/.env.local
-- [ ] Developer: confirm Node.js 22 LTS (node -v)
-- [ ] Stage 1: scaffold web/ (Next.js 16, TypeScript, Tailwind, ESLint, Vitest)
-- [ ] Stage 1: design basics (colors, type, layout, header/footer, mobile menu)
-- [ ] Stage 1: Supabase migration (tables, RLS, indexes) and seed (Infinity Mall: 3 floors, 10 categories, 30 stores, 6 promotions)
-- [ ] Stage 1: lib/search.ts normalisation (Latin/Cyrillic) with unit tests
-- [ ] Stage 1: /stores with search and filters, /stores/[slug] store page
-- [ ] Stage 1: /api/events (search, search_zero, store_view, contact_click) and /api/health
+- [ ] Developer: create Supabase project, run web/supabase/migrations/0001_init.sql and web/supabase/seed.sql in the SQL editor, put keys only into web/.env.local
 - [ ] Stage 1: deploy to Vercel, release 0.1.0 (VERSION, CHANGELOG, tag)
 - [ ] Developer by 2026-12-24: Upstash account; BotFather bot token in web/.env.local
 
@@ -21,6 +14,7 @@ Phase 4 starts today (2026-12-21): Stage 1 — foundation, catalog, store page (
 - [ ] 6. Reflect: PORTFOLIO.md, ai-log/PROGRESS.md
 
 ## Done
+- [x] Stage 1 code: scaffold, search, schema + seed, directory, store page, events, health (0.0.0, release pending)
 - [x] Fork the template (0.0.0)
 - [x] Choose a project: mall-portal (0.0.0)
 - [x] Brainstorm: inputs analysis + voice Q&A, 13 open questions, priority list (0.0.0)

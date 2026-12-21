@@ -61,3 +61,19 @@
 - **Muqobil:** Har kecha cron bilan `is_active = false` qilish — hisobot yoki xabarnoma kerak bo'lsa foydali, lekin ishonchliligi pastroq.
 - **Tekshiruv savoli:** Agar aksiya 23:59 da tugasa, sahifa keshi (5 daqiqa) tufayli nima bo'lishi mumkin?
 - **Holat:** needs review
+
+## 2026-12-21 — Next.js 16 Cache Components: `'use cache'` va `<Suspense>`
+- **Faza / stage:** 4, Stage 1
+- **Qaror / vaziyat:** Do'konlar ro'yxati `getCatalog()` ichida `'use cache'` + `cacheLife("minutes")` + `cacheTag("catalog")` bilan keshlanadi. URL'dagi qidiruv (`searchParams`) har so'rovda o'zgaradi, shuning uchun u o'qiladigan qism `<Suspense>` ichida.
+- **Nega:** Sahifaning o'zgarmas qismi (sarlavha, qidiruv maydoni) oldindan tayyorlanadi va darrov ko'rinadi; natijalar oqim bilan keladi. Baza har so'rovda emas, daqiqada bir marta so'raladi. Admin o'zgartirsa, `revalidateTag("catalog")` keshni darrov yangilaydi (Stage 5).
+- **Muqobil:** Har so'rovda bazadan o'qish — sodda, lekin sekinroq va bazaga ko'proq yuk.
+- **Tekshiruv savoli:** Agar `searchParams` ni `<Suspense>` siz o'qisak, Next.js 16 nima deydi va nega?
+- **Holat:** needs review
+
+## 2026-12-21 — `server-only` va `sendBeacon`
+- **Faza / stage:** 4, Stage 1
+- **Qaror / vaziyat:** Service role kaliti ishlatiladigan fayl `import "server-only"` bilan boshlanadi. Brauzerdagi hodisalar `navigator.sendBeacon` bilan yuboriladi.
+- **Nega:** `server-only` — agar client komponent bu faylni import qilsa, build xato beradi: master kalit brauzerga tushib qolmaydi. `sendBeacon` sahifa yopilayotganda ham so'rovni yetkazadi (telefon tugmasini bosib, sahifadan chiqib ketilganda ham hodisa yo'qolmaydi).
+- **Muqobil:** Oddiy `fetch` — sahifa almashganda so'rov uzilib qolishi mumkin.
+- **Tekshiruv savoli:** `server-only` importi bo'lmasa, qanday xato yashirin qolishi mumkin edi?
+- **Holat:** needs review
