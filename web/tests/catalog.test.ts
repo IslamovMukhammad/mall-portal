@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { filterCatalog, parseFilters } from "@/lib/catalog";
+import { CATEGORY_GROUPS, filterCatalog, groupCategories, groupOf, parseFilters } from "@/lib/catalog";
 import type { CatalogStore } from "@/lib/types";
 
 const cat = (slug: string, name_uz: string) => ({ id: 1, slug, name_uz, icon: null, sort: 0 });
@@ -52,5 +52,29 @@ describe("parseFilters", () => {
     expect(parseFilters({ toifa: "<script>", qavat: "abc" })).toEqual({
       q: undefined, category: undefined, floor: undefined, promo: false,
     });
+  });
+});
+
+describe("category groups", () => {
+  // The ten categories in supabase/seed.sql: each must sit in a named group, or it falls into "Boshqa".
+  const seed = ["erkaklar-kiyimi", "ayollar-kiyimi", "bolalar", "poyabzal", "kosmetika", "aksessuarlar", "sport", "elektronika", "uy-rozgor", "kafe"];
+
+  it("puts every seeded category in exactly one named group", () => {
+    for (const slug of seed) {
+      expect(CATEGORY_GROUPS.filter((g) => g.categories.includes(slug))).toHaveLength(1);
+    }
+  });
+
+  it("sends an unknown category to Boshqa instead of hiding it", () => {
+    expect(groupOf("yangi-toifa").slug).toBe("boshqa");
+    const groups = groupCategories([cat("yangi-toifa", "Yangi"), { ...shoes, sort: 2 }]);
+    expect(groups.map((g) => g.group.slug)).toEqual(["kiyim", "boshqa"]);
+  });
+
+  it("filters by group and reads ?guruh= safely", () => {
+    expect(filterCatalog(stores, { group: "kiyim" })).toHaveLength(3);
+    expect(filterCatalog(stores, { group: "kafe" })).toHaveLength(0);
+    expect(parseFilters({ guruh: "kafe" }).group).toBe("kafe");
+    expect(parseFilters({ guruh: "<script>" }).group).toBeUndefined();
   });
 });
