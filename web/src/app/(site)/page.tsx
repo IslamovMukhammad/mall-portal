@@ -163,7 +163,7 @@ export default async function HomePage() {
                 <li key={f.id} className="flex flex-col overflow-hidden rounded-3xl bg-paper ring-1 ring-line">
                   <span className={`${FLOOR_BG[f.level]} flex items-end justify-between px-6 pb-4 pt-8 text-white`}>
                     <span className="font-display text-6xl font-bold leading-none">{f.level}</span>
-                    <span className="text-sm font-medium opacity-90">{count} ta do&apos;kon</span>
+                    <span className="text-sm font-medium">{count} ta do&apos;kon</span>
                   </span>
                   <span className="flex flex-1 flex-col justify-between gap-5 p-6">
                     <span>
