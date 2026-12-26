@@ -11,6 +11,36 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-26 — Scope stays whole; what is not finished by the evening is decided then
+Why: the developer's choice (2026-12-26). Stages 8 → 9 → 10 are built in order, each releasable on its own, so stopping at any point leaves a working product.
+Rejected: moving stages 9 and 10 to "later" now (recommended by the assistant, declined).
+Revisit when: this evening, with what is done on the table.
+
+## 2026-12-26 — The change log is written by a database trigger, not by the app
+Why: the row is logged in the same transaction as the change, with old and new values, so no code path can forget it. The server passes the admin's id in an `x-admin-id` request header that the trigger reads.
+Rejected: a second insert from each server action (not atomic, easy to forget); an `updated_by` column (publicly readable on stores, and useless for deletes).
+Revisit when: something other than the server gets write access: then the header must not be trusted.
+
+## 2026-12-26 — Reports are counted in SQL (analytics_report)
+Why: the Supabase API returns at most 1000 rows per request, so counting in the app would be wrong without an error. One function returns the whole report; tests count 2500 events.
+Rejected: paging through events in the app (slow); a paid analytics product (the brief asks for one database).
+Revisit when: events pass about a million rows: add a daily summary table.
+
+## 2026-12-26 — Coupon rules live in Postgres functions that lock the row
+Why: "one per person", "no more than N" and "used once" must hold when two people press at the same moment; checking first and writing later in the app cannot promise that. Holders are stored as a keyed hash of the Telegram id and forgotten after 12 months.
+Rejected: checks in the bot code; storing the Telegram id.
+Revisit when: the lawyer answers OPEN_QUESTIONS #20.
+
+## 2026-12-26 — SQL is tested on PGlite (Postgres inside Node)
+Why: no Docker on this Mac, and the only real database is the live one. The same migration files run in about a second in `npm test`; the first run already caught a type error.
+Rejected: trying migrations on the live project; mocking the database (would not test the SQL at all).
+Revisit when: the team has a separate staging Supabase project.
+
+## 2026-12-26 — Excel files are written with write-excel-file
+Why: write-only, so it never parses untrusted files; MIT, updated this month, 0 known vulnerabilities (npm audit, 2026-12-26).
+Rejected: `xlsx` from npm (known vulnerabilities in the npm build); `exceljs` (nine dependencies, no release for a long time); CSV only (the developer asked for real Excel).
+Revisit when: the package stops being maintained.
+
 ## 2026-12-21 — Admin roles are checked in server code; the admin tables stay closed by RLS
 Why: one pure function `can(admin, action, target)` decides every page and action, with a test for each role (tests/admin-roles.test.ts); the `admins` row is read fresh on each request, so removing a role works at once. Writes go through the server with the secret key after that check, as ARCHITECTURE §5 planned.
 Rejected: RLS policies per role (stronger at the database, but harder to test and to explain for 4 roles in this stage); caching the admin with `use cache: private` (a removed admin would keep access for up to 5 minutes).

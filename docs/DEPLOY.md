@@ -86,20 +86,25 @@ U prod botga "xabarlarni `https://mall-portal-two.vercel.app/api/telegram` ga yu
 
 Admin panel `/admin` da. Kirish email + parol bilan (Supabase Auth). Hisobni faqat superadmin beradi, o'zi ro'yxatdan o'tish yo'q.
 
-### 1. Migratsiya (bir marta)
-Supabase → **SQL Editor** → `web/supabase/migrations/0002_admin_roles.sql` faylining ichini qo'yib, **Run**. U `admins` jadvaliga `role` va `store_id` ustunlarini qo'shadi.
+Hammasi Supabase panelida, bir marta, taxminan shu tartibda:
 
-### 2. Ochiq ro'yxatdan o'tishni o'chirish
-Supabase → **Authentication → Sign In / Providers** → **Allow new users to sign up** ni **o'chiring**. Aks holda istalgan odam publishable key bilan hisob ochishi mumkin. Panelga baribir kira olmaydi (ruxsat `admins` jadvalida), lekin bazada keraksiz hisoblar paydo bo'ladi.
+### 1. Ochiq ro'yxatdan o'tishni o'chirish
+**Authentication → Sign In / Providers → Allow new users to sign up**: o'chiring, **Save**. Aks holda istalgan odam hisob ochishi mumkin (panelga baribir kira olmaydi, lekin keraksiz hisoblar yig'iladi).
 
-### 3. Birinchi superadmin
-1. Supabase → **Authentication → Users → Add user → Create new user**. Email va kuchli parolni **o'zingiz** kiriting (parolni hech kimga, AI'ga ham, yubormang), **Auto Confirm User** belgilansin.
-2. SQL Editor'da (emailni o'zingiznikiga almashtiring):
-   ```sql
-   insert into public.admins (user_id, email, role)
-   select id, email, 'superadmin' from auth.users where email = 'SIZNING@EMAIL';
-   ```
-3. `/admin/login` da kiring.
+### 2. O'zingizga hisob yaratish
+**Authentication → Users → Add user → Create new user**: email va kuchli parol, **Auto Confirm User** belgilangan bo'lsin. Parolni o'zingiz o'ylab toping va hech kimga, AI'ga ham, yubormang.
+
+### 3. Bazani tayyorlash (bitta fayl)
+1. `web/supabase/run-once/0002-0004.sql` faylini oching, hammasini nusxalang.
+2. Supabase → **SQL Editor → New query** ga qo'ying.
+3. Fayl boshidagi `SIZNING@EMAIL` o'rniga 2-qadamdagi emailni yozing.
+4. **Run**. Supabase "destructive operation" deb ogohlantirsa, tasdiqlang: fayl faqat ikkita eski o'qish qoidasini yangisiga almashtiradi, ma'lumot o'chirmaydi.
+5. Natijada emailingiz va `superadmin` ko'rinadi. Xato chiqsa, hech narsa o'zgarmagan bo'ladi: xatoni tuzatib, qayta **Run** bosing.
+
+Fayl 0002 (rollar), 0003 (holat, rasmlar, jurnal, hisobot) va 0004 (ijarachilar, kuponlar, savdo) migratsiyalarini birlashtiradi. U PGlite'da sinalgan (`web/tests/db/`). Migratsiya o'zgarsa: `npm run db:run-once`.
+
+### 4. Kirish
+`/admin/login` da email va parol bilan kiring.
 
 ### Rollar
 | Rol | Nima qila oladi |

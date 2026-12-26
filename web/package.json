@@ -11,7 +11,8 @@
     "test:watch": "vitest",
     "typecheck": "tsc --noEmit",
     "bot:dev": "tsx --conditions=react-server --env-file=.env.local scripts/bot-dev.mts",
-    "bot:set-webhook": "tsx --env-file=.env.production.local scripts/set-webhook.mts"
+    "bot:set-webhook": "tsx --env-file=.env.production.local scripts/set-webhook.mts",
+    "db:run-once": "node scripts/build-run-once.mjs"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",
@@ -22,9 +23,12 @@
     "react-dom": "19.3.1",
     "react-zoom-pan-pinch": "^4.4.0",
     "server-only": "^0.0.1",
+    "write-excel-file": "^4.1.23",
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@electric-sql/pglite": "^0.6.4",
+    "@playwright/test": "^1.66.1",
     "@tailwindcss/turbopack": "4.3.3",
     "@types/node": "^22.20.8",
     "@types/react": "^19",

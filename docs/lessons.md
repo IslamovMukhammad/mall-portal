@@ -7,6 +7,7 @@ that prevents it next time. Newest first.
 - YYYY-MM-DD — <what happened> → Rule: <what we do from now on>
   e.g. 2026-12-20 — Deploy failed because .env was missing on the server → Rule: every new env var goes into .env.example in the same commit.
 -->
+- 2026-12-26 — `date - bigint` does not exist in Postgres (row_number() returns bigint); it would have failed in the live SQL editor in front of the developer → Rule: every migration runs in `npm test` (tests/db, PGlite) before it is handed over.
 - 2026-12-21 — Automated security review of the login: the first X-Forwarded-For entry is set by the client (spoofable), and the in-memory limiter cleared all counters past 10 000 keys (resettable by flooding junk emails) → Rule: take the client IP from the platform (`x-real-ip`, else the right-most XFF entry, lib/client-ip.ts); validate input before it becomes a limiter key; evict expired/oldest keys, never clear all.
 - 2026-12-21 — The design inspector reported "0 elements move" even after the motion layer was built: this Mac has Reduce Motion on, headless Chrome inherits it, and the site correctly switches motion off → Rule: measure motion with `--force-prefers-no-reduced-motion` (a CHROME_PATH wrapper for the taste inspector), and keep one run with reduced motion to check nothing stays hidden.
 - 2026-12-21 — Ran `npx prettier --write` on a file in a repo that has no Prettier config; it rewrapped the file at 80 columns (330 → 594 lines) → Rule: only run the formatters the project already uses (here: ESLint); never introduce a formatter by running it.

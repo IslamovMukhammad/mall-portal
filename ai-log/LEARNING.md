@@ -14,6 +14,22 @@
 - **Holat:** needs review | understood
 -->
 
+## 2026-12-26 — Race condition: "avval tekshir, keyin yoz" nega xavfli
+- **Faza / stage:** 4 (Stage 8–9 bazasi)
+- **Qaror / vaziyat:** 100 ta kupondan 99 tasi berilgan. Ikki kishi bir vaqtda bosadi: ikkalasining kodi ham "99 < 100, mumkin" deb ko'radi va 101 ta kupon chiqib ketadi. Shuning uchun `issue_coupon()` kupon qatorini `for update` bilan qulflaydi: ikkinchi odam birinchisi tugashini kutadi.
+- **Nega:** Bir vaqtda kelgan so'rovlarni faqat baza navbatga qo'ya oladi. Server kodi (ayniqsa Vercel'da, u yerda bir nechta nusxa ishlaydi) buni kafolatlay olmaydi.
+- **Muqobil:** `unique` cheklovi — "bir kishiga bitta" uchun yetadi va biz uni ham ishlatdik, lekin "jami N ta" limitini u ushlamaydi.
+- **Tekshiruv savoli:** Nega `if (count < limit) insert` kodi testda ishlaydi-yu, haqiqiy hayotda xato berishi mumkin?
+- **Holat:** needs review
+
+## 2026-12-26 — Trigger va audit log: nega jurnalni ilova emas, baza yozadi
+- **Faza / stage:** 4 (Stage 8)
+- **Qaror / vaziyat:** Do'kon, aksiya, kupon yoki admin o'zgarganda trigger o'zi `audit_log` ga yozadi: kim, qachon, qaysi maydon, eski va yangi qiymat.
+- **Nega:** Trigger o'zgarish bilan bitta tranzaksiyada ishlaydi: yo ikkalasi yoziladi, yo hech biri. Keyin yangi sahifa qo'shgan dasturchi jurnalni unutib qo'ya olmaydi.
+- **Muqobil:** har server action'da qo'lda yozish — tushunarliroq, lekin bitta joyda unutilsa, jurnalga ishonib bo'lmaydi.
+- **Tekshiruv savoli:** O'zgarish saqlanib, jurnal yozilmay qolishi mumkin bo'lgan holatni ayting (agar jurnalni ilova yozsa).
+- **Holat:** needs review
+
 ## 2026-12-21 — Autentifikatsiya va avtorizatsiya: "kimsan?" va "nima qila olasan?"
 - **Faza / stage:** 4 (Stage 8)
 - **Qaror / vaziyat:** Supabase Auth faqat **kimligingizni** tasdiqlaydi (email + parol, imzolangan token). **Nima qila olishingizni** biz o'zimiz `admins` jadvalidagi rol bo'yicha `can()` funksiyasida hal qilamiz. Har bir sahifa va har bir server action `requireAdmin()` ni chaqiradi; `proxy.ts` faqat tezkor yo'naltirish qiladi, unga ishonilmaydi.
