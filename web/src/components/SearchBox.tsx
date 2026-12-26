@@ -46,7 +46,7 @@ export function SearchBox({ autoFocus = false }: { autoFocus?: boolean }) {
           autoComplete="off"
           enterKeyHint="search"
           placeholder="Do'kon yoki mahsulot, masalan: atir"
-          className="w-full rounded-xl border border-line bg-paper px-4 py-3.5 text-base outline-none placeholder:text-muted focus:border-floor-1 focus:ring-2 focus:ring-floor-1/20"
+          className="w-full rounded-xl border border-line bg-paper px-4 py-3.5 text-base text-ink outline-none placeholder:text-muted focus:border-floor-1 focus:ring-2 focus:ring-floor-1/20"
         />
         {pending && (
           <span className="absolute right-4 top-1/2 -translate-y-1/2 text-sm text-muted" aria-live="polite">

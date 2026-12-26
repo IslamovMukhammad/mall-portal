@@ -6,6 +6,9 @@ test("a shopper finds a store by a Cyrillic name and sees it on the map", async 
   await page.goto("/stores");
   await page.getByPlaceholder("Do'kon yoki mahsulot").fill("норд");
   await expect(page).toHaveURL(/q=/);
+  // the field sits on a dark band: the typed text must not inherit the band's white
+  const [text, field] = await page.getByPlaceholder("Do'kon yoki mahsulot").evaluate((e) => [getComputedStyle(e).color, getComputedStyle(e).backgroundColor]);
+  expect(text).not.toBe(field);
   const main = page.getByRole("main");
   await main.getByRole("link", { name: /Nord Sport/ }).first().click();
   await expect(page.getByRole("heading", { level: 1, name: "Nord Sport" })).toBeVisible();
