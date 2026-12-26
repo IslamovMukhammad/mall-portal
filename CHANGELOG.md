@@ -17,6 +17,12 @@ Source: <who asked>, <date> (<their words or the reason>)
 Then: git tag -a vX.Y.Z -m "Short description" && git push --tags
 -->
 
+## 2026-12-26 — Visible search text (1.1.1)
+Source: found on 2026-12-26 while filming the demo video.
+
+### Fixed
+- Text typed into the search field on the stores page was white on white in the light theme, so it could not be seen. The search itself worked. It had been so since 0.7.0.
+
 ## 2026-12-26 — Store photos and demo content that lasts (1.1.0)
 Source: an audit against the client's brief on 2026-12-26: it asks for store photos and a Telegram contact, and the demo had none. Run web/supabase/run-once/0005.sql once (docs/DEPLOY.md).
 

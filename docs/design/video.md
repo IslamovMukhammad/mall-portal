@@ -1,6 +1,6 @@
 # Demo video: matn va kadrlar
 
-- **Uzunligi:** ~100 soniya, 1920×1080, o'zbekcha ovoz va subtitr.
+- **Uzunligi:** 92 soniya, 1920×1080, o'zbekcha ovoz va subtitr.
 - **Ovoz:** ElevenLabs (o'zbekcha erkak ovozi). **Tasvir:** lokal sinov stendi, jonli panelga tegilmaydi.
 - **Ma'lumot:** savdo markazi, do'konlar va raqamlar o'ylab topilgan.
 
@@ -15,3 +15,5 @@
 | 7 | Rahbar uchun eng qiziq joyi — analitika. Odamlar nimani qidirdi, va eng muhimi, nimani qidirib topa olmadi. Bu savdo markazida qanday do'kon yetishmayotganini ko'rsatadi. | Analitika, "Qidirilgan, lekin topilmagan" ga yaqinlashish |
 | 8 | Loyiha g'oyadan jonli saytgacha bosqichma-bosqich qurildi: tadqiqot, reja, o'nta bosqich va yuz saksondan ortiq avtomatik test. Testlardan o'tmagan versiya saytga chiqmaydi. | Bosqichlar chizig'i, test natijasi |
 | 9 | Savdo markazi o'ylab topilgan, lekin portal haqiqiy. Havolani oching va o'zingiz sinab ko'ring. | Manzil va GitHub havolasi |
+
+Montaj loyihasi repodan tashqarida (Remotion), videoning o'zi YouTube'da bo'ladi. Kadrlar sinov stendida olingan, shuning uchun ulardagi emaillar `@local.test`.

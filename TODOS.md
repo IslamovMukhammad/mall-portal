@@ -1,6 +1,6 @@
 ## Now
 Phase 6 (Reflect), 1.0.0 is live. Agreed order for the submission on 2026-12-27: 1 questions to the developer, 2 demo content and small fixes, 3 demo video, 4 PROGRESS and COSTS, 5 PORTFOLIO in the developer's words, 6 final check and push, 7 public repo and the form.
-Done: steps 1 and 2 (1.1.0). 1.1.0 is pushed. The demo content is live. In progress: step 3 (video): script and voice sample wait for the developer's OK (docs/design/video.md).
+Done: steps 1 and 2 (1.1.0). 1.1.0 is pushed. The demo content is live. 1.1.1 fixes invisible search text and waits for a push. Step 3: the video is rendered and waits for the developer's review. Then PROGRESS, COSTS, PORTFOLIO.
 
 ## Open
 - [ ] Vercel calls Cron Jobs legacy: look at Schedules before it is retired
@@ -8,7 +8,7 @@ Done: steps 1 and 2 (1.1.0). 1.1.0 is pushed. The demo content is live. In progr
 - [ ] Before submission, developer: PORTFOLIO.md in own words, then the submission form
 - [ ] Before submission: ai-log/PROGRESS.md and the 2026-12-26 row in ai-log/COSTS.md
 - [ ] Before submission, developer: switch off the live test coupon "Atir uchun" (the 10% promotion is gone)
-- [ ] Before submission: demo video, 1-2 minutes, with the admin panel (reviewers cannot sign in); after the demo content is ready
+- [ ] Before submission, developer: watch the demo video, upload it to YouTube (unlisted); then add the link to README.md, PORTFOLIO.md and docs/design
 - [ ] Check the site and the map on a real iPhone (tests run in Chrome only)
 - [ ] After submission (1.2.0): Russian on the site and in the bot
 - [ ] Admin pages for admins and mall settings; 2FA for superadmins
