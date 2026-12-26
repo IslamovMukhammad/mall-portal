@@ -168,8 +168,8 @@ AI bu akkauntlarni ochmaydi, parol va tokenlarni ko'rmaydi (AGENTS.md: sirlar fa
 - [x] 30 do'kon surati, Telegram tugmasi, uzoq muddatli aksiya va kuponlar (`0005_demo_content.sql`)
 - [x] `docs/design/`, testlardan o'tmagan versiya deploy bo'lmaydi
 
-## Reflect · 27-dek (Faza 6)
-- [ ] `PORTFOLIO.md` (dasturchi o'z so'zlari bilan), `ai-log/PROGRESS.md`, topshirish
+## Reflect · ✅ 26-dek (Faza 6)
+- [x] `PORTFOLIO.md` (dasturchi o'z so'zlari bilan), `ai-log/PROGRESS.md`, topshirish
 
 ## Keyingi bosqichlar (hujjatda)
 - Haqiqiy Wi-Fi kontroller va SMS provayder integratsiyasi, POS/fiskal savdo integratsiyasi

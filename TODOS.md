@@ -1,22 +1,20 @@
 ## Now
-Phase 6 (Reflect), 1.0.0 is live. Agreed order for the submission on 2026-12-27: 1 questions to the developer, 2 demo content and small fixes, 3 demo video, 4 PROGRESS and COSTS, 5 PORTFOLIO in the developer's words, 6 final check and push, 7 public repo and the form.
-Done: steps 1 and 2 (1.1.0). 1.1.0 is pushed. The demo content is live. 1.1.1 (visible search text) is pushed and the demo video is linked: step 3 is done. Step 4 (PROGRESS, COSTS) is done. Step 5 (PORTFOLIO) and the final check are done. Everything is pushed. Left for the developer: make the repo public, then send the form.
+All six phases are done. 1.1.1 is live, the repo is public, and the project was submitted on 2026-12-26 (issue #8 in the Mohirdev template repo).
+Next, only if the developer wants to go on: Russian on the site and in the bot (1.2.0).
 
 ## Open
 - [ ] Vercel calls Cron Jobs legacy: look at Schedules before it is retired
-- [ ] Before submission, developer: make the GitHub repo public (private now); commit e-mails become visible (accepted by the developer)
-- [ ] Before submission, developer: the submission form (sign in to GitHub first, the template repo is private)
 - [ ] Check the site and the map on a real iPhone (tests run in Chrome only)
 - [ ] Run the browser tests against a production build: the dev server sometimes needs 40 s for one page and a long test times out
-- [ ] After submission (1.2.0): Russian on the site and in the bot
+- [ ] 1.2.0: Russian on the site and in the bot
 - [ ] Admin pages for admins and mall settings; 2FA for superadmins
 - [ ] Count site visits; import stores from CSV; JSON-LD; security headers; "About" in the bot
 - [ ] Database backup and a restore test; error monitoring; a separate test environment; admin manual
 
 ## Phases
-- [ ] 6. Reflect: submit (PORTFOLIO.md and ai-log/PROGRESS.md are done)
 
 ## Done
+- [x] Phase 6. Reflect: PORTFOLIO.md, ai-log/PROGRESS.md, public repo, submission form sent (1.1.1)
 - [x] PORTFOLIO.md from the developer's own answers; links, secrets and personal data checked before the repo goes public (1.1.1)
 - [x] ai-log/PROGRESS.md and ai-log/COSTS.md filled from real numbers (1.1.1)
 - [x] Demo video, 92 seconds, on YouTube (public), linked from README; the coupon "Atir uchun" stays as demo content (1.1.1)
