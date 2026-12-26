@@ -38,7 +38,15 @@ export function formatDateUz(iso: string): string {
   return `${d.getUTCDate()}-${MONTHS_UZ[d.getUTCMonth()]}`;
 }
 
+/**
+ * The last day a promotion still runs. The stored end is the moment it stops, usually
+ * midnight, so a promotion "until 31 December" ends at 1 January 00:00.
+ */
+export function lastDayUz(p: Pick<Promotion, "ends_at">): string {
+  return formatDateUz(new Date(Date.parse(p.ends_at) - 1).toISOString());
+}
+
 /** Short label for a promotion's end: "31-dekabrgacha". */
 export function untilLabel(p: Pick<Promotion, "ends_at">): string {
-  return `${formatDateUz(p.ends_at)}gacha`;
+  return `${lastDayUz(p)}gacha`;
 }
