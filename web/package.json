@@ -12,7 +12,9 @@
     "typecheck": "tsc --noEmit",
     "bot:dev": "tsx --conditions=react-server --env-file=.env.local scripts/bot-dev.mts",
     "bot:set-webhook": "tsx --env-file=.env.production.local scripts/set-webhook.mts",
-    "db:run-once": "node scripts/build-run-once.mjs"
+    "db:run-once": "node scripts/build-run-once.mjs",
+    "dev:local": "tsx scripts/dev-local.mts",
+    "test:e2e": "playwright test"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",
