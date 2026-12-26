@@ -20,7 +20,7 @@
 - **Nega:** Eski kod yangi baza bilan ishlay olsa, xato chiqqanda bemalol orqaga qaytasiz. Ustun o'chirilgan bo'lsa, eski kod ham yiqiladi.
 - **Muqobil:** "down" migratsiya yozish: bazani ham qaytaradi, lekin yangi yozilgan ma'lumot yo'qolishi mumkin.
 - **Tekshiruv savoli:** Ustun nomini almashtirish kerak bo'lsa, buni rollback'ni buzmasdan qanday bosqichlarga bo'lasiz?
-- **Holat:** needs review
+- **Holat:** understood — 2026-12-26 javob: "rollback faqat Vercel'dagi kodni qaytaradi, bazani emas". To'g'ri. Ustun nomini almashtirish savoli hali ochiq.
 
 ## 2026-12-26 — Cron job: hech kim bosmasa ham ishlaydigan vazifa
 - **Faza / stage:** 4 (Stage 9, ikkinchi review)
@@ -36,7 +36,7 @@
 - **Nega:** Bot tokeni almashtiriladigan sir, belgi kaliti esa o'zgarmasligi kerak. Ikki xil umrli narsa bitta kalitga bog'lanmaydi.
 - **Muqobil:** bitta sirni hamma joyda ishlatish — kamroq sozlash, lekin birini almashtirish boshqasini buzadi.
 - **Tekshiruv savoli:** Bot tokeni sizib chiqsa, nimani almashtirasiz va nimaga tegmaysiz?
-- **Holat:** needs review
+- **Holat:** understood — 2026-12-26 javob: "BotFather'da revoke qilib TELEGRAM_BOT_TOKEN almashtiriladi, COUPON_HOLDER_SECRET ga tegilmaydi, chunki kuponlar u bilan belgilangan". To'liq to'g'ri; keyin Vercel'da yangilab, webhook qayta ulanadi.
 
 ## 2026-12-26 — Interfeys va simulyator: haqiqiy qurilma bo'lmaganda
 - **Faza / stage:** 4 (Stage 10)
@@ -52,7 +52,7 @@
 - **Nega:** Zaxira yo'l foydali, lekin u ishga tushganini kimdir bilishi kerak. Endi har safar logga yoziladi va test Upstash'ning haqiqiy javobini ishlatadi.
 - **Muqobil:** `catch` ni olib tashlash — unda Redis uzilsa, login ham ishlamay qoladi.
 - **Tekshiruv savoli:** `catch` blokida kamida nima bo'lishi kerak va nega?
-- **Holat:** needs review
+- **Holat:** understood — 2026-12-26 javob: "rate limit javobi yutilib ketib, serverdagi hisoblagichga o'tib ketgan". Oqibat to'g'ri; aniqlik: `catch` bor edi, lekin bo'sh edi. Kamida logga yozish kerak.
 
 ## 2026-12-26 — Optimistic locking: ikki kishi bitta yozuvni tahrirlasa
 - **Faza / stage:** 4 (Stage 8)
@@ -60,7 +60,7 @@
 - **Nega:** Aks holda oxirgi bosgan odam boshqasining ishini jimgina o'chirib yuboradi ("lost update").
 - **Muqobil:** pessimistic lock (yozuvni band qilish) — odam vkladkani yopmay ketib qolsa, hamma kutib qoladi.
 - **Tekshiruv savoli:** Nega avval `select` qilib `updated_at` ni solishtirish, keyin `update` qilish yetarli emas?
-- **Holat:** needs review
+- **Holat:** needs review — 2026-12-26 javob: "bilmayman". Chatda tushuntirildi, keyinroq qayta so'raladi.
 
 ## 2026-12-26 — Shaxsiy ma'lumotni saqlamaslik: hash va kalitli hash (HMAC)
 - **Faza / stage:** 4 (Stage 9)
@@ -164,7 +164,7 @@
 - **Nega:** TZ "bot sayt bilan bir bazaga ulangan bo'lsin" deydi. Bitta til, bitta deploy — 5 build kunida eng kam ulanish ishi. Webhook doimiy serverni talab qilmaydi; bepul "uxlaydigan" hostinglar (Render) esa birinchi xabarni ~1 daqiqa kechiktiradi.
 - **Muqobil:** Python aiogram + FastAPI alohida serverda — bot og'ir ishlar (ommaviy xabar) qilsa yaxshiroq.
 - **Tekshiruv savoli:** Webhook va long polling farqi nima, nega bizga webhook mos?
-- **Holat:** needs review
+- **Holat:** understood — 2026-12-26 javob: "long pollingda bot Telegram serveridan yangi xabar bormi deb so'rab turadi, webhookda xabar kelsa Telegram o'zi POST yuboradi". To'g'ri; aniqlik: POST bizning HTTPS manzilimizga keladi. Vercel'da doim ishlab turadigan jarayon yo'q, shuning uchun webhook mos.
 
 ## 2026-12-21 — RLS va service_role kaliti: nega ba'zi kalit brauzerga chiqadi, ba'zisi yo'q
 - **Faza / stage:** 3 (Planning)

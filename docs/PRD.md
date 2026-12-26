@@ -118,7 +118,7 @@ Bu versiyada QILINMAYDI (TZ ning 2–3-bosqichlari yoki muddatga sig'maydi):
 | TZ talabi | Hozirgi holat |
 |---|---|
 | Sayt va botda rus tili, "Til" tugmasi | Faqat o'zbek (lotin); qidiruv kirillni tushunadi (A4, savol #5) |
-| Do'kon suratlari, Telegram aloqasi, aksiya banneri | Admin panelda qo'yish mumkin, demo ma'lumotda bitta ham yo'q |
+| Haqiqiy suratlar va do'konlarning o'z Telegram kanali | 1.1.0 da har do'konda demo surat, Telegram tugmasi o'zimizning botga olib boradi |
 | Ijarachi mahsulot va narx qo'shadi | Yo'q, faqat aksiya va kupon (savol #7) |
 | Adminlar uchun 2FA | Yo'q |
 | Adminlarni qo'shish va huquqni bekor qilish; ish vaqti, manzil, qavat va toifalarni tahrirlash | Faqat SQL orqali, panelda sahifa yo'q |

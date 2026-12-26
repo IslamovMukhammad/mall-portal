@@ -2,7 +2,7 @@
 
 <p align="center">
   A website and Telegram bot that help shoppers in Tashkent find a store, see it on the floor map and catch current promotions before they visit.<br>
-  <sub>Version 1.0.0 · web + Telegram bot · Next.js · Supabase · grammY</sub>
+  <sub>Version 1.1.0 · web + Telegram bot · Next.js · Supabase · grammY</sub>
 </p>
 
 <p align="center"><a href="https://mall-portal-two.vercel.app"><b>Live demo</b></a> · <a href="#part-2-for-engineers">For engineers</a></p>
@@ -27,15 +27,15 @@ The home page introduces the mall the way a mall's own site does: its photo and 
 
 ## Find a store in two taps
 
-<img src="docs/readme/stores-search.png" alt="Store directory: a dark toolbar with search and floor buttons, grouped categories on the left with 'Kiyim va poyabzal' selected, and a grid of store cards with name, category, floor plate and a map link" width="100%">
+<img src="docs/readme/stores-search.png" alt="Store directory: a dark toolbar with search and floor buttons, grouped categories on the left, and a grid of store cards, each with a photo, name, category, floor plate and a map link" width="100%">
 
 Type a store name or what you need ("krossovka", "atir") and the cards narrow as you type. Categories sit in four groups on the left (on a phone, behind one "Toifalar" button), and the toolbar filters by floor or "has a promotion". Each card carries the store's unit code on a plate in its floor's colour, like the signs in the corridor, and a link straight to the map. Uzbek Latin, Cyrillic and every apostrophe form work, so "норд" finds Nord Sport.
 
 ## Know where it is and what it sells before you go
 
-<img src="docs/readme/store-page.png" alt="Nord Sport store page: what it sells, floor 3 unit 3-04, opening hours, buttons to see it on the map and to call, and a −15% coupon" width="100%">
+<img src="docs/readme/store-page.png" alt="Nord Sport store page: a photo of the shop with a pomegranate wall, what it sells, floor 3 unit 3-04, opening hours, and buttons for the map, a call and Telegram" width="100%">
 
-A store page shows what the store sells, its floor and unit, opening hours, a running coupon, and buttons to see it on the map or call before you go. Similar stores on the same page help when the first choice is closed.
+A store page shows the shop, what it sells, its floor and unit, opening hours, a running coupon, and buttons to see it on the map or call before you go. Similar stores on the same page help when the first choice is closed.
 
 ## See exactly where it is
 
@@ -61,6 +61,8 @@ Pick how you are coming (car, bus, on foot, taxi or bike) or the metro and parki
 
 ## Never miss a running promotion
 
+<img src="docs/readme/promotions.png" alt="Promotions page: cards with a photo of each store, its floor plate, the offer and its last day" width="100%">
+
 Every promotion names its store, its floor and its last day ("31-dekabrgacha"), with a button to the store on the map. Ended promotions disappear by themselves: the database only returns the ones running now.
 
 ## Ask in Telegram
@@ -69,7 +71,7 @@ The same search and promotions live in the Telegram bot [@infinity_mall_app](htt
 
 ## Take a coupon, show it at the till
 
-<img src="docs/readme/coupons.png" alt="Three coupons: 20% off any drink, 15% off sportswear, 10% off leather shoes, each with its store, conditions, last day and a button to get the code in Telegram" width="100%">
+<img src="docs/readme/coupons.png" alt="Three coupons: 10% off leather shoes, 15% off sportswear, 20% off any drink, each with its store, conditions, last day and a button to get the code in Telegram" width="100%">
 
 Coupons are shown on the promotions page and on the store's page. The bot gives the code: one per person, after they agree to what is stored. The cashier types the code into the admin panel, sees the discount and whether the code was already used, and closes it. A code works once. The [privacy page](https://mall-portal-two.vercel.app/privacy) says in plain Uzbek what is kept and for how long, and `/ochirish` in the bot deletes it.
 
@@ -149,6 +151,6 @@ See [docs/DEPLOY.md](docs/DEPLOY.md) (environment variables, bot, admin panel, r
 
 ## Docs
 
-[PRD](docs/PRD.md) · [Research](docs/RESEARCH.md) · [Architecture](docs/ARCHITECTURE.md) · [Stages](docs/STAGES.md) · [Decisions](docs/decisions.md) · [Open questions](docs/OPEN_QUESTIONS.md) · [Changelog](CHANGELOG.md) · [What I learned](PORTFOLIO.md)
+[PRD](docs/PRD.md) · [Design](docs/design/README.md) · [Research](docs/RESEARCH.md) · [Architecture](docs/ARCHITECTURE.md) · [Stages](docs/STAGES.md) · [Decisions](docs/decisions.md) · [Open questions](docs/OPEN_QUESTIONS.md) · [Changelog](CHANGELOG.md) · [What I learned](PORTFOLIO.md)
 
 <sub>Built with the Mohirdev end-to-end template, see <a href="guide/README.md">guide/README.md</a>.</sub>

@@ -17,6 +17,19 @@ Source: <who asked>, <date> (<their words or the reason>)
 Then: git tag -a vX.Y.Z -m "Short description" && git push --tags
 -->
 
+## 2026-12-26 — Store photos and demo content that lasts (1.1.0)
+Source: an audit against the client's brief on 2026-12-26: it asks for store photos and a Telegram contact, and the demo had none. Run web/supabase/run-once/0005.sql once (docs/DEPLOY.md).
+
+### Added
+- A photo for each of the 30 stores, on the store page, the store cards and the offers. The accent wall in the photo has the colour of the store's floor.
+- A "Write in Telegram" button on store pages (the mall's own bot in the demo).
+- Four more offers, and demo coupons that run for half a year, so the pages do not empty in January.
+- A design page with the idea, colours, rules and screens (docs/design).
+
+### Changed
+- An offer without its own banner shows the store's photo; an offer of the whole mall shows the atrium.
+- A new version goes live only if lint and tests pass.
+
 ## 2026-12-26 — First complete release (1.0.0)
 Source: developer, 2026-12-26 ("Ishladi, 1.0.0 ga"), after signing in to the live admin panel and using a live coupon from the bot to the cash desk.
 

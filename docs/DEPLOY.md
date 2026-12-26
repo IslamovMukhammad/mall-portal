@@ -21,6 +21,7 @@
 - `/stores` da qidiruv ishlaydi, do'kon sahifasidan xarita ochiladi.
 - `/admin` kirish sahifasiga olib boradi; o'z hisobingiz bilan kira olasiz.
 - Bot `/start` ga javob beradi.
+- Deploy lint va unit testlardan o'tmasa chiqmaydi (`web/vercel.json`, `npm run check`). Brauzer testlari qo'lda yuritiladi.
 - Push'dan oldin lokal: `npm --prefix web test`, `npm --prefix web run test:e2e`, `npm --prefix web run build`.
 
 ## Environment o'zgaruvchilar
@@ -133,6 +134,11 @@ Ularsiz sayt ishlayveradi, lekin bot kupon bermaydi va tunlik tozalash ishlamayd
 npm --prefix web run bot:set-webhook
 ```
 Bot menyusiga `/ochirish` buyrug'i qo'shiladi.
+
+### Demo kontent (1.1.0, bir marta)
+**Avval 1.1.0 jonli bo'lsin** (`/api/health`): rasmlar sayt bilan birga chiqadi. SQL oldin ishga tushsa, kartalarda singan rasm ko'rinadi.
+`web/supabase/run-once/0005.sql` ni to'liq nusxalab, Supabase → **SQL Editor** da **Run** bosing. Hech narsani almashtirish shart emas. Natijada `rasmli_dokonlar = 30` chiqadi.
+U faqat bo'sh joylarni to'ldiradi: o'zingiz qo'ygan rasm yoki Telegram o'zgarmaydi. Sayt keshi 5 daqiqagacha eski ma'lumotni ko'rsatishi mumkin.
 
 ### Tunlik vazifa
 `web/vercel.json` har kecha 03:00–03:59 orasida (Toshkent; bepul tarifda aniq daqiqa kafolatlanmaydi) `/api/cron/daily` ni chaqiradi: muddati o'tgan kupon yozuvlari va hech qayerda ishlatilmayotgan rasmlar o'chadi. Natija: Vercel → **Settings → Cron Jobs** (yoki Logs). Kunlik so'rov bepul Supabase loyihasi harakatsizlikdan to'xtab qolmasligiga ham yordam beradi.

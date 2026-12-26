@@ -13,4 +13,6 @@
 
 > Tokenlar 2026-12-26 da Claude Code'ning shu loyiha sessiya faylidan hisoblandi (`usage` maydonlari, takrorlarsiz): yangi kirish + keshdan o'qilgan / chiqish.
 
+> Narx: alohida to'lov yo'q, hammasi obuna ichida: Claude Max, oyiga $100 (dasturchi, 2026-12-26) va Google AI Pro, yillik obuna (summasi aytilmagan). Loyihaga tushgan ulushi hisoblanmadi.
+
 **Jami:** 24.0 soat · unknown token · $unknown
