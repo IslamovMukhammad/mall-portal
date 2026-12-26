@@ -57,6 +57,18 @@ describe("what the public key can reach", () => {
   });
 });
 
+describe("units", () => {
+  it("holds one working store, and is free again when the store moves out", async () => {
+    const add = (slug: string) => db.query("insert into public.stores (slug, name, category_id, floor_id, unit_code) values ($1, 'Yangi', 1, 2, '2-08')", [slug]);
+    await expect(add("yangi-1")).rejects.toThrow(/stores_unit_code_live/);
+    await db.query("update public.stores set status = 'vacant' where unit_code = '2-08'");
+    await add("yangi-2");
+    await expect(db.query("update public.stores set status = 'active' where unit_code = '2-08'")).rejects.toThrow(/stores_unit_code_live/);
+    await db.query("delete from public.stores where slug = 'yangi-2'");
+    await db.query("update public.stores set status = 'active' where unit_code = '2-08'");
+  });
+});
+
 describe("change log", () => {
   const last = () => one("select * from public.audit_log order by id desc limit 1");
 

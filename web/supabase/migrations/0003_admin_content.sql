@@ -10,6 +10,13 @@ alter table public.stores
 
 update public.stores set status = 'closed' where is_temporarily_closed;
 
+-- One working store per unit. A store that moved out ("vacant") stays as history and frees its unit.
+alter table public.stores drop constraint stores_unit_code_key;
+create unique index stores_unit_code_live on public.stores (unit_code) where status <> 'vacant';
+
+-- A tenant's promotion waits for the mall's approval (ASSUMPTION, OPEN_QUESTIONS #9).
+alter table public.promotions add column pending_review boolean not null default false;
+
 -- The website and the bot already read is_temporarily_closed: keep it in step with the status.
 create or replace function public.sync_store_closed() returns trigger
 language plpgsql set search_path = '' as $$
