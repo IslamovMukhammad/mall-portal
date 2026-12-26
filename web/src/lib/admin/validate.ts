@@ -44,14 +44,24 @@ const phone = z
 export function mediaPrefix(): string {
   return `${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/media/`;
 }
-const media = z.string().refine((v) => v === "" || v.startsWith(mediaPrefix()), "Rasm noto'g'ri.");
+/** Exactly what the uploader creates: kind / store id / random name. Nothing like "..", "%" or "?" fits. */
+const MEDIA_FILE = /^(stores|promotions)\/([0-9a-f-]{36}|umumiy)\/[0-9a-f-]{36}\.(jpg|png|webp)$/;
+
+/** The path inside our bucket and the store folder it is in, or null when the address is not one of our files. */
+export function mediaFile(url: string): { path: string; folder: string } | null {
+  if (!url.startsWith(mediaPrefix())) return null;
+  const path = url.slice(mediaPrefix().length);
+  const m = MEDIA_FILE.exec(path);
+  return m && { path, folder: m[2] };
+}
+const media = z.string().refine((v) => v === "" || mediaFile(v) !== null, "Rasm noto'g'ri.");
+
 /**
  * A tenant may only use pictures from its own folder, or ones already on the record.
  * Otherwise it could attach another store's picture and delete the file by removing it.
  */
 export function foreignMedia(urls: (string | null)[], before: (string | null)[], storeId: string): boolean {
-  const own = [`${mediaPrefix()}stores/${storeId}/`, `${mediaPrefix()}promotions/${storeId}/`];
-  return urls.some((u) => u && !before.includes(u) && !own.some((p) => u.startsWith(p)));
+  return urls.some((u) => u && !before.includes(u) && mediaFile(u)?.folder !== storeId);
 }
 const image = media.transform((v) => v || null);
 const images = z

@@ -1,7 +1,7 @@
 import "server-only";
 import { adminDb } from "@/lib/admin/db";
 import type { Admin } from "@/lib/admin/roles";
-import { mediaPrefix } from "@/lib/admin/validate";
+import { mediaFile } from "@/lib/admin/validate";
 
 export const MAX_IMAGE_BYTES = 4 * 1024 * 1024;
 
@@ -16,7 +16,7 @@ export function imageType(b: Uint8Array): { ext: "jpg" | "png" | "webp"; mime: s
 
 /** Delete files that nothing shows any more. A failure only leaves an unused file, so it is logged, not shown. */
 export async function removeMedia(admin: Admin, urls: string[]) {
-  const paths = urls.filter((u) => u.startsWith(mediaPrefix())).map((u) => u.slice(mediaPrefix().length));
+  const paths = urls.flatMap((u) => mediaFile(u)?.path ?? []);
   if (!paths.length) return;
   const { error } = await adminDb(admin).storage.from("media").remove(paths);
   if (error) console.error("media cleanup failed:", error.message);

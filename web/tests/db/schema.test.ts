@@ -36,7 +36,9 @@ describe("what the public key can reach", () => {
           "select public.analytics_report(now(), now())",
           "select public.sales_report(current_date, current_date)",
           "select public.issue_coupon(gen_random_uuid(), 'x')",
-          "select public.redeem_coupon('AAAAAAAA', null, null)",
+          "select public.redeem_coupon('AAAAAAAA', null, null, true)",
+          "select public.forget_holder('x')",
+          "select public.save_sales('[]', 'csv')",
         ]) await expect(db.query(call)).rejects.toThrow(/permission denied/);
       });
     }
@@ -157,7 +159,8 @@ describe("tenants and promotion limits", () => {
 
 describe("coupons", () => {
   const issue = async (coupon: string, holder: string) => (await one("select public.issue_coupon($1, $2) r", [coupon, holder])).r as { status: string; code?: string };
-  const redeem = async (code: string, store: string | null) => (await one("select public.redeem_coupon($1, $2, $3) r", [code, store, boss])).r as { status: string };
+  const redeem = async (code: string, store: string | null, commit = true) =>
+    (await one("select public.redeem_coupon($1, $2, $3, $4) r", [code, store, boss, commit])).r as { status: string };
   const coupon = async (extra: Record<string, unknown> = {}) => {
     const v = { store: await storeId("nord-sport"), limit: 2, from: "-1 day", to: "5 days", ...extra };
     return (
@@ -185,7 +188,9 @@ describe("coupons", () => {
     const id = await coupon();
     const { code } = await issue(id, "a");
     expect((await redeem(code!, await storeId("bolajon"))).status).toBe("not_found");
+    expect((await redeem(code!, null, false)).status).toBe("ready"); // looking does not use it
     expect((await redeem(` ${code!.toLowerCase()} `, await storeId("nord-sport"))).status).toBe("ok");
+    expect((await redeem(code!, null, false)).status).toBe("used");
     expect((await redeem(code!, null)).status).toBe("used");
     expect((await issue(id, "a")).status).toBe("used");
     expect((await redeem("ZZZZZZZZ", null)).status).toBe("not_found");
@@ -203,6 +208,19 @@ describe("coupons", () => {
     await db.query("update public.stores set status = 'active' where slug = 'nord-sport'");
   });
 
+  it("deletes a person's data on request, but a used coupon cannot be taken again", async () => {
+    await db.exec("insert into public.bot_consents values ('d')");
+    const [used, fresh] = [await coupon(), await coupon()];
+    await redeem((await issue(used, "d")).code!, null);
+    await issue(fresh, "d");
+    await db.exec("select public.forget_holder('d')");
+    expect(await rows(db, "select coupon_id from public.coupon_codes where holder = 'd'")).toEqual([{ coupon_id: used }]);
+    expect((await issue(fresh, "d")).status).toBe("no_consent");
+    await db.exec("insert into public.bot_consents values ('d')");
+    expect((await issue(used, "d")).status).toBe("used");
+    expect((await issue(fresh, "d")).status).toBe("ok");
+  });
+
   it("forgets people after 12 months", async () => {
     await db.exec("insert into public.bot_consents values ('old', now() - interval '13 months')");
     await issue(await coupon(), "a");
@@ -210,7 +228,20 @@ describe("coupons", () => {
   });
 });
 
-describe("sales_report", () => {
+describe("sales", () => {
+  it("saves a file once and again, with one line in the log", async () => {
+    const [a, b] = [await storeId("nord-sport"), await storeId("bolajon")];
+    const save = (list: unknown[], source: string) => as(db, "service_role", () => one("select public.save_sales($1, $2) n", [JSON.stringify(list), source]), boss);
+    const month = "2020-01-01";
+    expect((await save([{ store_id: a, month, amount: 5 }, { store_id: b, month, amount: 7 }], "csv")).n).toBe(2);
+    expect(await one("select * from public.audit_log order by id desc limit 1")).toMatchObject({ entity: "sales", label: "2 ta yozuv", user_email: "boss@test" });
+    await save([{ store_id: a, month, amount: 6 }], "manual");
+    expect(await one("select label from public.audit_log order by id desc limit 1")).toEqual({ label: "Nord Sport, 2020-01" });
+    expect(await rows(db, "select amount::int a, source from public.sales where month = $1 order by amount", [month])).toEqual([{ a: 6, source: "manual" }, { a: 7, source: "csv" }]);
+    await expect(save([{ store_id: a, month: "2020-01-15", amount: 1 }], "csv")).rejects.toThrow();
+    await db.query("delete from public.sales where month = $1", [month]);
+  });
+
   it("has twelve demo months per store and adds up", async () => {
     expect(Number((await one("select count(*) n from public.sales")).n)).toBe(360);
     const r = (await one("select public.sales_report('2000-01-01', '2100-01-01') r")).r as { by_month: { amount: number }[]; by_store: { amount: number }[] };

@@ -75,16 +75,17 @@ export function sheets(p: Period, label: string, now: Report, before: Report, pa
 
 /**
  * One CSV cell. A spreadsheet runs a cell that starts with = + - @ as a formula, and search
- * words are typed by strangers, so such text gets a leading apostrophe (CSV injection).
+ * words are typed by strangers (CSV injection). Such a start gets an apostrophe, also after a
+ * comma or semicolon inside the text, in case the file is opened with another separator.
  */
 export function csvCell(v: Cell): string {
   if (typeof v === "number") return String(v);
-  const safe = /^[=+\-@\t\r]/.test(v) ? `'${v}` : v;
-  return /[";\n\r]/.test(safe) ? `"${safe.replaceAll('"', '""')}"` : safe;
+  const safe = v.replace(/(^|[,;\t\r\n])(\s*)(?=[=+\-@])/g, "$1$2'");
+  return `"${safe.replaceAll('"', '""')}"`;
 }
 
 /** Semicolons and a BOM, so Excel with Russian or Uzbek settings opens it in columns with the right letters. */
 export function toCsv(list: Sheet[]): string {
-  const block = (s: Sheet) => [s.name, s.head.map(csvCell).join(";"), ...s.rows.map((r) => r.map(csvCell).join(";"))].join("\r\n");
+  const block = (s: Sheet) => [csvCell(s.name), s.head.map(csvCell).join(";"), ...s.rows.map((r) => r.map(csvCell).join(";"))].join("\r\n");
   return "\uFEFF" + list.map(block).join("\r\n\r\n") + "\r\n";
 }

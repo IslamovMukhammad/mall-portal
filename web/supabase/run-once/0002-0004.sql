@@ -259,6 +259,7 @@ create table public.coupons (
   ends_at      timestamptz not null,
   total_limit  integer not null check (total_limit between 1 and 100000),
   is_active    boolean not null default true,
+  pending_review boolean not null default false, -- a tenant's coupon waits for approval, like promotions
   created_at   timestamptz not null default now(),
   updated_at   timestamptz not null default now(),
   check (ends_at > starts_at)
@@ -344,8 +345,9 @@ begin
   end loop;
 end $$;
 
--- Use a code in the store. p_store limits a tenant to its own coupons; null means any store.
-create or replace function public.redeem_coupon(p_code text, p_store uuid, p_actor uuid) returns jsonb
+-- Check a code in the store, and use it when p_commit is true (the cashier first sees what it gives).
+-- p_store limits a tenant to its own coupons; null means any store.
+create or replace function public.redeem_coupon(p_code text, p_store uuid, p_actor uuid, p_commit boolean) returns jsonb
 language plpgsql set search_path = '' as $$
 declare
   k public.coupon_codes;
@@ -366,9 +368,19 @@ begin
   if not c.is_active or now() < c.starts_at or now() >= c.ends_at then
     return info || jsonb_build_object('status', 'expired');
   end if;
+  if not p_commit then return info || jsonb_build_object('status', 'ready'); end if;
   update public.coupon_codes set redeemed_at = now(), redeemed_by = p_actor where id = k.id;
   return info || jsonb_build_object('status', 'ok');
 end $$;
+
+-- "Delete my data" in the bot. A used code stays until its coupon ends, otherwise
+-- deleting would let the same person take the same coupon again and again.
+create or replace function public.forget_holder(p_holder text) returns void
+language sql set search_path = '' as $$
+  delete from public.bot_consents where holder = p_holder;
+  delete from public.coupon_codes k using public.coupons c
+   where k.holder = p_holder and c.id = k.coupon_id and (k.redeemed_at is null or c.ends_at <= now());
+$$;
 
 -- Coupons with their counts, for the admin list.
 create or replace view public.coupon_stats with (security_invoker = true) as
@@ -389,6 +401,26 @@ create table public.sales (
 );
 create trigger sales_touch before update on public.sales
   for each row execute function public.touch_updated_at();
+
+-- Saves one row or a whole file, and writes one line to the change log.
+create or replace function public.save_sales(p_rows jsonb, p_source text) returns integer
+language plpgsql set search_path = '' as $$
+declare
+  actor uuid := (nullif(current_setting('request.headers', true), '')::jsonb ->> 'x-admin-id')::uuid;
+  n integer;
+begin
+  insert into public.sales (store_id, month, amount, source)
+  select (r ->> 'store_id')::uuid, (r ->> 'month')::date, (r ->> 'amount')::bigint, p_source
+    from jsonb_array_elements(p_rows) r
+  on conflict (store_id, month) do update set amount = excluded.amount, source = excluded.source;
+  get diagnostics n = row_count;
+  insert into public.audit_log (user_id, user_email, action, entity, entity_id, label)
+  values (actor, (select a.email from public.admins a where a.user_id = actor), 'update', 'sales', p_source,
+          case when n = 1
+            then (select s.name || ', ' || left(p_rows -> 0 ->> 'month', 7) from public.stores s where s.id = (p_rows -> 0 ->> 'store_id')::uuid)
+            else n || ' ta yozuv' end);
+  return n;
+end $$;
 
 create or replace function public.sales_report(p_from date, p_to date) returns jsonb
 language sql stable set search_path = '' as $$
@@ -426,11 +458,13 @@ grant select, insert, update, delete on
 grant select on public.coupon_stats to service_role;
 
 revoke execute on function
-  public.issue_coupon(uuid, text), public.redeem_coupon(text, uuid, uuid), public.new_coupon_code(),
+  public.issue_coupon(uuid, text), public.redeem_coupon(text, uuid, uuid, boolean), public.new_coupon_code(),
+  public.forget_holder(text), public.save_sales(jsonb, text),
   public.sales_report(date, date), public.promo_limit(text), public.check_promo_limit(), public.sync_store_featured()
   from public, anon, authenticated;
 grant execute on function
-  public.issue_coupon(uuid, text), public.redeem_coupon(text, uuid, uuid), public.new_coupon_code(),
+  public.issue_coupon(uuid, text), public.redeem_coupon(text, uuid, uuid, boolean), public.new_coupon_code(),
+  public.forget_holder(text), public.save_sales(jsonb, text),
   public.sales_report(date, date), public.promo_limit(text) to service_role;
 
 -- ───────────────────────── demo data (invented) ─────────────────────────

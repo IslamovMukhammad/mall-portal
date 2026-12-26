@@ -20,10 +20,10 @@ test("the analyst reads and exports the report, and sees nothing to edit", async
   expect(xlsx.name).toMatch(/^infinity-mall-hisobot-oy-\d{4}-\d{2}-01\.xlsx$/);
   expect(xlsx.data.subarray(0, 2).toString()).toBe("PK"); // an .xlsx file is a zip
   const csv = (await file("CSV")).data.toString("utf8");
-  expect(csv).toContain("Ko'rsatkich;Shu davrda;Oldingi davrda");
+  expect(csv).toContain(`"Ko'rsatkich";"Shu davrda";`);
 
   // the page and the file show the same number
-  const total = csv.match(/Qidiruvlar;(\d+);/)![1];
+  const total = csv.match(/"Qidiruvlar";(\d+);/)![1];
   await expect(page.getByRole("img", { name: new RegExp(`Qidiruvlar: jami ${total} `) })).toBeVisible();
 
   for (const path of ["/admin/stores", "/admin/promotions", "/admin/audit"]) {

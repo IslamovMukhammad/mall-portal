@@ -1,7 +1,7 @@
 import { beforeAll, describe, expect, it } from "vitest";
 import { changes, type AuditRow } from "@/lib/admin/audit";
 import { addDays, dayEnd, dayStart, lastDay, showTime, toDay } from "@/lib/admin/dates";
-import { explainDbError, foreignMedia, parseForm, promoState, promotionSchema, slugify, storeSchema, tenantStoreSchema } from "@/lib/admin/validate";
+import { explainDbError, foreignMedia, mediaFile, parseForm, promoState, promotionSchema, slugify, storeSchema, tenantStoreSchema } from "@/lib/admin/validate";
 import { untilLabel } from "@/lib/promotions";
 
 const form = (o: Record<string, string>) => {
@@ -10,6 +10,8 @@ const form = (o: Record<string, string>) => {
   return f;
 };
 const MEDIA = "https://x.supabase.co/storage/v1/object/public/media/";
+const S1 = "11111111-1111-4111-8111-111111111111", S2 = "22222222-2222-4222-8222-222222222222";
+const file = (store: string, n = 1) => `${MEDIA}stores/${store}/${String(n).repeat(8)}-aaaa-4aaa-8aaa-aaaaaaaaaaaa.jpg`;
 beforeAll(() => void (process.env.NEXT_PUBLIC_SUPABASE_URL = "https://x.supabase.co"));
 
 describe("store form", () => {
@@ -28,7 +30,7 @@ describe("store form", () => {
 
   it("shows only pictures from our own storage", () => {
     expect(parseForm(storeSchema, form({ ...good, logo_url: "https://evil.example/x.png" }), names).state!.fields).toHaveProperty("logo_url");
-    expect(parseForm(storeSchema, form({ ...good, photos: `${MEDIA}stores/a/1.jpg\n${MEDIA}stores/a/2.jpg` }), names).data!.photos).toHaveLength(2);
+    expect(parseForm(storeSchema, form({ ...good, photos: `${file(S1, 1)}\n${file(S1, 2)}` }), names).data!.photos).toHaveLength(2);
   });
 
   it("drops the fields a tenant may not change", () => {
@@ -38,10 +40,16 @@ describe("store form", () => {
   });
 
   it("refuses a tenant another store's picture, but keeps the ones already there", () => {
-    const own = `${MEDIA}stores/s1/a.jpg`, other = `${MEDIA}stores/s2/b.jpg`;
-    expect(foreignMedia([own, null], [], "s1")).toBe(false);
-    expect(foreignMedia([other], [], "s1")).toBe(true);
-    expect(foreignMedia([other], [other], "s1")).toBe(false);
+    expect(foreignMedia([file(S1), null], [], S1)).toBe(false);
+    expect(foreignMedia([file(S2)], [], S1)).toBe(true);
+    expect(foreignMedia([file(S2)], [file(S2)], S1)).toBe(false);
+  });
+
+  it("accepts only the exact address the uploader makes", () => {
+    expect(mediaFile(file(S1))).toMatchObject({ folder: S1 });
+    for (const bad of [`stores/${S1}/../${S2}/x.jpg`, `stores/${S1}/%2e%2e/x.jpg`, `${file(S1).slice(MEDIA.length)}?x=1`, `stores/${S1}/a.svg`, "", "secret.txt"]) {
+      expect(mediaFile(MEDIA + bad)).toBeNull();
+    }
   });
 });
 

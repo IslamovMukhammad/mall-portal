@@ -50,15 +50,17 @@ describe("report", () => {
 
 describe("exports", () => {
   it("never lets a search word become a formula", () => {
-    for (const bad of ["=HYPERLINK(\"http://x\")", "+1", "-1", "@SUM(A1)", "\t=1"]) expect(csvCell(bad)).toMatch(/^"?'/);
+    for (const bad of ["=HYPERLINK(\"http://x\")", "+1", "-1", "@SUM(A1)", "\t=1", "x,=1+1,", "a; -2+3"]) expect(csvCell(bad)).not.toMatch(/(^"|[,;\t])\s*[=+\-@]/);
+    expect(csvCell("x,=1+1")).toBe(`"x,'=1+1"`);
     expect(csvCell(-5)).toBe("-5"); // our own numbers stay numbers
-    expect(csvCell('a;"b"')).toBe('"a;""b"""');
+    expect(csvCell('a;"b"')).toBe('"a;""b"""')
+    expect(csvCell("ko'ylak")).toBe(`"ko'ylak"`);
   });
   it("opens in Excel: BOM, semicolons, one block per sheet", () => {
     const p = periodOf("kun", "2026-12-26");
     const csv = toCsv(sheets(p, periodLabel(p), { ...empty, zero_searches: [{ q: "velosiped", n: 3 }] }, empty, false, "bot"));
-    expect(csv.startsWith("\uFEFFUmumiy\r\nKo'rsatkich;Shu davrda;Oldingi davrda\r\nDavr;26.12.2026;")).toBe(true);
-    expect(csv).toContain("Manba;Telegram bot;");
-    expect(csv).toContain("velosiped;3;topilmadi");
+    expect(csv.startsWith(`\uFEFF"Umumiy"\r\n"Ko'rsatkich";"Shu davrda";"Oldingi davrda"\r\n"Davr";"26.12.2026";`)).toBe(true);
+    expect(csv).toContain('"Manba";"Telegram bot";');
+    expect(csv).toContain('"velosiped";3;"topilmadi"');
   });
 });
