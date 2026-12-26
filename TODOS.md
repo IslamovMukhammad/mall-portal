@@ -1,11 +1,11 @@
 ## Now
-Phase 4. Stages 8–10 are built and tested as 0.10.0 (admin, tenants, coupons, sales, Wi-Fi simulation); committed, not pushed. Live site: 0.7.1. Deadline: 2026-12-27.
+Phase 4. Stages 8–10 are built and tested as 0.10.0 (admin, tenants, coupons, sales, Wi-Fi simulation); pushed to GitHub on 2026-12-26, Vercel deploys it. Deadline: 2026-12-27.
 Blocked on the developer: one-time setup in docs/DEPLOY.md "Admin panel" (SQL, superadmin, two Vercel secrets). Next: Phase 5 Ship (1.0.0), then PORTFOLIO.md.
 
 ## Open
 - [ ] Test the dev bot locally (npm --prefix web run bot:dev) by hand
 - [ ] Developer: docs/DEPLOY.md "Admin panel" steps 1–6 (SQL file, superadmin, two Vercel secrets, bot commands)
-- [ ] Push v0.10.0 and check the live site, then log in as superadmin
+- [ ] Log in to the live admin panel as superadmin after the setup
 - [ ] Ship 1.0.0: check the live site after the push (docs/DEPLOY.md, "Har deploydan keyin"), tag v1.0.0
 - [ ] Vercel calls Cron Jobs legacy: look at Schedules before it is retired
 - [ ] Reflect: PORTFOLIO.md in the developer's words, ai-log/PROGRESS.md
