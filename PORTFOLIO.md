@@ -4,7 +4,7 @@
 > Ish beruvchi "nima qurdingiz?" emas, "**nimani o'rgandingiz va qanday fikrlaysiz?**" deb qiziqadi.
 
 ## 1. Bir jumlada
-Katta savdo markaziga bormoqchi bo'lsangiz, u yerda qanday do'konlar borligini, nima sotilishini va qanday chegirmalar borligini uydan turib tez va oson bilib olasiz. Aksiya bo'lsa, Telegram botdan oldindan kupon olib qo'yasiz.
+Savdo markaziga borishdan oldin u yerda qanday do'konlar borligini, nima sotilishini va qanday chegirma borligini uydan turib bilib olasiz. Yoqqan chegirmaga Telegram botdan kupon olasiz.
 
 ## 2. Havolalar
 - Jonli sayt: https://mall-portal-two.vercel.app
@@ -13,9 +13,9 @@ Katta savdo markaziga bormoqchi bo'lsangiz, u yerda qanday do'konlar borligini, 
 - Demo video (1–2 daqiqa): https://youtu.be/phpTnw60TZ0
 
 ## 3. Mening rolim va jarayon
-**Men:** loyihaning asosiy g'oyasi va mantig'ini berdim: foydalanuvchi kim, admin panelda qanday rollar bo'ladi, kuponlar qanday ishlaydi. Dizayn va ranglarni ko'rib, nima o'zgarishini aytdim. Har bir relizni o'zim ochib ko'rib, keyin tasdiqladim.
+**Men:** g'oya va mantiqni berdim: kim foydalanadi, admin panelda qanday rollar bo'ladi, kuponlar qanday ishlaydi. Dizaynni ko'rib, yoqmagan joyini aytdim. Har versiyani o'zim ochib ko'rib, keyin ruxsat berdim.
 
-**AI:** aytganlarim bo'yicha tadqiqot qildi, qarorlarim asosida kod, testlar va hujjatlarning asosiy qismini yozdi. Men ularni o'qib, tekshirib, tuzattirib bordim.
+**AI:** tadqiqot qildi, kod, testlar va hujjatlarning asosiy qismini yozdi. Men o'qib, tekshirib, tuzattirib bordim.
 
 ## 4. Texnik qarorlar
 | Qaror | Nima tanladim | Nega | Muqobil |
@@ -27,35 +27,35 @@ Katta savdo markaziga bormoqchi bo'lsangiz, u yerda qanday do'konlar borligini, 
 Batafsil: `docs/decisions.md`
 
 ## 5. Nimani o'rgandim (eng muhim bo'lim)
-1. **Xavfsizlik va rollar: tugmani yashirish himoya emas**
-   - *Oldin:* analitikdan "O'chirish" tugmasini yashirib qo'ysak, u hech narsani o'chira olmaydi, deb o'ylardim.
-   - *Endi:* tugmani yashirish faqat ko'rinish. Istalgan odam server action'ga to'g'ridan-to'g'ri so'rov yuborishi mumkin. Haqiqiy himoya serverdagi rol tekshiruvi va bazadagi RLS.
-   - *Loyihada:* [`roles.ts`](web/src/lib/admin/roles.ts) va [`auth.ts`](web/src/lib/admin/auth.ts), har so'rovda tekshiriladi.
+1. **Tugmani yashirish himoya emas**
+   - *Oldin:* "O'chirish" tugmasini yashirsam, analitik hech narsani o'chira olmaydi, deb o'ylardim.
+   - *Endi:* tugma yo'q bo'lsa ham, so'rovni to'g'ridan-to'g'ri yuborish mumkin ekan. Shuning uchun rolni har safar server tekshiradi, bazani esa RLS yopib turadi.
+   - *Loyihada:* [`roles.ts`](web/src/lib/admin/roles.ts), [`auth.ts`](web/src/lib/admin/auth.ts)
 
-2. **Race condition: bir vaqtda kelgan so'rovlar**
-   - *Oldin:* "qolgan sonini tekshir, bor bo'lsa kod ber" degan oddiy tekshiruv yetarli, deb hisoblardim.
-   - *Endi:* ikki kishi oxirgi kuponni aynan bir vaqtda bossa, ikkalasi ham limit tugamaganini ko'radi va ortiqcha kupon chiqib ketadi. Buni oddiy `if` emas, bazadagi tranzaksiya va qator qulfi (`FOR UPDATE`) hal qiladi.
-   - *Loyihada:* `issue_coupon()` funksiyasi, [`0004_tenants_coupons_sales.sql`](web/supabase/migrations/0004_tenants_coupons_sales.sql).
+2. **Ikki kishi bir vaqtda bossa (race condition)**
+   - *Oldin:* "kupon qolgan bo'lsa, kod ber" degan tekshiruv yetadi, deb o'ylardim.
+   - *Endi:* ikki kishi oxirgi kuponni bir vaqtda bossa, ikkalasi ham "bor ekan" deb ko'radi va bitta ortiqcha kod chiqib ketadi. Buning oldini baza oladi: qatorni qulflaydi, ikkinchi odam navbat kutadi.
+   - *Loyihada:* `issue_coupon()`, [`0004_tenants_coupons_sales.sql`](web/supabase/migrations/0004_tenants_coupons_sales.sql)
 
-3. **Rollback kodni qaytaradi, bazani emas**
-   - *Oldin:* saytni oldingi versiyaga qaytarsak, baza ham birga eski holiga qaytadi, deb o'ylardim.
-   - *Endi:* rollback faqat deploy qilingan kodni qaytaradi, bazadagi yangi jadval va ustunlar joyida qoladi. Shuning uchun migratsiya eski kodni sindirmasligi, ustunlar shoshilib o'chirilmasligi kerak.
-   - *Loyihada:* [`docs/DEPLOY.md`](docs/DEPLOY.md), "Rollback" bo'limi; hamma migratsiya faqat qo'shadi.
+3. **Rollback bazani qaytarmaydi**
+   - *Oldin:* saytni eski versiyaga qaytarsam, baza ham birga qaytadi, deb o'ylardim.
+   - *Endi:* faqat kod qaytadi, bazadagi yangi jadvallar joyida qoladi. Shuning uchun ustunni shoshib o'chirmaslik kerak: eski kod unga hali muhtoj bo'lishi mumkin.
+   - *Loyihada:* [`docs/DEPLOY.md`](docs/DEPLOY.md), "Rollback" bo'limi
 
 ## 6. AI bilan qanday ishladim
 - Loyiha qanchaga tushdi: 28.8 soat (tanaffuslar bilan), 1.32M chiqish tokeni; narxi obunalar ichida: Claude Max oyiga $100, Google AI Pro (`ai-log/COSTS.md`)
 - Promptlar soni: 70, o'rtacha baho: birinchi kun 4.1 → oxirgi kun 4.1, umumiy 4.2 (`ai-log/PROGRESS.md`)
 
-**Eng yaxshi promptim.** Yakuniy bosqichda o'zim tuzgan 5 qadamli reja va uning oxiridagi "adashgan joylarimni ayt" degan so'rov. "Nahotki hammasi tugagan bo'lsa?" degan savolim ham katta foyda berdi. AI ko'pincha foydalanuvchi fikriga osongina qo'shiladi va ko'zdan qochgan narsani o'zi aytmaydi. Men qarorlarimni tanqidiy tekshirishni ochiq so'radim, shuning uchun u shunchaki ijrochi emas, texnik hamkor bo'lib javob berdi.
+**Eng yaxshi promptim.** Oxirida 5 qadamli reja yozib, "adashgan joylarimni ayt" deb so'raganim. AI ko'pincha gapingizga qo'shilib ketaveradi. Xatoni ochiq so'rasangiz, aytadi. "Nahotki hammasi tugagan bo'lsa?" degan savolim ham ko'p narsani ochib berdi.
 
-**AI xato qilgan joylar va ularni qanday topdim:**
-- **"Hammasi tayyor" degan hisobot.** Bunga ko'r-ko'rona ishonmadim, TZ va topshirish talablari bo'yicha qayta tekshirtirdim. GitHub repo hali yopiqligi va TZ bilan bir nechta farq borligi chiqdi.
-- **Ko'rinishdagi muammolar.** Kod va testlar toza o'tgan edi. Sahifalarni brauzerda o'zim ochib ko'rganimda header elementlari o'ngga tiqilib qolganini, xarita tepasi esa juda zich ekanini payqadim. Skrinshot qilib ko'rsatdim va qayta tuzattirdim.
+**AI xato qilgan joylar:**
+- **"Hammasi tayyor" dedi.** Ishonmadim, qayta tekshirtirdim. Repo yopiq turgani va topshiriqdagi ba'zi narsalar qilinmagani chiqdi.
+- **Ko'rinishni o'tkazib yubordi.** Testlar o'tgan edi, lekin saytni o'zim ochsam, header tugmalari o'ngga tiqilib qolgan, xarita tepasi ham juda zich ekan. Skrinshot qilib yubordim, tuzatdi.
 
 ## 7. Qiyinchiliklar
-Eng qiyini kod emas, ko'p narsani birinchi marta sozlash bo'ldi. Lekin bir marta xato qilib, sababini tushunib olsangiz, keyingi safar ancha oson bo'ladi va esda qoladi.
+Kod emas, hamma narsani birinchi marta sozlash qiyin bo'ldi. Lekin xatoni bir marta tushunib olsangiz, keyin oson.
 
-Masalan, Vercel'da build kutilmaganda yiqildi. Logni o'zim ochib, sababini topdim: sayt manzilini sozlamaga `https://` siz yozib qo'ygan ekanman. Tuzatganimdan keyin deploy o'tdi.
+Masalan, Vercel'da build yiqildi. Logni o'zim ochib qarasam, sayt manzilini `https://` siz yozib qo'ygan ekanman. Tuzatdim, deploy o'tdi.
 
 ## 8. Keyingi qadam
-Hozircha eng zaif joyim: backend kodi, SQL migratsiyalar va avtomatik testlarni faqat umumiy mantig'i bo'yicha emas, kodning o'zini bemalol o'qib, mustaqil tahlil qila olish. Keyingi loyihada aynan shuni kuchaytirmoqchiman.
+Backend kodi, SQL va testlarning umumiy mantig'ini tushunaman, lekin kodning o'zini hali bemalol o'qiy olmayman. Keyingi loyihada shuni o'rganmoqchiman.
