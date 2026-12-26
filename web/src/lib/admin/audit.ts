@@ -22,7 +22,7 @@ const FIELD: Record<string, string> = {
   photos: "Suratlar", phone: "Telefon", telegram: "Telegram", instagram: "Instagram", hours: "Ish vaqti", is_temporarily_closed: "Vaqtincha yopiq",
   title_uz: "Sarlavha", conditions_uz: "Shartlari", image_url: "Rasm", starts_at: "Boshlanishi", ends_at: "Tugashi", is_published: "Saytda ko'rinadi",
   pending_review: "Tasdiq kutmoqda", store_id: "Do'kon", role: "Rol", email: "Email", title: "Nomi", percent: "Chegirma, %", conditions: "Shartlari",
-  total_limit: "Jami soni", is_active: "Faol", company_name: "Kompaniya", contact_name: "Mas'ul shaxs", contact_phone: "Telefon", contact_email: "Email",
+  total_limit: "Jami soni", is_active: "Faol", codes_valid: "Berilgan kodlar ishlaydi", company_name: "Kompaniya", contact_name: "Mas'ul shaxs", contact_phone: "Telefon", contact_email: "Email",
   contract_start: "Shartnoma boshi", contract_end: "Shartnoma oxiri", tier: "Daraja", notes: "Izoh",
 };
 // Internal values that mean nothing to a reader, or repeat another line.

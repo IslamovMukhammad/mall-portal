@@ -36,7 +36,7 @@ export function CouponForm({ coupon, stores, tenantStore, today, action }: {
           <TextField name="total_limit" label="Nechta kod" inputMode="numeric" defaultValue={coupon?.total_limit ?? 100} hint="Har bir kishi bitta kod oladi." />
         </div>
         {tenantStore ? (
-          <p className="mt-6 text-muted">Saqlagandan keyin kuponni savdo markazi ko&apos;rib chiqadi va tasdiqlasa, u botda chiqadi.</p>
+          <p className="mt-6 text-muted">{coupon && coupon.issued > 0 && "Xaridorlar kod olgan: endi faqat kodlar sonini oshira olasiz, qolganini savdo markazi o'zgartiradi. "}Saqlagandan keyin kuponni savdo markazi ko&apos;rib chiqadi va tasdiqlasa, u botda chiqadi.</p>
         ) : (
           <label className="mt-6 flex items-start gap-3 font-medium">
             <input type="checkbox" name="is_active" defaultChecked={coupon ? coupon.is_active || coupon.pending_review : true} className="mt-1 h-5 w-5 accent-[#2350a8]" />

@@ -58,6 +58,24 @@ test("a coupon from the tenant's idea to the cash desk", async ({ browser }) => 
   await staff.getByLabel("Chegirma, %").fill("10");
   await staff.getByRole("button", { name: "Saqlash" }).click();
   await expect(staff.getByText("chegirmani kamaytirib bo'lmaydi")).toBeVisible();
+
+  // the mall stops it: the tenant can neither raise the discount nor bring the codes back
+  const second = await takeCode(id, "boris");
+  await staff.goto(`/admin/coupons/${id}`);
+  await staff.getByLabel(/^Botda berilsin/).uncheck();
+  await staff.getByRole("button", { name: "Saqlash" }).click();
+  await expect(staff.getByText("Saqlandi. Botda")).toBeVisible();
+  await tenant.goto(`/admin/coupons/${id}`);
+  await tenant.getByLabel("Chegirma, %").fill("90");
+  await tenant.getByRole("button", { name: "Saqlash" }).click();
+  await expect(tenant.getByText("faqat savdo markazi o'zgartiradi.").first()).toBeVisible();
+  await tenant.getByLabel("Chegirma, %").fill("30");
+  await tenant.getByRole("button", { name: "Saqlash" }).click();
+  await expect(tenant.getByText("Saqlandi. Savdo markazi")).toBeVisible();
+  await tenant.goto("/admin/coupons/redeem");
+  await tenant.getByLabel("Kupon kodi").fill(second.code);
+  await tenant.getByRole("button", { name: "Tekshirish" }).click();
+  await expect(tenant.getByText(/muddati tugagan|to'xtatilgan/)).toBeVisible();
 });
 
 test("two people edit one record: the second is told, nothing is lost", async ({ browser }) => {

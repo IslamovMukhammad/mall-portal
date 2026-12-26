@@ -87,12 +87,25 @@ export const couponSchema = z
   .refine((v) => Date.parse(v.ends) - Date.parse(v.starts) <= MAX_COUPON_DAYS * 86_400_000, { path: ["ends"], message: `Kupon ko'pi bilan ${MAX_COUPON_DAYS} kun amal qiladi.` })
   .transform(({ starts, ends, ...rest }) => ({ ...rest, starts_at: dayStart(starts), ends_at: dayEnd(ends) }));
 
-type CouponTerms = { percent: number; conditions: string | null; starts_at: string; ends_at: string; store_id: string };
+type CouponTerms = { title: string; percent: number; conditions: string | null; starts_at: string; ends_at: string; store_id: string };
 
-/** People already hold codes: what those codes promise may not get worse. */
-export function couponChangeError(before: CouponTerms, issued: number, after: CouponTerms & { total_limit: number }): Record<string, string> | null {
+/**
+ * People already hold codes: what those codes promise may not get worse. A tenant may not change it
+ * at all, because the change would count before the mall sees it (guard_coupon() in 0004 also refuses).
+ */
+export function couponChangeError(before: CouponTerms, issued: number, after: CouponTerms & { total_limit: number }, byTenant: boolean): Record<string, string> | null {
   if (issued === 0) return null;
   const e: Record<string, string> = {};
+  if (byTenant) {
+    const locked = "Kod berilgan: buni endi faqat savdo markazi o'zgartiradi.";
+    if (after.title !== before.title) e.title = locked;
+    if (after.percent !== before.percent) e.percent = locked;
+    if ((after.conditions ?? "") !== (before.conditions ?? "")) e.conditions = locked;
+    if (Date.parse(after.starts_at) !== Date.parse(before.starts_at)) e.starts = locked;
+    if (Date.parse(after.ends_at) !== Date.parse(before.ends_at)) e.ends = locked;
+    if (after.total_limit < issued) e.total_limit = `${issued} ta kod berilgan, undan kam bo'lmasin.`;
+    return Object.keys(e).length ? e : null;
+  }
   if (after.percent < before.percent) e.percent = `${issued} kishi kod olgan: chegirmani kamaytirib bo'lmaydi.`;
   if ((after.conditions ?? "") !== (before.conditions ?? "")) e.conditions = "Kod berilgandan keyin shartlarni o'zgartirib bo'lmaydi.";
   if (after.store_id !== before.store_id) e.store_id = "Kod berilgan kuponni boshqa do'konga o'tkazib bo'lmaydi.";

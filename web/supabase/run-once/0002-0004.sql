@@ -263,6 +263,7 @@ create table public.coupons (
   total_limit  integer not null check (total_limit between 1 and 100000),
   is_active    boolean not null default true,
   pending_review boolean not null default false, -- a tenant's coupon waits for approval, like promotions
+  codes_valid  boolean not null default false,  -- codes people hold are honoured; set by guard_coupon(), never by a form
   created_at   timestamptz not null default now(),
   updated_at   timestamptz not null default now(),
   -- shorter than the 12 months codes are kept, so "one per person" holds to the end
@@ -286,6 +287,28 @@ create table public.coupon_codes (
   unique (coupon_id, holder)
 );
 create index coupon_codes_holder_idx on public.coupon_codes (holder);
+
+-- Only the mall decides whether codes are honoured. A tenant's save (pending_review) keeps the last
+-- decision, so it can neither revive a coupon the mall stopped nor change what issued codes promise.
+create or replace function public.guard_coupon() returns trigger
+language plpgsql set search_path = '' as $$
+begin
+  if not new.pending_review then
+    new.codes_valid := new.is_active;
+  elsif tg_op = 'INSERT' then
+    new.codes_valid := false;
+  else
+    new.codes_valid := old.codes_valid;
+    if (new.store_id, new.title, new.percent, new.conditions, new.starts_at, new.ends_at)
+       is distinct from (old.store_id, old.title, old.percent, old.conditions, old.starts_at, old.ends_at)
+       and exists (select 1 from public.coupon_codes k where k.coupon_id = old.id) then
+      raise exception 'coupon terms are locked: codes were issued' using errcode = 'check_violation';
+    end if;
+  end if;
+  return new;
+end $$;
+create trigger coupons_guard before insert or update on public.coupons
+  for each row execute function public.guard_coupon();
 
 -- Who agreed to the privacy text in the bot, and when.
 create table public.bot_consents (
@@ -367,8 +390,7 @@ begin
   if k.redeemed_at is not null then
     return info || jsonb_build_object('status', 'used', 'redeemed_at', k.redeemed_at);
   end if;
-  -- A coupon being edited waits for approval again: no new codes, but the ones people hold stay good.
-  if not (c.is_active or c.pending_review) or now() < c.starts_at or now() >= c.ends_at then
+  if not c.codes_valid or now() < c.starts_at or now() >= c.ends_at then
     return info || jsonb_build_object('status', 'expired');
   end if;
   if not p_commit then return info || jsonb_build_object('status', 'ready'); end if;
@@ -483,7 +505,7 @@ grant select on public.coupon_stats to service_role;
 revoke execute on function
   public.issue_coupon(uuid, text), public.redeem_coupon(text, uuid, uuid, boolean), public.new_coupon_code(),
   public.forget_holder(text), public.daily_cleanup(), public.save_sales(jsonb, text),
-  public.sales_report(date, date), public.promo_limit(text), public.check_promo_limit(), public.sync_store_featured()
+  public.sales_report(date, date), public.promo_limit(text), public.check_promo_limit(), public.sync_store_featured(), public.guard_coupon()
   from public, anon, authenticated;
 grant execute on function
   public.issue_coupon(uuid, text), public.redeem_coupon(text, uuid, uuid, boolean), public.new_coupon_code(),
@@ -502,13 +524,15 @@ select id, name || ' MChJ (demo)', 'Demo mas''ul ' || unit_code, phone,
 on conflict (store_id) do nothing;
 
 insert into public.coupons (store_id, title, percent, conditions, starts_at, ends_at, total_limit)
-select id, v.title, v.percent, v.conditions, now() - interval '1 day', now() + v.days * interval '1 day', v.total
+select id, v.title, v.percent, v.conditions, d.today - interval '1 day', d.today + v.days * interval '1 day', v.total
   from (values
     ('nord-sport',   'Sport kiyimga −15%',        15, 'Bitta xarid uchun. Boshqa aksiyalar bilan qo''shilmaydi.', 30, 200),
     ('coffee-orbit', 'Har qanday ichimlikka −20%', 20, 'Bitta ichimlik uchun.', 14, 300),
     ('qadam-shoes',  'Charm poyabzalga −10%',      10, 'Bitta juftlik uchun.', 45, 100)
   ) as v(slug, title, percent, conditions, days, total)
-  join public.stores s on s.slug = v.slug;
+  join public.stores s on s.slug = v.slug
+  -- whole Tashkent days, as the admin form saves them
+  cross join (select date_trunc('day', now() at time zone 'Asia/Tashkent') at time zone 'Asia/Tashkent' as today) d;
 
 -- Twelve full months of invented sales: size by tier, a rise in spring and December.
 insert into public.sales (store_id, month, amount, source)

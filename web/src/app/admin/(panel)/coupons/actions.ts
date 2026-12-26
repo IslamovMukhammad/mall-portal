@@ -35,7 +35,7 @@ export async function updateCoupon(id: string, _: FormState, form: FormData): Pr
   const { data, state } = parseForm(couponSchema, form, COUPON_FIELDS);
   if (!data) return state;
   const row = withApproval(admin, data);
-  const fields = couponChangeError(before, before.issued, row);
+  const fields = couponChangeError(before, before.issued, row, admin.role === "tenant");
   if (fields) return { error: "Xaridorlar allaqachon kod olgan.", fields };
 
   let update = adminDb(admin).from("coupons").update(row).eq("id", id).eq("updated_at", seenAt(form));

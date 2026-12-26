@@ -240,6 +240,20 @@ describe("coupons", () => {
     expect(await one("select entity, user_email, label from public.audit_log order by id desc limit 1")).toEqual({ entity: "coupon_codes", user_email: "boss@test", label: "C" });
   });
 
+  it("a tenant's save cannot revive a stopped coupon or change issued codes", async () => {
+    const id = await coupon();
+    const { code } = await issue(id, "a");
+    const set = (sql: string) => db.query(`update public.coupons set ${sql} where id = $1`, [id]);
+    await set("is_active = false"); // the mall stops it
+    expect((await redeem(code!, null, false)).status).toBe("expired");
+    await set("pending_review = true, codes_valid = true"); // the tenant saves again, even with a forged field
+    expect((await redeem(code!, null)).status).toBe("expired");
+    for (const change of ["percent = 90", "title = 'X'", "conditions = 'X'", "ends_at = ends_at + interval '1 day'"]) await expect(set(change)).rejects.toThrow(/locked/);
+    await set("total_limit = 50");
+    await set("is_active = true, pending_review = false, percent = 20"); // the mall approves, with better terms
+    expect(await redeem(code!, null)).toMatchObject({ status: "ok", percent: 20 });
+  });
+
   it("really deletes: after the coupon ends, and everything after 12 months", async () => {
     await expect(coupon({ from: "0 days", to: "400 days" })).rejects.toThrow(/check constraint/);
     const id = await coupon();

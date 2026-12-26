@@ -11,6 +11,46 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-26 — Stages 8, 9 and 10 ship as one release, 0.10.0
+Why: one SQL file serves them, they touch the same roles, menu, dashboard and change log, and the developer runs the setup once. Splitting afterwards would have produced versions that never ran on their own.
+Rejected: 0.8.0 and 0.9.0 tags on commits that do not build by themselves.
+Revisit when: never; next stages get their own versions again.
+
+## 2026-12-26 — The Wi-Fi simulation is a pure function of time, nothing is stored
+Why: there is no real network (OPEN_QUESTIONS #15). Computing people online and outages from the time and the access point's name gives the same picture for the same moment, needs no table or cron job, and can be tested. The page reads a `WifiProvider`, so a real controller replaces one file.
+Rejected: a table filled by a cron job with random samples (untestable, and fake data next to real data).
+Revisit when: the mall names its controller.
+
+## 2026-12-26 — Only the mall decides whether issued coupon codes work (`codes_valid`)
+Why: the first fix let codes work while a coupon was "waiting for approval". A tenant could then revive a coupon the mall had stopped, or raise the discount before anyone approved it. The commit security review found it. The state is now its own column, set by a database trigger, and a tenant cannot change the terms of a coupon that has issued codes.
+Rejected: a check only in the server action (a code issued between the check and the save would slip through); a separate table of proposed edits (more than this project needs).
+Revisit when: tenants need to propose changes to a running coupon.
+
+## 2026-12-26 — A tenant sees its own tier and contract end date (ASSUMPTION)
+Why: a tenant plans its promotions by its tier's limit and should not be surprised by the end of its contract. It sees only its own row; contacts and other tenants stay hidden. The second independent review asked whether this was intended.
+Rejected: hiding it, which would only turn into phone calls to the mall.
+Revisit when: the mall says contract terms may not be shown in the panel.
+
+## 2026-12-26 — A coupon's holder is tied to its own secret, and a nightly job deletes
+Why: the independent review showed that a hash keyed with the bot token breaks when the token is revoked, and that "deleted after 12 months" was true only if someone asked for a coupon. COUPON_HOLDER_SECRET is separate and stable; Vercel Cron calls /api/cron/daily every night.
+Rejected: pg_cron (another extension to enable by hand); deleting only when a coupon is issued.
+Revisit when: the lawyer answers OPEN_QUESTIONS #20, or Vercel retires Cron Jobs (its docs already call them legacy and point to Schedules, checked 2026-12-26).
+
+## 2026-12-26 — What a tenant writes is public only after approval
+Why: OPEN_QUESTIONS #9 assumes the mall approves content. The rule is also a database constraint (a row cannot be both published and waiting), so a coding mistake cannot publish it.
+Rejected: publishing at once with checks later (a wrong discount is a promise to shoppers).
+Revisit when: the stakeholder answers #9.
+
+## 2026-12-26 — A save is refused if the record changed after the form was opened
+Why: found by the independent review: an old tab could undo a colleague's edit and even delete the picture in use. Each form carries `updated_at` and the update applies only while it is the same (optimistic locking).
+Rejected: locking a record while someone edits it (people leave tabs open for days); last save wins.
+Revisit when: conflicts become frequent: then show both versions side by side.
+
+## 2026-12-26 — Deleting a store is for the superadmin only
+Why: it also erases the contract and sales history. Staff mark a store "Ko'chib ketgan" instead: it leaves the site, frees the unit and keeps its history.
+Rejected: soft delete for everything (more states to explain, no gain over "vacant").
+Revisit when: an accountant asks for a retention period.
+
 ## 2026-12-26 — Scope stays whole; what is not finished by the evening is decided then
 Why: the developer's choice (2026-12-26). Stages 8 → 9 → 10 are built in order, each releasable on its own, so stopping at any point leaves a working product.
 Rejected: moving stages 9 and 10 to "later" now (recommended by the assistant, declined).

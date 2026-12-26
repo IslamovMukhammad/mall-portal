@@ -30,11 +30,14 @@ describe("coupons", () => {
     for (const percent of ["0", "91", "15.5", "-5", "1e1", ""]) expect(parseForm(couponSchema, form({ ...good, percent }), COUPON_FIELDS).state!.fields).toHaveProperty("percent");
   });
   it("does not let a promise get worse once people hold codes", () => {
-    const before = { percent: 15, conditions: null, starts_at: "2026-12-01T19:00:00Z", ends_at: "2026-12-31T19:00:00Z", store_id: "a" };
-    const after = { percent: 10, conditions: "Faqat dushanba", starts_at: "2026-12-05T19:00:00Z", ends_at: "2026-12-30T19:00:00Z", store_id: "b", total_limit: 3 };
-    expect(couponChangeError(before, 0, after)).toBeNull();
-    expect(Object.keys(couponChangeError(before, 5, after)!)).toEqual(["percent", "conditions", "store_id", "starts", "ends", "total_limit"]);
-    expect(couponChangeError(before, 5, { ...before, percent: 20, total_limit: 5 })).toBeNull();
+    const before = { title: "C", percent: 15, conditions: null, starts_at: "2026-12-01T19:00:00Z", ends_at: "2026-12-31T19:00:00Z", store_id: "a" };
+    const after = { title: "C", percent: 10, conditions: "Faqat dushanba", starts_at: "2026-12-05T19:00:00Z", ends_at: "2026-12-30T19:00:00Z", store_id: "b", total_limit: 3 };
+    expect(couponChangeError(before, 0, after, true)).toBeNull();
+    expect(Object.keys(couponChangeError(before, 5, after, false)!)).toEqual(["percent", "conditions", "store_id", "starts", "ends", "total_limit"]);
+    expect(couponChangeError(before, 5, { ...before, percent: 20, total_limit: 5 }, false)).toBeNull();
+    // a tenant may not even improve it: nobody has approved that yet
+    expect(Object.keys(couponChangeError(before, 5, { ...before, title: "D", percent: 20, total_limit: 5 }, true)!)).toEqual(["title", "percent"]);
+    expect(couponChangeError(before, 5, { ...before, total_limit: 9 }, true)).toBeNull();
   });
   it("reads a code however it is typed", () => {
     expect(cleanCode(" ab2c-d3ef ")).toBe("AB2CD3EF");
