@@ -22,8 +22,9 @@ export default async function HomePage() {
   const cafes = stores.filter((s) => groupOf(s.category.slug).slug === "kafe").length;
   const kids = stores.filter((s) => s.category.slug === "bolalar").length;
 
-  // Featured: stores with a running promotion first, then one per category, up to eight.
+  // Featured: Platinum tenants first, then stores with a running promotion, then one per category, up to eight.
   const featured = [
+    ...stores.filter((s) => s.is_featured && !s.is_temporarily_closed),
     ...stores.filter((s) => promoSet.has(s.id)),
     ...stores.filter((s, i, all) => all.findIndex((x) => x.category_id === s.category_id) === i),
   ]
@@ -110,7 +111,7 @@ export default async function HomePage() {
               <h2 id="featured" className="font-display text-3xl font-bold tracking-tight sm:text-5xl">
                 Tanlangan do&apos;konlar
               </h2>
-              <p className="mt-3 max-w-[52ch] text-white/85">Aksiyasi bor do&apos;konlar va har toifadan bittadan.</p>
+              <p className="mt-3 max-w-[52ch] text-white/85">Yetakchi do&apos;konlar va hozir aksiyasi borlari.</p>
             </div>
             <Link
               href="/stores"

@@ -20,6 +20,7 @@ const COLUMNS = [
       { href: "/leasing", label: "Ijara" },
       { href: "/careers", label: "Karyera" },
       { href: "/contacts", label: "Kontaktlar" },
+      { href: "/privacy", label: "Maxfiylik siyosati" },
     ],
   },
 ];

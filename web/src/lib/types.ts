@@ -20,6 +20,7 @@ export type Store = {
   instagram: string | null;
   hours: string | null;
   is_temporarily_closed: boolean;
+  is_featured?: boolean; // set by the database from the tenant's tier (migration 0004)
 };
 
 export type Settings = {

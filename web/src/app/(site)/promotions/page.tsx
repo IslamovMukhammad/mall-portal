@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Stagger } from "@/components/Stagger";
+import { CouponCard } from "@/components/CouponCard";
 import { PromoCard } from "@/components/PromoCard";
-import { getPromotions } from "@/lib/data";
+import { getCatalog, getCoupons, getPromotions } from "@/lib/data";
 
 export const metadata: Metadata = {
   title: "Aksiyalar",
@@ -10,7 +11,8 @@ export const metadata: Metadata = {
 };
 
 export default async function PromotionsPage() {
-  const promos = await getPromotions();
+  const [promos, coupons, { stores }] = await Promise.all([getPromotions(), getCoupons(), getCatalog()]);
+  const names = new Map(stores.map((s) => [s.id, s.name]));
   return (
     <div className="shell pt-8 sm:pt-12">
       <h1 className="font-display text-4xl font-bold tracking-tight sm:text-6xl">Aksiyalar</h1>
@@ -34,6 +36,21 @@ export default async function PromotionsPage() {
             .
           </p>
         </div>
+      )}
+      {coupons.length > 0 && (
+        <section aria-labelledby="coupons" className="mt-14 sm:mt-20">
+          <h2 id="coupons" className="font-display text-3xl font-bold tracking-tight sm:text-5xl">
+            Kuponlar
+          </h2>
+          <p className="mt-3 max-w-[60ch] text-muted">Kodni Telegram botda oling va kassada ko&apos;rsating. Bir kishiga bitta kod beriladi.</p>
+          <Stagger className="mt-8 grid gap-4 sm:gap-5 md:grid-cols-2 xl:grid-cols-3">
+            {coupons.map((c) => (
+              <li key={c.id}>
+                <CouponCard coupon={c} storeName={names.get(c.store_id)} />
+              </li>
+            ))}
+          </Stagger>
+        </section>
       )}
     </div>
   );

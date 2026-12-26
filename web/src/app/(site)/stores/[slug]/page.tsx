@@ -4,10 +4,11 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { ContactLink } from "@/components/ContactLink";
+import { CouponCard } from "@/components/CouponCard";
 import { FloorPlate } from "@/components/FloorPlate";
 import { StoreRow } from "@/components/StoreRow";
 import { Track } from "@/components/Track";
-import { getCatalog } from "@/lib/data";
+import { getCatalog, getCoupons } from "@/lib/data";
 
 export async function generateStaticParams() {
   const { stores } = await getCatalog();
@@ -47,6 +48,7 @@ async function StoreContent({ slug }: { slug: string }) {
   const found = await findStore(slug);
   if (!found) notFound();
   const { store, catalog } = found;
+  const coupons = (await getCoupons()).filter((c) => c.store_id === store.id);
   const promoSet = new Set(catalog.promoStoreIds);
   const similar = catalog.stores
     .filter((s) => s.category_id === store.category_id && s.id !== store.id)
@@ -101,6 +103,15 @@ async function StoreContent({ slug }: { slug: string }) {
             </section>
           )}
           {store.description_uz && <p className="mt-8 max-w-[65ch]">{store.description_uz}</p>}
+          {coupons.length > 0 && (
+            <ul className="mt-10 grid gap-4 xl:grid-cols-2" aria-label="Kuponlar">
+              {coupons.map((c) => (
+                <li key={c.id}>
+                  <CouponCard coupon={c} />
+                </li>
+              ))}
+            </ul>
+          )}
           {store.photos.length > 0 && (
             <ul className="mt-10 grid gap-4 sm:grid-cols-2" aria-label="Do'kon suratlari">
               {store.photos.map((src, i) => (
