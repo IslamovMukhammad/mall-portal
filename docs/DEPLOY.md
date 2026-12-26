@@ -140,7 +140,7 @@ Bot menyusiga `/ochirish` buyrug'i qo'shiladi.
 ### Rollar
 | Rol | Nima qila oladi |
 |---|---|
-| `superadmin` | Hammasi: do'konlar, aksiyalar, analitika va eksport, o'zgarishlar jurnali, adminlar |
+| `superadmin` | Hammasi: do'konlar, aksiyalar, analitika va eksport, ijarachilar, savdo, o'zgarishlar jurnali. Admin qo'shish yoki o'chirish hozircha faqat SQL orqali |
 | `content` | Do'konlar va aksiyalar (qo'shish, tahrirlash, o'chirish), analitikani ko'rish |
 | `tenant` | Faqat o'z do'koni (`store_id`) va uning aksiyalari |
 | `analyst` | Faqat analitika va eksport |

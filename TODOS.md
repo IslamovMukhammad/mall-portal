@@ -1,10 +1,23 @@
 ## Now
-Phase 6 (Reflect). 1.0.0 is tagged and pushed: every planned stage is built, the live setup is done, and the developer tested login and a coupon by hand.
-Next: PORTFOLIO.md in the developer's own words, then ai-log/PROGRESS.md and submission. Deadline: 2026-12-27.
+Phase 6 (Reflect). 1.0.0 is live; login and a coupon were tested by hand. An audit against SUBMISSION.md and the client's brief found gaps, listed below and in docs/PRD.md section 7.
+Next: the items marked "Before submission". Deadline: 2026-12-27.
 
 ## Open
 - [ ] Vercel calls Cron Jobs legacy: look at Schedules before it is retired
-- [ ] Reflect: PORTFOLIO.md in the developer's words, ai-log/PROGRESS.md
+- [ ] Before submission, developer: make the GitHub repo public (private now); commit e-mails become visible
+- [ ] Before submission, developer: PORTFOLIO.md in own words, then the submission form
+- [ ] Before submission, developer: token and cost numbers from /cost for ai-log/COSTS.md
+- [ ] Before submission: ai-log/PROGRESS.md and the 2026-12-26 row in ai-log/COSTS.md
+- [ ] Before submission: docs/design with screens and design decisions (the form asks for a design link)
+- [ ] Before submission: demo content: store photos and promotion pictures (0 now), a Telegram contact, end dates past February
+- [ ] Before submission: run the tests on GitHub before a deploy (a broken push goes live today)
+- [ ] Before submission: remove the live test coupon "Atir uchun" and the 10% promotion if they were only tests
+- [ ] Demo video, 1-2 minutes, showing the admin panel (reviewers cannot sign in)
+- [ ] Check the site and the map on a real iPhone (tests run in Chrome only)
+- [ ] After submission (1.1.0): Russian on the site and in the bot
+- [ ] Admin pages for admins and mall settings; 2FA for superadmins
+- [ ] Count site visits; import stores from CSV; JSON-LD; security headers; "About" in the bot
+- [ ] Database backup and a restore test; error monitoring; a separate test environment; admin manual
 
 ## Phases
 - [ ] 6. Reflect: PORTFOLIO.md, ai-log/PROGRESS.md

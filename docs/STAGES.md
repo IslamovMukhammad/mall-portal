@@ -169,4 +169,4 @@ AI bu akkauntlarni ochmaydi, parol va tokenlarni ko'rmaydi (AGENTS.md: sirlar fa
 
 ## Keyingi bosqichlar (hujjatda)
 - Haqiqiy Wi-Fi kontroller va SMS provayder integratsiyasi, POS/fiskal savdo integratsiyasi
-- 2FA (agar Stage 6 da ulgurmasak), rus tili, ijarachining o'z kabineti
+- TZ ning MVP qismidan qolganlar: rus tili, 2FA, adminlar va sozlamalar sahifasi, tashriflar soni, do'konlar importi, zaxira nusxa (to'liq ro'yxat: `PRD.md`, 7-bo'lim)

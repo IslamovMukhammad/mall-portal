@@ -7,6 +7,8 @@ that prevents it next time. Newest first.
 - YYYY-MM-DD — <what happened> → Rule: <what we do from now on>
   e.g. 2026-12-20 — Deploy failed because .env was missing on the server → Rule: every new env var goes into .env.example in the same commit.
 -->
+- 2026-12-26 — "Every planned stage is built" was said about our own plan; the submission checklist and the client's brief had not been re-read, and the repo turned out to be private → Rule: before calling a release complete, go through SUBMISSION.md and the brief line by line and list what is missing.
+- 2026-12-26 — A docs script failed halfway, but the commit after it still ran and claimed the work was done → Rule: join the edit and the commit with `&&`, and look at `git show --stat` before saying it is written.
 - 2026-12-26 — A fix for one role opened a door for another: "pending" was read as "still valid", and pending is a state the tenant can set → Rule: before a permission depends on a state, ask who can put a record into that state.
 - 2026-12-26 — The privacy page was written from the plan, not from the code, and six sentences were not true (what is counted, when it is deleted, who sees it) → Rule: every privacy sentence is checked against the code that does it, by someone who did not write it; the page names those files in a comment.
 - 2026-12-26 — "Needs approval again" switched an edited coupon off, which also voided the codes people already held → Rule: when a status changes, ask what it means for things already promised, not only for new ones.
