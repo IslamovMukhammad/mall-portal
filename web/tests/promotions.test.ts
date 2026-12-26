@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { activePromotions, formatDateUz, isActive, untilLabel, type Promotion } from "@/lib/promotions";
+import { activePromotions, formatDateUz, isActive, promoPicture, untilLabel, type Promotion } from "@/lib/promotions";
 
 const now = new Date("2026-12-21T12:00:00Z");
 const promo = (id: string, starts: string, ends: string, published = true): Promotion => ({
@@ -50,5 +50,14 @@ describe("dates in Tashkent time", () => {
   });
   it("builds the 'until' label", () => {
     expect(untilLabel({ ends_at: "2027-01-05T10:00:00Z" })).toBe("5-yanvargacha");
+  });
+});
+
+describe("promoPicture", () => {
+  it("prefers the banner, then the store's photo, then the mall's atrium", () => {
+    expect(promoPicture({ image_url: "/b.jpg" }, { photos: ["/s.jpg"] })).toBe("/b.jpg");
+    expect(promoPicture({ image_url: null }, { photos: ["/s.jpg"] })).toBe("/s.jpg");
+    expect(promoPicture({ image_url: null }, { photos: [] })).toBeUndefined(); // a store without photos stays text only
+    expect(promoPicture({ image_url: null }, null)).toBe("/images/atrium.jpg");
   });
 });

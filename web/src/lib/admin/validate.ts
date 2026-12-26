@@ -64,7 +64,9 @@ export function mediaFile(url: string): { path: string; folder: string } | null 
   const m = MEDIA_FILE.exec(path);
   return m && { path, folder: m[2] };
 }
-const media = z.string().refine((v) => v === "" || mediaFile(v) !== null, "Rasm noto'g'ri.");
+/** Demo pictures shipped with the site (migration 0005). Kept when a form is saved; the uploader never makes them. */
+const DEMO_PICTURE = /^\/images\/stores\/[a-z0-9-]+\.jpg$/;
+const media = z.string().refine((v) => v === "" || DEMO_PICTURE.test(v) || mediaFile(v) !== null, "Rasm noto'g'ri.");
 
 /**
  * A tenant may only use pictures from its own folder, or ones already on the record.

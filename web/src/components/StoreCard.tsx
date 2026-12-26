@@ -5,7 +5,7 @@ import { FloorPlate } from "@/components/FloorPlate";
 import type { CatalogStore } from "@/lib/types";
 
 /**
- * Our demo stores have no logos, so the tile sets the store's name as a wordmark.
+ * The tile shows the store's logo, else its first photo, else its name set as a wordmark.
  * Each store always gets the same treatment (picked from its slug), so the grid
  * reads like a wall of different brands instead of thirty identical labels.
  */
@@ -42,12 +42,16 @@ export function StoreCard({ store, hasPromo }: { store: CatalogStore; hasPromo: 
         >
           {store.logo_url ? (
             <Image src={store.logo_url} alt="" fill sizes="(min-width: 1280px) 20vw, (min-width: 640px) 33vw, 50vw" className="bg-white object-contain p-4" />
+          ) : store.photos[0] ? (
+            <Image src={store.photos[0]} alt="" fill sizes="(min-width: 1280px) 20vw, (min-width: 640px) 33vw, 50vw" className="object-cover transition-transform duration-500 motion-safe:group-hover:scale-[1.03]" />
           ) : (
             <span className={`${wordmarkClass(store.slug)} line-clamp-2 break-words`} aria-hidden>
               {store.name}
             </span>
           )}
-          <CategoryIcon slug={store.category.slug} size={22} className={`absolute bottom-2.5 right-2.5 opacity-80 sm:bottom-3 sm:right-3 ${GLYPH[store.floor.level] ?? ""}`} />
+          <span className={`absolute bottom-2 right-2 sm:bottom-3 sm:right-3 ${GLYPH[store.floor.level] ?? ""} ${!store.logo_url && store.photos[0] ? "rounded-full bg-paper p-1.5" : "opacity-80"}`}>
+            <CategoryIcon slug={store.category.slug} size={20} />
+          </span>
           {hasPromo && (
             <span className="absolute left-2 top-2 rounded-full bg-[#b2304a] px-2 py-0.5 text-xs font-semibold text-white sm:left-3 sm:top-3">Aksiya</span>
           )}

@@ -1,4 +1,4 @@
-// Joins migrations 0002–0004 into one file for the Supabase SQL editor.
+// Files for the Supabase SQL editor: 0002–0004 joined into one, and 0005 in a transaction.
 // Run after changing one of them: npm run db:run-once (a test fails if the file is stale).
 import { readFileSync, writeFileSync } from "node:fs";
 
@@ -30,3 +30,17 @@ select email, role from public.admins; -- natijada emailingiz va "superadmin" ko
 `;
 const body = files.map((f) => `-- ═════════ ${f} ═════════\n${readFileSync(new URL(`migrations/${f}`, root), "utf8")}`).join("\n");
 writeFileSync(new URL("run-once/0002-0004.sql", root), head + body + tail);
+
+writeFileSync(
+  new URL("run-once/0005.sql", root),
+  `-- BIR MARTA: Supabase → SQL Editor → hammasini qo'ying → Run. Hech narsani o'zgartirish shart emas.
+-- Demo rasmlar, Telegram aloqasi va uzoqroq muddatli takliflar. Xato chiqsa, hech narsa o'zgarmaydi.
+begin;
+
+${readFileSync(new URL("migrations/0005_demo_content.sql", root), "utf8")}
+commit;
+select count(*) filter (where cardinality(photos) > 0) as rasmli_dokonlar,
+       (select count(*) from public.promotions where is_published and now() between starts_at and ends_at) as faol_aksiyalar
+  from public.stores;
+`,
+);

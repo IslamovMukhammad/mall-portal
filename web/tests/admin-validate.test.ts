@@ -31,6 +31,9 @@ describe("store form", () => {
   it("shows only pictures from our own storage", () => {
     expect(parseForm(storeSchema, form({ ...good, logo_url: "https://evil.example/x.png" }), names).state!.fields).toHaveProperty("logo_url");
     expect(parseForm(storeSchema, form({ ...good, photos: `${file(S1, 1)}\n${file(S1, 2)}` }), names).data!.photos).toHaveLength(2);
+    // demo pictures that ship with the site survive a save, but no other path of the site does
+    expect(parseForm(storeSchema, form({ ...good, photos: "/images/stores/nord-sport.jpg" }), names).data!.photos).toHaveLength(1);
+    for (const bad of ["/images/stores/../../admin.jpg", "/images/stores/x.svg", "//evil.example/images/stores/x.jpg"]) expect(parseForm(storeSchema, form({ ...good, photos: bad }), names).state!.fields).toHaveProperty("photos");
   });
 
   it("drops the fields a tenant may not change", () => {

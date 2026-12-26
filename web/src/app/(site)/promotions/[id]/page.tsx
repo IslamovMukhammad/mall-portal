@@ -6,7 +6,7 @@ import { Suspense } from "react";
 import { FloorPlate } from "@/components/FloorPlate";
 import { Track } from "@/components/Track";
 import { getPromotions } from "@/lib/data";
-import { formatDateUz, lastDayUz, untilLabel } from "@/lib/promotions";
+import { formatDateUz, lastDayUz, promoPicture, untilLabel } from "@/lib/promotions";
 
 export async function generateStaticParams() {
   return (await getPromotions()).map((p) => ({ id: p.id }));
@@ -37,6 +37,7 @@ async function PromotionContent({ id }: { id: string }) {
   const promo = await findPromo(id);
   if (!promo) notFound();
   const store = promo.store;
+  const picture = promoPicture(promo, store);
 
   return (
     <article className="shell pt-6 sm:pt-10">
@@ -51,8 +52,8 @@ async function PromotionContent({ id }: { id: string }) {
 
       <div className="mt-8 grid gap-10 md:grid-cols-[1fr_18rem]">
         <div className="max-w-[65ch]">
-          {promo.image_url && (
-            <Image src={promo.image_url} alt="" width={1200} height={800} sizes="(min-width: 768px) 65ch, 100vw" className="mb-8 h-auto w-full rounded-2xl" />
+          {picture && (
+            <Image src={picture} alt="" width={1200} height={800} sizes="(min-width: 768px) 65ch, 100vw" className="mb-8 h-auto w-full rounded-2xl" />
           )}
           {promo.description_uz && <p className="text-lg">{promo.description_uz}</p>}
           {promo.conditions_uz && (

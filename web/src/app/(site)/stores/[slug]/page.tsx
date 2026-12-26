@@ -88,6 +88,15 @@ async function StoreContent({ slug }: { slug: string }) {
 
       <div className="mt-8 grid gap-10 md:grid-cols-[1fr_18rem]">
         <div>
+          {store.photos.length > 0 && (
+            <ul className={`mb-10 grid gap-4 ${store.photos.length > 1 ? "sm:grid-cols-2" : ""}`} aria-label="Do'kon suratlari">
+              {store.photos.map((src, i) => (
+                <li key={src} className={`relative overflow-hidden rounded-2xl bg-mist ${store.photos.length > 1 ? "aspect-[4/3]" : "aspect-[4/3] sm:aspect-[2/1]"}`}>
+                  <Image src={src} alt={`${store.name}, ${i + 1}-surat`} fill priority={i === 0} sizes={store.photos.length > 1 ? "(min-width: 640px) 40vw, 100vw" : "(min-width: 768px) 75vw, 100vw"} className="object-cover" />
+                </li>
+              ))}
+            </ul>
+          )}
           {store.product_types.length > 0 && (
             <section aria-labelledby="products">
               <h2 id="products" className="font-display text-lg font-bold">
@@ -108,15 +117,6 @@ async function StoreContent({ slug }: { slug: string }) {
               {coupons.map((c) => (
                 <li key={c.id}>
                   <CouponCard coupon={c} />
-                </li>
-              ))}
-            </ul>
-          )}
-          {store.photos.length > 0 && (
-            <ul className="mt-10 grid gap-4 sm:grid-cols-2" aria-label="Do'kon suratlari">
-              {store.photos.map((src, i) => (
-                <li key={src} className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-mist">
-                  <Image src={src} alt={`${store.name}, ${i + 1}-surat`} fill sizes="(min-width: 640px) 40vw, 100vw" className="object-cover" />
                 </li>
               ))}
             </ul>

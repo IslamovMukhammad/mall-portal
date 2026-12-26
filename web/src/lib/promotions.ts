@@ -50,3 +50,8 @@ export function lastDayUz(p: Pick<Promotion, "ends_at">): string {
 export function untilLabel(p: Pick<Promotion, "ends_at">): string {
   return `${lastDayUz(p)}gacha`;
 }
+
+/** The banner; without one the store itself, and for an offer of the whole mall its atrium. */
+export function promoPicture(promo: Pick<Promotion, "image_url">, store: { photos: string[] } | null): string | undefined {
+  return promo.image_url ?? (store ? store.photos[0] : "/images/atrium.jpg");
+}

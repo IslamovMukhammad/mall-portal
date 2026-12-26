@@ -1,11 +1,12 @@
 import Image from "next/image";
 import Link from "next/link";
 import { FloorPlate } from "@/components/FloorPlate";
-import { untilLabel, type Promotion } from "@/lib/promotions";
+import { promoPicture, untilLabel, type Promotion } from "@/lib/promotions";
 import type { CatalogStore } from "@/lib/types";
 
 /** One promotion as a card: who runs it, what it is, until when. */
 export function PromoCard({ promo, mallName = "Infinity Mall" }: { promo: Promotion & { store: CatalogStore | null }; mallName?: string }) {
+  const picture = promoPicture(promo, promo.store);
   return (
     <li>
       <Link
@@ -13,9 +14,9 @@ export function PromoCard({ promo, mallName = "Infinity Mall" }: { promo: Promot
         className="group flex h-full flex-col justify-between gap-8 rounded-3xl bg-mist p-6 transition-transform duration-200 hover:-translate-y-0.5 sm:p-7"
       >
         <span>
-          {promo.image_url && (
+          {picture && (
             <span className="relative mb-5 block aspect-[16/9] overflow-hidden rounded-2xl">
-              <Image src={promo.image_url} alt="" fill sizes="(min-width: 1024px) 33vw, 100vw" className="object-cover" />
+              <Image src={picture} alt="" fill sizes="(min-width: 1024px) 33vw, 100vw" className="object-cover" />
             </span>
           )}
           <span className="flex items-center gap-2 text-sm text-muted">
