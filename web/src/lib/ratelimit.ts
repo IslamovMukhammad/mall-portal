@@ -55,10 +55,16 @@ async function redisLimit(url: string, token: string, key: string, limit: number
       headers: { Authorization: `Bearer ${token}` },
       body: JSON.stringify([["INCR", bucket], ["EXPIRE", bucket, String(windowSec)]]),
       cache: "no-store",
+      signal: AbortSignal.timeout(2000),
     });
-    const [[, count]] = (await res.json()) as [[unknown, number], unknown];
+    // Upstash answers [{ "result": 7 }, { "result": 1 }], or { "error": "…" } entries.
+    const reply = (await res.json()) as { result?: unknown }[];
+    const count = reply?.[0]?.result;
+    if (typeof count !== "number") throw new Error(`unexpected reply, HTTP ${res.status}`);
     return { ok: count <= limit, remaining: Math.max(0, limit - count) };
-  } catch {
-    return null; // Redis unreachable: fall back to the in-memory counter
+  } catch (e) {
+    // Never silently: a broken shared limit looks exactly like a working one from outside.
+    console.error("shared rate limit failed, using this server's own counter:", e instanceof Error ? e.message : e);
+    return null;
   }
 }
