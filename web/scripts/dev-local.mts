@@ -26,6 +26,8 @@ const next = spawn("npx", ["next", "dev", "-p", PORT], {
     UPSTASH_REDIS_REST_TOKEN: "",
     TELEGRAM_BOT_TOKEN: "",
     TELEGRAM_WEBHOOK_SECRET: "",
+    CRON_SECRET: LOCAL.secret,
+    COUPON_HOLDER_SECRET: LOCAL.secret,
   },
 });
 next.on("exit", (code) => process.exit(code ?? 0));

@@ -7,11 +7,14 @@ export const metadata: Metadata = {
   description: "Infinity Mall sayti va Telegram boti qanday ma'lumot saqlaydi, qancha vaqt va uni qanday o'chirish mumkin.",
 };
 
+// Every sentence here describes what the code does. Change the code and this text together
+// (lib/events.ts, lib/ratelimit.ts, migration 0004, bot/format.ts CONSENT).
 const SECTIONS: { title: string; items: string[] }[] = [
   {
     title: "Saytda",
     items: [
-      "Qaysi so'zlar qidirilgani va qaysi do'kon sahifasi ochilgani sanaladi. Bunda ismingiz, IP manzilingiz yoki qurilmangiz yozilmaydi, shuning uchun kim qidirganini hech kim bila olmaydi.",
+      "Nima qidirilgani, qaysi do'kon va aksiya ochilgani, xarita ochilgani va aloqa tugmasi bosilgani sanaladi. Bu yozuvlarda ism, IP manzil yoki qurilma ma'lumoti yo'q, shuning uchun ularni kim qilganini biz bilmaymiz.",
+      "Ko'p so'rov yuborib saytni ishdan chiqarishning oldini olish uchun manzilingizning shifrlangan belgisi 1 daqiqaga saqlanadi va o'zi o'chadi.",
       "Tanlagan temangiz (yorug' yoki qorong'i) va parkovkada belgilagan joyingiz faqat o'z qurilmangizda saqlanadi.",
       "Reklama va kuzatuv cookie'lari yo'q.",
     ],
@@ -19,21 +22,25 @@ const SECTIONS: { title: string; items: string[] }[] = [
   {
     title: "Telegram botda",
     items: [
-      "Yozgan qidiruv so'zlaringiz ham xuddi saytdagidek, sizga bog'lanmagan holda sanaladi.",
-      "Kupon olsangiz, bizda shifrlangan belgi va kupon kodi saqlanadi. Belgi Telegram ID'ingizdan maxfiy kalit bilan hosil qilinadi: u bir kishiga bitta kod berish uchun kerak. ID'ning o'zi, ismingiz va telefon raqamingiz saqlanmaydi.",
-      "Belgi faqat siz “Roziman” tugmasini bosganingizdan keyin saqlanadi.",
+      "Yozgan qidiruv so'zlaringiz ham saytdagidek, sizga bog'lanmagan holda sanaladi.",
+      "Kupon olsangiz, shifrlangan belgi, kupon kodi, u qachon berilgani va ishlatilgani saqlanadi. Belgi Telegram ID'ingizdan maxfiy kalit bilan hosil qilinadi va bir kishiga bitta kod berish uchun kerak. ID'ning o'zi, ismingiz va telefon raqamingiz saqlanmaydi.",
+      "Bular faqat siz “Roziman” tugmasini bosganingizdan keyin saqlanadi.",
     ],
   },
   {
-    title: "Qancha saqlanadi",
+    title: "Qancha saqlanadi va qanday o'chiriladi",
     items: [
-      "Kupon belgisi va kodi 12 oydan keyin o'chiriladi.",
-      "Uni istalgan payt botga /ochirish buyrug'ini yuborib o'chirasiz. Ishlatilgan kupon yozuvi kupon muddati tugaguncha qoladi, chunki bitta kuponni ikki marta olib bo'lmaydi.",
+      "Kuponga oid hamma yozuv ko'pi bilan 12 oyda o'chiriladi. Buni har kecha avtomatik vazifa bajaradi.",
+      "Oldinroq o'chirish uchun botga /ochirish buyrug'ini yuboring: rozilik va ishlatilmagan kodlar darrov o'chadi. Ishlatilgan kod yozuvi kupon muddati tugaganidan keyingi kecha o'chadi, chunki bitta kuponni ikki marta olib bo'lmaydi.",
     ],
   },
   {
     title: "Kim ko'radi",
-    items: ["Savdo markazi xodimlari faqat umumiy sonlarni ko'radi: nechta qidiruv, nechta kod berilgan va ishlatilgan. Ma'lumot sotilmaydi va reklama uchun berilmaydi.", "Ma'lumotlar bazasi Supabase'da, sayt Vercel'da joylashgan."],
+    items: [
+      "Savdo markazi xodimlari umumiy hisobotni ko'radi: qaysi so'zlar qidirilgan, nechta do'kon ochilgan, nechta kod berilgan va ishlatilgan. Bu so'zlar kimniki ekani hech qayerda yozilmagan.",
+      "Kassir siz ko'rsatgan kodning chegirmasini va u avval ishlatilgan-ishlatilmaganini ko'radi.",
+      "Ma'lumot sotilmaydi va reklama uchun berilmaydi. U Supabase (baza), Vercel (sayt) va Upstash (so'rovlar hisobi) serverlarida turadi. Bu xizmatlar texnik jurnalida IP manzilni qisqa muddat saqlashi mumkin.",
+    ],
   },
 ];
 

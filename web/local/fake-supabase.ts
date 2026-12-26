@@ -31,7 +31,8 @@ function where(params: URLSearchParams, args: unknown[]) {
     else if (op === "in") {
       const list = value.slice(1, -1).split(",").map((v) => v.replace(/^"|"$/g, ""));
       parts.push(list[0] === "" ? "false" : `${ident(key)}::text in (${list.map((v) => `$${args.push(v)}`).join(",")})`);
-    } else if (OPS[op]) parts.push(`${ident(key)} ${OPS[op]} $${args.push(op === "ilike" ? value.replaceAll("*", "%") : value)}`);
+    } else if (op === "ov") parts.push(`${ident(key)} && $${args.push(value)}::text[]`);
+    else if (OPS[op]) parts.push(`${ident(key)} ${OPS[op]} $${args.push(op === "ilike" ? value.replaceAll("*", "%") : value)}`);
     else throw new Error(`filter ${op} is not supported by the local stand-in`);
   }
   return parts.length ? ` where ${parts.join(" and ")}` : "";
@@ -113,7 +114,7 @@ export async function startFakeSupabase(port: number): Promise<{ close: () => vo
   let db = first.db;
   const users = first.users;
   const snapshot = await db.dumpDataDir("none");
-  const files = new Map<string, { type: string; body: Buffer }>();
+  const files = new Map<string, { type: string; body: Buffer; created: string }>();
   const byToken = (t?: string) => {
     const [h, p, s] = (t ?? "").split(".");
     if (!s || createHmac("sha256", LOCAL.secret).update(`${h}.${p}`).digest("base64url") !== s) return undefined;
@@ -146,11 +147,16 @@ export async function startFakeSupabase(port: number): Promise<{ close: () => vo
       if (url.pathname.startsWith("/storage/v1/object/")) {
         if (!secret) return send(403, { message: "new row violates row-level security policy" });
         const path = url.pathname.slice("/storage/v1/object/".length);
+        if (path.startsWith("list/")) {
+          const at = `${path.slice(5)}/${JSON.parse(raw.toString()).prefix}/`;
+          const names = new Map([...files].filter(([k]) => k.startsWith(at)).map(([k, f]) => [k.slice(at.length).split("/")[0], { file: !k.slice(at.length).includes("/"), created: f.created }]));
+          return send(200, [...names].map(([name, f]) => ({ name, id: f.file ? name : null, created_at: f.file ? f.created : null })));
+        }
         if (req.method === "DELETE") {
           for (const p of (JSON.parse(raw.toString()).prefixes ?? []) as string[]) files.delete(`${path}/${p}`);
           return send(200, []);
         }
-        files.set(path, { type: String(req.headers["content-type"]), body: raw });
+        files.set(path, { type: String(req.headers["content-type"]), body: raw, created: new Date().toISOString() });
         return send(200, { Id: randomUUID(), Key: path });
       }
       const body = raw.length ? JSON.parse(raw.toString()) : undefined;
