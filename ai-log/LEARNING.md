@@ -14,6 +14,14 @@
 - **Holat:** needs review | understood
 -->
 
+## 2026-12-26 — Rollback: kod qaytadi, baza qaytmaydi
+- **Faza / stage:** 5 (Ship)
+- **Qaror / vaziyat:** Vercel'da oldingi versiyaga bitta tugma bilan qaytish mumkin, lekin bazadagi o'zgarish joyida qoladi. Shuning uchun 0002–0004 migratsiyalari faqat qo'shadi: ustun ham, jadval ham o'chirmaydi va nomini almashtirmaydi.
+- **Nega:** Eski kod yangi baza bilan ishlay olsa, xato chiqqanda bemalol orqaga qaytasiz. Ustun o'chirilgan bo'lsa, eski kod ham yiqiladi.
+- **Muqobil:** "down" migratsiya yozish: bazani ham qaytaradi, lekin yangi yozilgan ma'lumot yo'qolishi mumkin.
+- **Tekshiruv savoli:** Ustun nomini almashtirish kerak bo'lsa, buni rollback'ni buzmasdan qanday bosqichlarga bo'lasiz?
+- **Holat:** needs review
+
 ## 2026-12-26 — Cron job: hech kim bosmasa ham ishlaydigan vazifa
 - **Faza / stage:** 4 (Stage 9, ikkinchi review)
 - **Qaror / vaziyat:** Maxfiylik sahifasi "12 oyda o'chadi" deb va'da bergan, lekin o'chirish faqat kimdir yangi kupon so'raganda ishlar edi. Endi Vercel har kecha `/api/cron/daily` ni chaqiradi. Manzil ochiq internetda turgani uchun u `CRON_SECRET` ni tekshiradi, sirsiz so'rov 401 oladi.

@@ -17,6 +17,16 @@ Source: <who asked>, <date> (<their words or the reason>)
 Then: git tag -a vX.Y.Z -m "Short description" && git push --tags
 -->
 
+## 2026-12-26 — First complete release (1.0.0)
+Source: developer, 2026-12-26 ("Ishladi, 1.0.0 ga"), after signing in to the live admin panel and using a live coupon from the bot to the cash desk.
+
+### Added
+- A guide to deploy the project from scratch, a checklist for after each deploy, and steps to roll back (docs/DEPLOY.md).
+- A browser test of the shopper's main path: search in Cyrillic, open the store, see it on the map.
+
+### Changed
+- README shows the site as it is now: new screenshots of the home page, store page, dark map, parking, directions and coupons.
+
 ## 2026-12-26 — Admin panel, tenants, coupons and Wi-Fi monitor (0.10.0)
 Source: developer, 2026-12-26 ("hammasi plan bo'yicha davom ettiramiz"); stages 8, 9 and 10 of docs/STAGES.md. Needs the one-time setup in docs/DEPLOY.md, "Admin panel".
 

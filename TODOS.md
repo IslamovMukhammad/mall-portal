@@ -1,21 +1,19 @@
 ## Now
-Phase 4. Stages 8–10 are built and tested as 0.10.0 (admin, tenants, coupons, sales, Wi-Fi simulation); pushed to GitHub on 2026-12-26, Vercel deploys it. Deadline: 2026-12-27.
-Setup is done: SQL, superadmin, sign-up closed, CRON_SECRET, bot commands (checked read-only). Next: hand test of login and one coupon, then Phase 5 Ship (1.0.0), then PORTFOLIO.md.
+Phase 6 (Reflect). 1.0.0 is tagged: every planned stage is built, the live setup is done, and the developer tested login and a coupon by hand.
+Next: PORTFOLIO.md in the developer's own words, then ai-log/PROGRESS.md and submission. Deadline: 2026-12-27.
 
 ## Open
-- [ ] Test the dev bot locally (npm --prefix web run bot:dev) by hand
-- [ ] Developer: take one coupon in the live bot and close it in the live admin panel
-- [ ] Log in to the live admin panel as superadmin after the setup
-- [ ] Ship 1.0.0: check the live site after the push (docs/DEPLOY.md, "Har deploydan keyin"), tag v1.0.0
+- [ ] Push v1.0.0 and check the live site (docs/DEPLOY.md, "Har deploydan keyin")
 - [ ] Vercel calls Cron Jobs legacy: look at Schedules before it is retired
 - [ ] Reflect: PORTFOLIO.md in the developer's words, ai-log/PROGRESS.md
 
 ## Phases
-- [ ] 4. Build: stage by stage, VERSION + CHANGELOG + git tag per stage
-- [ ] 5. Ship: live URL, docs/DEPLOY.md with rollback steps
 - [ ] 6. Reflect: PORTFOLIO.md, ai-log/PROGRESS.md
 
 ## Done
+- [x] Phase 5. Ship: live URL, docs/DEPLOY.md with rollback steps, README (1.0.0)
+- [x] Phase 4. Build: ten stages, each with tests and a changelog entry (1.0.0)
+- [x] Developer: live admin login and one coupon from the bot to the cash desk, by hand; replaces the dev-bot check (1.0.0)
 - [x] Developer: one-time setup of the live admin panel and bot (0.10.0)
 - [x] Pushed v0.10.0; live /api/health shows 0.10.0 (0.10.0)
 - [x] Deploy guide from scratch, rollback steps, public smoke test (0.10.0)
