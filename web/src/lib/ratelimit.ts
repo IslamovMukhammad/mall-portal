@@ -1,4 +1,5 @@
 import "server-only";
+import { createHmac } from "node:crypto";
 
 /**
  * Fixed-window rate limit. Uses Upstash Redis when it is configured (shared by
@@ -48,7 +49,9 @@ function memoryLimit(key: string, limit: number, windowSec: number): Result {
 }
 
 async function redisLimit(url: string, token: string, key: string, limit: number, windowSec: number): Promise<Result | null> {
-  const bucket = `rl:${key}:${Math.floor(Date.now() / (windowSec * 1000))}`;
+  // Keys hold IP addresses, emails and chat ids. Redis gets only a keyed hash of them.
+  const hidden = createHmac("sha256", token).update(key).digest("base64url");
+  const bucket = `rl:${hidden}:${Math.floor(Date.now() / (windowSec * 1000))}`;
   try {
     const res = await fetch(`${url}/pipeline`, {
       method: "POST",

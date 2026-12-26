@@ -21,6 +21,9 @@ async function call<T>(fn: string, args: Record<string, string>): Promise<T> {
 /** Real dependencies for the bot: fresh database reads, event writes, rate limit. */
 export function realDeps(): BotDeps {
   const db = publicClient();
+  // Its own secret, not the bot token: after a token is revoked everyone would look like a new
+  // person, take each coupon again, and /ochirish would no longer find their data.
+  const secret = process.env.COUPON_HOLDER_SECRET;
   return {
     loadCatalog: () => loadCatalog(db),
     loadPromotions: (stores) => loadPromotions(db, stores, new Date()),
@@ -35,9 +38,13 @@ export function realDeps(): BotDeps {
     allow: async (key) => (await rateLimit(key, 20, 60)).ok,
     // The chat id never reaches the database; even the rate-limit key only holds a hash of it.
     hashChatId: (id) => createHash("sha256").update(String(id)).digest("hex").slice(0, 16),
-    // A plain hash of an id could be reversed by trying every id, so the hash is keyed with the bot's secret.
-    holderOf: (id) => createHmac("sha256", process.env.TELEGRAM_BOT_TOKEN ?? "").update(`coupon:${id}`).digest("hex"),
-    loadCoupons: () => loadCoupons(db),
+    // A plain hash of an id could be reversed by trying every id, so the hash is keyed.
+    holderOf: (id) => (secret ? createHmac("sha256", secret).update(`coupon:${id}`).digest("hex") : ""),
+    loadCoupons: async () => {
+      if (secret) return loadCoupons(db);
+      console.error("COUPON_HOLDER_SECRET is not configured: the bot offers no coupons");
+      return [];
+    },
     issueCoupon: (id, holder) => call<IssueResult>("issue_coupon", { p_coupon: id, p_holder: holder }),
     giveConsent: async (holder) => {
       const { error } = (await serviceClient()?.from("bot_consents").upsert({ holder }, { onConflict: "holder", ignoreDuplicates: true })) ?? { error: { message: "SUPABASE_SECRET_KEY is not configured" } };

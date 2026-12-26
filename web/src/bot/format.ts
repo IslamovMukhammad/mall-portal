@@ -85,10 +85,10 @@ export function couponsText(coupons: (PublicCoupon & { storeName: string })[]): 
   return ["<b>Kuponlar</b>", "Kod olish uchun kuponni tanlang. Bir kishiga bitta kod beriladi.", ...items].join("\n\n");
 }
 
-/** Shown once, before the first coupon: what is kept and for how long. */
+/** Shown once, before the first coupon: what is kept and for how long. Must match /privacy. */
 export const CONSENT = [
-  "Kupon berish uchun bitta narsani saqlaymiz: <b>shifrlangan belgi</b>. U bir kishiga bitta kod berish uchun kerak.",
-  "Ismingiz, raqamingiz va Telegram ID'ingiz saqlanmaydi. Belgi 12 oydan keyin o'chadi, /ochirish buyrug'i bilan istalgan payt o'chira olasiz.",
+  "Kupon berish uchun quyidagilarni saqlaymiz: <b>shifrlangan belgi</b> (bir kishiga bitta kod berish uchun), kupon kodi, u qachon berilgani va ishlatilgani.",
+  "Ismingiz, raqamingiz va Telegram ID'ingiz saqlanmaydi. Hammasi ko'pi bilan 12 oyda o'chadi. Oldinroq o'chirish uchun /ochirish yuboring (ishlatilgan kupon yozuvi kupon tugagach o'chadi).",
   "Rozimisiz?",
 ].join("\n\n");
 

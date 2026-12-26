@@ -38,8 +38,9 @@ export async function signIn(_prev: LoginState, form: FormData): Promise<LoginSt
   // Strict per email *and* address; the wide cap per email only slows down many addresses at once.
   // A strict cap on the email alone would let anyone lock an admin out by typing wrong passwords.
   const byPair = await rateLimit(`login:pair:${parsed.data.email}:${ip}`, 10, 15 * 60);
+  if (!byPair.ok) return { email, error: TOO_MANY }; // stop here, so one address cannot use up the wide cap
   const byEmail = await rateLimit(`login:email:${parsed.data.email}`, 60, 15 * 60);
-  if (!byPair.ok || !byEmail.ok) return { email, error: TOO_MANY };
+  if (!byEmail.ok) return { email, error: TOO_MANY };
 
   const supabase = await authClient();
   const { data, error } = await supabase.auth.signInWithPassword(parsed.data);
