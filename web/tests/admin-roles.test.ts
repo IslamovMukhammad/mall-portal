@@ -63,7 +63,7 @@ describe("visibleStoreIds and navFor", () => {
   });
 
   it("builds each menu from the same rules", () => {
-    expect(navFor(analyst).map((i) => i.href)).toEqual(["/admin", "/admin/sales", "/admin/analytics"]);
+    expect(navFor(analyst).map((i) => i.href)).toEqual(["/admin", "/admin/sales", "/admin/wifi", "/admin/analytics"]);
     expect(navFor(tenant).map((i) => i.label)).toContain("Mening do'konim");
     expect(navFor(superadmin).map((i) => i.href)).toContain("/admin/audit");
     expect(navFor(content).map((i) => i.href)).not.toContain("/admin/audit");

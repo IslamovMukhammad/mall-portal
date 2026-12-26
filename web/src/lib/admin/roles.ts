@@ -34,6 +34,7 @@ export type Action =
   | "tenants:edit"
   | "sales:view"
   | "sales:edit"
+  | "wifi:view"
   | "audit:view"
   | "admins:manage";
 
@@ -42,7 +43,7 @@ const ALLOWED: Record<Role, ReadonlySet<Action>> = {
     "dashboard:view", "stores:list", "store:create", "store:edit", "store:delete",
     "promos:list", "promo:create", "promo:edit", "promo:delete",
     "coupons:list", "coupon:edit", "coupon:redeem", "tenants:view", "tenants:edit", "sales:view", "sales:edit",
-    "analytics:view", "analytics:export", "audit:view", "admins:manage",
+    "wifi:view", "analytics:view", "analytics:export", "audit:view", "admins:manage",
   ]),
   // No store:delete: deleting a store also erases its contract and sales history. Staff mark it "vacant".
   content: new Set<Action>([
@@ -54,7 +55,7 @@ const ALLOWED: Record<Role, ReadonlySet<Action>> = {
   // A tenant works only on its own store (checked against `target.storeId` below).
   tenant: new Set<Action>(["dashboard:view", "stores:list", "store:edit", "promos:list", "promo:create", "promo:edit", "promo:delete", "coupons:list", "coupon:edit", "coupon:redeem"]),
   // Contracts are the superadmin's business; sales figures are also the analyst's (OPEN_QUESTIONS #18).
-  analyst: new Set<Action>(["dashboard:view", "analytics:view", "analytics:export", "sales:view"]),
+  analyst: new Set<Action>(["dashboard:view", "analytics:view", "analytics:export", "sales:view", "wifi:view"]),
 };
 
 const STORE_SCOPED: ReadonlySet<Action> = new Set<Action>(["store:edit", "promo:create", "promo:edit", "promo:delete", "coupon:edit"]);
@@ -88,6 +89,7 @@ export function navFor(admin: Admin): NavItem[] {
     ["coupons:list", { href: "/admin/coupons", label: "Kuponlar" }],
     ["tenants:view", { href: "/admin/tenants", label: "Ijarachilar" }],
     ["sales:view", { href: "/admin/sales", label: "Savdo" }],
+    ["wifi:view", { href: "/admin/wifi", label: "Wi-Fi" }],
     ["analytics:view", { href: "/admin/analytics", label: "Analitika" }],
     ["audit:view", { href: "/admin/audit", label: "O'zgarishlar jurnali" }],
   ];

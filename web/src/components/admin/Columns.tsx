@@ -7,7 +7,7 @@ import { useState } from "react";
  * phone taps differ ten times in size and would flatten each other on one scale.
  * Hover, touch or the arrow keys read out a column; the page also has the numbers as a table.
  */
-export function Columns({ title, data, unit }: { title: string; data: { key: string; label: string; tick?: string; value: number }[]; unit: string }) {
+export function Columns({ title, data, unit, summary = "total" }: { title: string; data: { key: string; label: string; tick?: string; value: number }[]; unit: string; /** "peak" for levels, such as people online, which do not add up */ summary?: "total" | "peak" }) {
   const [at, setAt] = useState<number | null>(null);
   const max = Math.max(1, ...data.map((d) => d.value));
   const step = niceStep(max);
@@ -16,13 +16,15 @@ export function Columns({ title, data, unit }: { title: string; data: { key: str
   const gap = Math.min(6, slot * 0.25);
   const total = data.reduce((n, d) => n + d.value, 0);
   const shown = at === null ? null : data[at];
+  const highest = total === 0 ? 0 : max;
+  const caption = summary === "peak" ? `Eng ko'pi ${highest} ${unit}` : `Jami ${total} ${unit}`;
 
   return (
     <figure className="min-w-0">
       <figcaption className="flex flex-wrap items-baseline justify-between gap-x-4">
         <span className="font-semibold">{title}</span>
         <span className="tabular-nums text-muted" aria-live="polite">
-          {shown ? `${shown.label}: ${shown.value} ${unit}` : `Jami ${total} ${unit}`}
+          {shown ? `${shown.label}: ${shown.value} ${unit}` : caption}
         </span>
       </figcaption>
       <div className="mt-3 grid grid-cols-[2.5rem_minmax(0,1fr)] gap-x-2">
@@ -38,7 +40,7 @@ export function Columns({ title, data, unit }: { title: string; data: { key: str
           preserveAspectRatio="none"
           className="h-40 w-full touch-pan-y rounded outline-none focus-visible:ring-2 focus-visible:ring-floor-1"
           role="img"
-          aria-label={`${title}: jami ${total} ${unit}, eng ko'pi ${max === 1 && total === 0 ? 0 : max}`}
+          aria-label={summary === "peak" ? `${title}: eng ko'pi ${highest} ${unit}` : `${title}: jami ${total} ${unit}, eng ko'pi ${highest}`}
           tabIndex={0}
           onKeyDown={(e) => {
             const d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
