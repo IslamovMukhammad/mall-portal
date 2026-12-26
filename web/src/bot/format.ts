@@ -4,6 +4,7 @@
  * (outside text is data, never markup).
  */
 import type { PromotionWithStore } from "@/lib/catalog-source";
+import { showCode, type PublicCoupon } from "@/lib/coupons";
 import { untilLabel } from "@/lib/promotions";
 import type { CatalogStore, Settings } from "@/lib/types";
 
@@ -14,6 +15,7 @@ export function escapeHtml(s: string): string {
 export const MENU = {
   find: "🔍 Do'kon topish",
   promos: "🏷 Aksiyalar",
+  coupons: "🎟 Kuponlar",
   categories: "🗂 Toifalar",
   map: "🗺 Xarita",
   visit: "📍 Manzil va ish vaqti",
@@ -73,6 +75,45 @@ export function contactText(s: Settings): string {
   return lines.join("\n");
 }
 
+export const NO_COUPONS = "Hozir kupon yo'q. Yangi kuponlar shu yerda chiqadi.";
+export const PRIVATE_ONLY = "Kupon faqat shaxsiy suhbatda beriladi: kodni boshqalar ko'rib qolmasligi uchun. Menga alohida yozing.";
+export const FORGOTTEN = "Rozilik va ishlatilmagan kuponlaringiz o'chirildi. Ishlatilgan kupon yozuvi kupon muddati tugaguncha saqlanadi, chunki bitta kuponni ikki marta olib bo'lmaydi.";
+
+export function couponsText(coupons: (PublicCoupon & { storeName: string })[]): string {
+  if (!coupons.length) return NO_COUPONS;
+  const items = coupons.map((c) => `🎟 <b>${escapeHtml(c.title)}</b>\n${escapeHtml(c.storeName)}, ${untilLabel(c)}`);
+  return ["<b>Kuponlar</b>", "Kod olish uchun kuponni tanlang. Bir kishiga bitta kod beriladi.", ...items].join("\n\n");
+}
+
+/** Shown once, before the first coupon: what is kept and for how long. */
+export const CONSENT = [
+  "Kupon berish uchun bitta narsani saqlaymiz: <b>shifrlangan belgi</b>. U bir kishiga bitta kod berish uchun kerak.",
+  "Ismingiz, raqamingiz va Telegram ID'ingiz saqlanmaydi. Belgi 12 oydan keyin o'chadi, /ochirish buyrug'i bilan istalgan payt o'chira olasiz.",
+  "Rozimisiz?",
+].join("\n\n");
+
+export function codeText(c: PublicCoupon & { storeName: string }, code: string, store: CatalogStore | undefined, repeated: boolean): string {
+  const lines = [
+    repeated ? "Bu kupon sizda bor:" : "Kupon sizniki:",
+    "",
+    `<b>−${c.percent}%</b>  ${escapeHtml(c.title)}`,
+    `<code>${showCode(code)}</code>`,
+    "",
+    `${escapeHtml(c.storeName)}${store ? `, ${store.floor.level}-qavat, ${escapeHtml(store.unit_code)}-joy` : ""}`,
+    `Muddati: ${untilLabel(c)}`,
+  ];
+  if (c.conditions) lines.push(escapeHtml(c.conditions));
+  lines.push("", "Kodni kassada ko'rsating. U bir marta ishlaydi.");
+  return lines.join("\n");
+}
+
+export const REFUSAL: Record<string, string> = {
+  used: "Bu kuponni avval ishlatgansiz. Bir kishiga bitta kod beriladi.",
+  sold_out: "Bu kuponning kodlari tugab bo'ldi.",
+  not_running: "Bu kupon hozir berilmayapti.",
+  not_found: "Bu kupon endi yo'q.",
+};
+
 /** Absolute links into the website; Telegram only accepts public https URLs in buttons. */
 export function links(base: string) {
   const b = base.replace(/\/$/, "");
@@ -85,6 +126,7 @@ export function links(base: string) {
     search: (q: string) => `${b}/stores?q=${encodeURIComponent(q)}`,
     promotion: (id: string) => `${b}/promotions/${id}`,
     promotions: () => `${b}/promotions`,
+    privacy: () => `${b}/privacy`,
   };
 }
 

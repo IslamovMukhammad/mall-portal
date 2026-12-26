@@ -30,7 +30,10 @@ const catalog: Catalog = {
 };
 
 // ── harness: a bot whose Telegram API calls are captured, never sent ──
-function setup(opts: { allow?: boolean } = {}) {
+const COUPON = { id: "11111111-1111-4111-8111-111111111111", store_id: "nord-sport", title: "Sport <−15%>", percent: 15, conditions: "Bitta xarid", ends_at: "2026-12-31T19:00:00Z" };
+function setup(opts: { allow?: boolean; chat?: "private" | "group" } = {}) {
+  const consents = new Set<string>();
+  const forgotten: string[] = [];
   const calls: { method: string; payload: Record<string, unknown> }[] = [];
   const events: AppEvent[] = [];
   const deps: BotDeps = {
@@ -44,6 +47,11 @@ function setup(opts: { allow?: boolean } = {}) {
     allow: async () => opts.allow ?? true,
     hashChatId: (id) => `h${id}`,
     siteUrl: "https://example.test",
+    holderOf: (id) => `holder-${id}`,
+    loadCoupons: async () => [COUPON],
+    issueCoupon: async (_id, holder) => (consents.has(holder) ? { status: "ok", code: "AB2CD3EF" } : { status: "no_consent" }),
+    giveConsent: async (holder) => void consents.add(holder),
+    forget: async (holder) => void (consents.delete(holder), forgotten.push(holder)),
   };
   const bot = createBot("123:TEST", deps, {
     id: 1, is_bot: true, first_name: "Mall", username: "mall_test_bot", can_join_groups: false,
@@ -54,7 +62,7 @@ function setup(opts: { allow?: boolean } = {}) {
     return { ok: true, result: method === "sendMessage" ? { message_id: 1, date: 0, chat: { id: 42, type: "private" }, text: "" } : true } as never;
   });
   let updateId = 0;
-  const chat = { id: 42, type: "private" as const, first_name: "T" };
+  const chat = opts.chat === "group" ? { id: -9, type: "group" as const, title: "G" } : { id: 42, type: "private" as const, first_name: "T" };
   const from = { id: 42, is_bot: false, first_name: "T" };
   const send = (text: string) => {
     const entities = text.startsWith("/") ? [{ type: "bot_command" as const, offset: 0, length: text.split(" ")[0].length }] : undefined;
@@ -66,7 +74,7 @@ function setup(opts: { allow?: boolean } = {}) {
       callback_query: { id: String(updateId), from, chat_instance: "x", data, message: { message_id: 1, date: 0, chat, text: "" } },
     } as Update);
   const messages = () => calls.filter((c) => c.method === "sendMessage");
-  return { send, press, calls, events, messages };
+  return { send, press, calls, events, messages, forgotten };
 }
 
 const buttons = (m: { payload: Record<string, unknown> }) =>
@@ -162,5 +170,49 @@ describe("bot safety", () => {
 
   it("escapeHtml handles all three special characters", () => {
     expect(escapeHtml(`a<b>&"c"`)).toBe(`a&lt;b&gt;&amp;"c"`);
+  });
+});
+
+describe("coupons", () => {
+  const texts = (t: ReturnType<typeof setup>) => t.messages().map((m) => String(m.payload.text));
+
+  it("lists coupons, asks for consent once, then gives the code", async () => {
+    const t = setup();
+    await t.send(MENU.coupons);
+    expect(texts(t)[0]).toContain("Sport &lt;−15%&gt;");
+    expect(buttons(t.messages()[0])[0].callback_data).toBe(`coupon:${COUPON.id}`);
+
+    await t.press(`coupon:${COUPON.id}`);
+    expect(texts(t)[1]).toContain("Rozimisiz?");
+    expect(buttons(t.messages()[1]).map((b) => b.callback_data ?? b.url)).toEqual([`agree:${COUPON.id}`, "https://example.test/privacy"]);
+
+    await t.press(`agree:${COUPON.id}`);
+    expect(texts(t)[2]).toContain("<code>AB2C D3EF</code>");
+    expect(texts(t)[2]).toContain("31-dekabrgacha");
+    await t.press(`coupon:${COUPON.id}`);
+    expect(texts(t)[3]).toContain("AB2C D3EF"); // not asked again
+  });
+
+  it("opening the website's link never counts as consent", async () => {
+    const t = setup();
+    await t.send(`/start coupon_${COUPON.id}`);
+    expect(texts(t).at(-1)).toContain("Rozimisiz?");
+    expect(texts(t).join()).not.toContain("AB2C");
+  });
+
+  it("does not show a code in a group", async () => {
+    const t = setup({ chat: "group" });
+    await t.press(`agree:${COUPON.id}`);
+    await t.press(`coupon:${COUPON.id}`);
+    expect(texts(t).join()).not.toContain("AB2C");
+  });
+
+  it("deletes the person's data on request", async () => {
+    const t = setup();
+    await t.press(`agree:${COUPON.id}`);
+    await t.send("/ochirish");
+    expect(t.forgotten).toEqual(["holder-42"]);
+    await t.press(`coupon:${COUPON.id}`);
+    expect(texts(t).at(-1)).toContain("Rozimisiz?");
   });
 });

@@ -1,12 +1,22 @@
 import "server-only";
-import { createHash } from "node:crypto";
-import { loadCatalog, loadPromotions, loadSettings } from "@/lib/catalog-source";
+import { createHash, createHmac } from "node:crypto";
+import { loadCatalog, loadCoupons, loadPromotions, loadSettings } from "@/lib/catalog-source";
+import type { IssueResult } from "@/lib/coupons";
 import { eventSchema, type AppEvent } from "@/lib/events";
 import { rateLimit } from "@/lib/ratelimit";
 import { siteUrl } from "@/lib/site-url";
 import { publicClient } from "@/lib/supabase/public";
 import { serviceClient } from "@/lib/supabase/service";
 import type { BotDeps } from "@/bot/bot";
+
+/** The coupon functions run with the secret key; an error must reach bot.catch, not look like "no coupon". */
+async function call<T>(fn: string, args: Record<string, string>): Promise<T> {
+  const service = serviceClient();
+  if (!service) throw new Error("SUPABASE_SECRET_KEY is not configured");
+  const { data, error } = await service.rpc(fn, args);
+  if (error) throw new Error(`${fn}: ${error.message}`);
+  return data as T;
+}
 
 /** Real dependencies for the bot: fresh database reads, event writes, rate limit. */
 export function realDeps(): BotDeps {
@@ -25,6 +35,15 @@ export function realDeps(): BotDeps {
     allow: async (key) => (await rateLimit(key, 20, 60)).ok,
     // The chat id never reaches the database; even the rate-limit key only holds a hash of it.
     hashChatId: (id) => createHash("sha256").update(String(id)).digest("hex").slice(0, 16),
+    // A plain hash of an id could be reversed by trying every id, so the hash is keyed with the bot's secret.
+    holderOf: (id) => createHmac("sha256", process.env.TELEGRAM_BOT_TOKEN ?? "").update(`coupon:${id}`).digest("hex"),
+    loadCoupons: () => loadCoupons(db),
+    issueCoupon: (id, holder) => call<IssueResult>("issue_coupon", { p_coupon: id, p_holder: holder }),
+    giveConsent: async (holder) => {
+      const { error } = (await serviceClient()?.from("bot_consents").upsert({ holder }, { onConflict: "holder", ignoreDuplicates: true })) ?? { error: { message: "SUPABASE_SECRET_KEY is not configured" } };
+      if (error) throw new Error(`consent: ${error.message}`);
+    },
+    forget: (holder) => call<void>("forget_holder", { p_holder: holder }),
     // Telegram buttons need a public https address. For a local bot, point this at the deployed site.
     siteUrl: process.env.TELEGRAM_LINK_BASE_URL || siteUrl().origin,
   };

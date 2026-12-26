@@ -2,12 +2,19 @@ import { Bot, InlineKeyboard, Keyboard, type Context } from "grammy";
 import type { BotFullInfo } from "grammy/types";
 import type { Catalog, PromotionWithStore } from "@/lib/catalog-source";
 import { filterCatalog } from "@/lib/catalog";
+import type { IssueResult, PublicCoupon } from "@/lib/coupons";
 import type { AppEvent } from "@/lib/events";
 import type { CatalogStore, Settings } from "@/lib/types";
 import {
   ASK_QUERY,
+  CONSENT,
+  FORGOTTEN,
   MENU,
+  PRIVATE_ONLY,
+  REFUSAL,
+  codeText,
   contactText,
+  couponsText,
   links,
   notFoundText,
   promotionsText,
@@ -28,6 +35,12 @@ export type BotDeps = {
   allow: (key: string) => Promise<boolean>;
   hashChatId: (id: number) => string;
   siteUrl: string;
+  /** Turns a Telegram user id into the anonymous mark coupons are tied to. The id itself is never stored. */
+  holderOf: (userId: number) => string;
+  loadCoupons: () => Promise<PublicCoupon[]>;
+  issueCoupon: (couponId: string, holder: string) => Promise<IssueResult>;
+  giveConsent: (holder: string) => Promise<void>;
+  forget: (holder: string) => Promise<void>;
 };
 
 const MAX_BUTTONS = 8;
@@ -40,6 +53,8 @@ export function mainMenu() {
     .row()
     .text(MENU.categories)
     .text(MENU.map)
+    .row()
+    .text(MENU.coupons)
     .row()
     .text(MENU.visit)
     .text(MENU.contact)
@@ -93,7 +108,24 @@ export function createBot(token: string, deps: BotDeps, botInfo?: BotFullInfo) {
     await ctx.reply(resultsHeader(query, results.length), { ...html, reply_markup: keyboard });
   }
 
-  // /start, also with a deep link: t.me/<bot>?start=store_<slug>
+  /** Gives the code, or asks for consent first. Used by the list, the website's link and the consent button. */
+  async function sendCoupon(ctx: Context, id: string) {
+    if (ctx.chat?.type !== "private" || !ctx.from) return void (await ctx.reply(PRIVATE_ONLY));
+    const [coupons, catalog] = await Promise.all([deps.loadCoupons(), deps.loadCatalog()]);
+    const coupon = coupons.find((c) => c.id === id);
+    if (!coupon) return void (await ctx.reply(REFUSAL.not_running));
+    const result = await deps.issueCoupon(id, deps.holderOf(ctx.from.id));
+    if (result.status === "no_consent") {
+      const keyboard = new InlineKeyboard().text("Roziman", `agree:${id}`).url("Maxfiylik siyosati", link.privacy());
+      return void (await ctx.reply(CONSENT, { ...html, reply_markup: keyboard }));
+    }
+    if (!result.code || result.status === "used") return void (await ctx.reply(REFUSAL[result.status] ?? REFUSAL.not_found));
+    const store = catalog.stores.find((s) => s.id === coupon.store_id);
+    const keyboard = store ? new InlineKeyboard().url("Do'kon xaritada", link.storeOnMap(store.slug)) : undefined;
+    await ctx.reply(codeText({ ...coupon, storeName: store?.name ?? "" }, result.code, store, result.status === "already"), { ...html, reply_markup: keyboard });
+  }
+
+  // /start, also with a deep link: t.me/<bot>?start=store_<slug> or ?start=coupon_<id>
   bot.command("start", async (ctx) => {
     const settings = await deps.loadSettings();
     await ctx.reply(welcomeText(settings.mall_name), { ...html, reply_markup: mainMenu() });
@@ -104,6 +136,8 @@ export function createBot(token: string, deps: BotDeps, botInfo?: BotFullInfo) {
       const store = catalog.stores.find((s) => s.slug === slug);
       if (store) await sendStoreCard(ctx, store, catalog.promoStoreIds);
     }
+    const coupon = payload?.match(/^coupon_([0-9a-f-]{36})$/)?.[1];
+    if (coupon) await sendCoupon(ctx, coupon);
   });
 
   bot.command("help", async (ctx) => {
@@ -120,6 +154,34 @@ export function createBot(token: string, deps: BotDeps, botInfo?: BotFullInfo) {
     for (const p of promos.slice(0, MAX_BUTTONS)) keyboard.url(shorten(p.title_uz), link.promotion(p.id)).row();
     keyboard.url("Barcha aksiyalar saytda", link.promotions());
     await ctx.reply(promotionsText(promos), { ...html, reply_markup: keyboard });
+  });
+
+  bot.hears(MENU.coupons, async (ctx) => {
+    const [coupons, { stores }] = await Promise.all([deps.loadCoupons(), deps.loadCatalog()]);
+    const names = new Map(stores.map((s) => [s.id, s.name]));
+    const list = coupons.slice(0, MAX_BUTTONS).map((c) => ({ ...c, storeName: names.get(c.store_id) ?? "" }));
+    const keyboard = new InlineKeyboard();
+    for (const c of list) keyboard.text(shorten(c.title), `coupon:${c.id}`).row();
+    await ctx.reply(couponsText(list), { ...html, reply_markup: keyboard });
+  });
+
+  bot.callbackQuery(/^coupon:([0-9a-f-]{36})$/, async (ctx) => {
+    await ctx.answerCallbackQuery();
+    await sendCoupon(ctx, ctx.match[1]);
+  });
+
+  // Consent is a separate press, never implied by opening a link.
+  bot.callbackQuery(/^agree:([0-9a-f-]{36})$/, async (ctx) => {
+    await ctx.answerCallbackQuery();
+    if (ctx.chat?.type !== "private") return;
+    await deps.giveConsent(deps.holderOf(ctx.from.id));
+    await sendCoupon(ctx, ctx.match[1]);
+  });
+
+  // "Delete my data"
+  bot.command(["ochirish", "delete"], async (ctx) => {
+    if (ctx.from) await deps.forget(deps.holderOf(ctx.from.id));
+    await ctx.reply(FORGOTTEN);
   });
 
   bot.hears(MENU.categories, async (ctx) => {

@@ -1,6 +1,7 @@
 import "server-only";
 import { cacheLife, cacheTag } from "next/cache";
-import { loadCatalog, loadPromotions, loadSettings, type Catalog, type PromotionWithStore } from "@/lib/catalog-source";
+import { loadCatalog, loadCoupons, loadPromotions, loadSettings, type Catalog, type PromotionWithStore } from "@/lib/catalog-source";
+import type { PublicCoupon } from "@/lib/coupons";
 import { publicClient } from "@/lib/supabase/public";
 import type { Settings } from "@/lib/types";
 
@@ -30,4 +31,20 @@ export async function getPromotions(): Promise<PromotionWithStore[]> {
   cacheTag("promotions", "catalog");
   const { stores } = await getCatalog();
   return loadPromotions(publicClient(), stores, new Date());
+}
+
+/**
+ * Running coupons. Until migration 0004 is applied the table does not exist; the public
+ * pages must work anyway, so that case is an empty list (and one line in the log).
+ */
+export async function getCoupons(): Promise<PublicCoupon[]> {
+  "use cache";
+  cacheLife("minutes");
+  cacheTag("coupons", "catalog");
+  try {
+    return await loadCoupons(publicClient());
+  } catch (e) {
+    console.error("coupons are not available:", e instanceof Error ? e.message : e);
+    return [];
+  }
 }

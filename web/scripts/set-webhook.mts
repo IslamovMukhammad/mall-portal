@@ -24,6 +24,7 @@ await bot.api.setWebhook(url, {
 await bot.api.setMyCommands([
   { command: "start", description: "Boshlash va menyu" },
   { command: "help", description: "Yordam" },
+  { command: "ochirish", description: "Ma'lumotlarimni o'chirish" },
 ]);
 const info = await bot.api.getWebhookInfo();
 const me = await bot.api.getMe();

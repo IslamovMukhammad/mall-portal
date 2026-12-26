@@ -1,4 +1,5 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
+import type { PublicCoupon } from "@/lib/coupons";
 import { activePromotions, type Promotion } from "@/lib/promotions";
 import type { CatalogStore, Category, Floor, Settings, Store } from "@/lib/types";
 
@@ -51,4 +52,9 @@ export async function loadPromotions(db: SupabaseClient, stores: CatalogStore[],
 
 export async function loadSettings(db: SupabaseClient): Promise<Settings> {
   return check<Settings>(await db.from("settings").select("*").single());
+}
+
+/** Running coupons (the public key sees no others), the ones ending soonest first. */
+export async function loadCoupons(db: SupabaseClient): Promise<PublicCoupon[]> {
+  return check<PublicCoupon[]>(await db.from("coupons").select("id, store_id, title, percent, conditions, ends_at").order("ends_at"));
 }
