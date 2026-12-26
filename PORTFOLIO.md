@@ -45,8 +45,12 @@ Batafsil: `docs/decisions.md`
 ## 6. AI bilan qanday ishladim
 - Loyiha qanchaga tushdi: 28.8 soat (tanaffuslar bilan), 1.32M chiqish tokeni; narxi obunalar ichida: Claude Max oyiga $100, Google AI Pro (`ai-log/COSTS.md`)
 - Promptlar soni: 70, o'rtacha baho: birinchi kun 4.1 → oxirgi kun 4.1, umumiy 4.2 (`ai-log/PROGRESS.md`)
-- Eng yaxshi promptim va nega:
-- AI xato qilgan joy va men uni qanday topdim:
+
+**Eng yaxshi promptim.** Yakuniy bosqichda o'zim tuzgan 5 qadamli reja va uning oxiridagi "adashgan joylarimni ayt" degan so'rov. "Nahotki hammasi tugagan bo'lsa?" degan savolim ham katta foyda berdi. AI ko'pincha foydalanuvchi fikriga osongina qo'shiladi va ko'zdan qochgan narsani o'zi aytmaydi. Men qarorlarimni tanqidiy tekshirishni ochiq so'radim, shuning uchun u shunchaki ijrochi emas, texnik hamkor bo'lib javob berdi.
+
+**AI xato qilgan joylar va ularni qanday topdim:**
+- **"Hammasi tayyor" degan hisobot.** Bunga ko'r-ko'rona ishonmadim, TZ va topshirish talablari bo'yicha qayta tekshirtirdim. GitHub repo hali yopiqligi va TZ bilan bir nechta farq borligi chiqdi.
+- **Ko'rinishdagi muammolar.** Kod va testlar toza o'tgan edi. Sahifalarni brauzerda o'zim ochib ko'rganimda header elementlari o'ngga tiqilib qolganini, xarita tepasi esa juda zich ekanini payqadim. Skrinshot qilib ko'rsatdim va qayta tuzattirdim.
 
 ## 7. Qiyinchiliklar
 Eng qiyini kod emas, ko'p narsani birinchi marta sozlash bo'ldi. Lekin bir marta xato qilib, sababini tushunib olsangiz, keyingi safar ancha oson bo'ladi va esda qoladi.
@@ -54,4 +58,4 @@ Eng qiyini kod emas, ko'p narsani birinchi marta sozlash bo'ldi. Lekin bir marta
 Masalan, Vercel'da build kutilmaganda yiqildi. Logni o'zim ochib, sababini topdim: sayt manzilini sozlamaga `https://` siz yozib qo'ygan ekanman. Tuzatganimdan keyin deploy o'tdi.
 
 ## 8. Keyingi qadam
-<Qaysi bilim bo'shlig'ini keyingi loyihada to'ldirmoqchisiz.>
+Hozircha eng zaif joyim: backend kodi, SQL migratsiyalar va avtomatik testlarni faqat umumiy mantig'i bo'yicha emas, kodning o'zini bemalol o'qib, mustaqil tahlil qila olish. Keyingi loyihada aynan shuni kuchaytirmoqchiman.
