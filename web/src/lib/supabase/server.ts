@@ -1,6 +1,7 @@
 import "server-only";
 import { createServerClient } from "@supabase/ssr";
 import { cookies } from "next/headers";
+import { SESSION_COOKIE } from "@/lib/supabase/cookies";
 import { assertPublishable } from "@/lib/supabase/public";
 
 /**
@@ -15,6 +16,7 @@ export async function authClient() {
   assertPublishable(key);
   const store = await cookies();
   return createServerClient(url, key, {
+    cookieOptions: SESSION_COOKIE,
     cookies: {
       getAll: () => store.getAll(),
       setAll: (toSet) => {

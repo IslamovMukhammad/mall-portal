@@ -18,7 +18,8 @@ export async function uploadImage(target: { kind: "stores" | "promotions"; store
   const admin = await (kind === "stores"
     ? requireAdmin(storeId ? "store:edit" : "store:create", { storeId })
     : requireAdmin("promo:create", { storeId }));
-  if (!(await rateLimit(`upload:${admin.userId}`, 60, 600)).ok) return { error: "Juda ko'p rasm yuklandi. 10 daqiqadan keyin urinib ko'ring." };
+  const [soon, daily] = await Promise.all([rateLimit(`upload:${admin.userId}`, 40, 600), rateLimit(`upload-day:${admin.userId}`, 200, 86_400)]);
+  if (!soon.ok || !daily.ok) return { error: "Juda ko'p rasm yuklandi. Keyinroq urinib ko'ring." };
 
   const file = form.get("file");
   if (!(file instanceof File) || !file.size) return { error: "Rasm tanlanmadi." };
@@ -33,5 +34,8 @@ export async function uploadImage(target: { kind: "stores" | "promotions"; store
     console.error("image upload failed:", error.message);
     return { error: "Rasm saqlanmadi. Birozdan keyin qayta urinib ko'ring." };
   }
+  // The bucket is public at once, so an upload is logged even if the form is never saved.
+  const { error: logError } = await adminDb(admin).from("audit_log").insert({ user_id: admin.userId, user_email: admin.email, action: "create", entity: "media", entity_id: path, label: path.split("/").pop() });
+  if (logError) console.error("upload not logged:", logError.message);
   return { url: mediaPrefix() + path };
 }

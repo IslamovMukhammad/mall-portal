@@ -14,10 +14,19 @@ export function imageType(b: Uint8Array): { ext: "jpg" | "png" | "webp"; mime: s
   return null;
 }
 
-/** Delete files that nothing shows any more. A failure only leaves an unused file, so it is logged, not shown. */
+/**
+ * Delete files that nothing shows any more: a promotion may have moved to another store and
+ * still use a file from the old store's folder. Call it after the record itself is saved.
+ * A failure only leaves an unused file, so it is logged, not shown.
+ */
 export async function removeMedia(admin: Admin, urls: string[]) {
-  const paths = urls.flatMap((u) => mediaFile(u)?.path ?? []);
+  if (!urls.some((u) => mediaFile(u))) return;
+  const db = adminDb(admin);
+  const [stores, promos] = await Promise.all([db.from("stores").select("logo_url, photos"), db.from("promotions").select("image_url")]);
+  if (stores.error || promos.error) return console.error("media cleanup skipped:", (stores.error ?? promos.error)!.message);
+  const used = new Set([...(stores.data as { logo_url: string | null; photos: string[] }[]).flatMap((s) => [s.logo_url, ...s.photos]), ...(promos.data as { image_url: string | null }[]).map((p) => p.image_url)]);
+  const paths = urls.filter((u) => !used.has(u)).flatMap((u) => mediaFile(u)?.path ?? []);
   if (!paths.length) return;
-  const { error } = await adminDb(admin).storage.from("media").remove(paths);
+  const { error } = await db.storage.from("media").remove(paths);
   if (error) console.error("media cleanup failed:", error.message);
 }
