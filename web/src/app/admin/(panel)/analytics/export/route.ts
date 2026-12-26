@@ -8,8 +8,8 @@ import { sheets, toCsv, type Sheet } from "@/lib/admin/report";
 export async function GET(req: NextRequest) {
   const admin = await requireAdmin("analytics:export");
   const sp = Object.fromEntries(req.nextUrl.searchParams);
-  const { period, source, label, now, before } = await loadReport(admin, sp);
-  const list = sheets(period, label, now, before, source);
+  const { period, source, label, now, before, partial } = await loadReport(admin, sp);
+  const list = sheets(period, label, now, before, partial, source);
   const csv = sp.tur === "csv";
   const name = `infinity-mall-hisobot-${period.kind}-${period.from}${source ? `-${source}` : ""}.${csv ? "csv" : "xlsx"}`;
 

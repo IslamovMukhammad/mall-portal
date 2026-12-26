@@ -25,7 +25,7 @@ function query(p: { davr: PeriodKind; sana: string; manba?: Source }): string {
 
 async function Analytics({ sp }: { sp: SearchParams }) {
   const admin = await requireAdmin("analytics:view");
-  const { period, source, label, now, before } = await loadReport(admin, sp);
+  const { period, source, label, now, before, partial } = await loadReport(admin, sp);
   const here = query({ davr: period.kind, sana: period.from, manba: source });
   const link = (p: Period) => `/admin/analytics?${query({ davr: p.kind, sana: p.from, manba: source })}`;
   const days = fillDays(period, now.by_day);
@@ -54,7 +54,7 @@ async function Analytics({ sp }: { sp: SearchParams }) {
 
       <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-4 print:hidden">
         <Tabs label="Davr" items={(Object.keys(PERIODS) as PeriodKind[]).map((k) => ({ href: `/admin/analytics?${query({ davr: k, sana: period.from, manba: source })}`, label: PERIODS[k], active: k === period.kind }))} />
-        <form className="flex items-center gap-2">
+        <form className="flex flex-wrap items-center gap-2">
           <Link href={link(previous(period))} aria-label="Oldingi davr" className="rounded-xl bg-paper px-4 py-2.5 font-medium ring-1 ring-line hover:ring-ink">
             ←
           </Link>
@@ -77,7 +77,7 @@ async function Analytics({ sp }: { sp: SearchParams }) {
 
       <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4 print:grid-cols-4">
         {kpis(now, before).map((k) => (
-          <KpiTile key={k.key} kpi={k} />
+          <KpiTile key={k.key} kpi={k} partial={partial} />
         ))}
       </ul>
 
@@ -138,13 +138,14 @@ async function Analytics({ sp }: { sp: SearchParams }) {
   );
 }
 
-function KpiTile({ kpi }: { kpi: Kpi }) {
+function KpiTile({ kpi, partial }: { kpi: Kpi; partial: boolean }) {
   const diff = change(kpi.value, kpi.before);
+  const than = partial ? "Oldingi davrning shu paytidan" : "Oldingi davrdan";
   return (
     <li className="rounded-2xl bg-paper p-5 ring-1 ring-line">
       <p className="font-medium">{kpi.label}</p>
       <p className="mt-2 font-display text-4xl font-bold tracking-tight tabular-nums">{kpi.value}</p>
-      <p className="mt-2 text-sm text-muted">{diff === null ? "Oldingi davrda bo'lmagan" : diff === 0 ? "Oldingi davrdagidek" : `Oldingi davrdan ${Math.abs(diff)}% ${diff > 0 ? "ko'p" : "kam"} (${kpi.before})`}</p>
+      <p className="mt-2 text-sm text-muted">{diff === null ? "Oldingi davrda bo'lmagan" : diff === 0 ? "Oldingi davrdagidek" : `${than} ${Math.abs(diff)}% ${diff > 0 ? "ko'p" : "kam"} (${kpi.before})`}</p>
     </li>
   );
 }

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { parsePeriod, periodLabel, periodOf, previous, next, range, daysOf } from "@/lib/admin/period";
+import { comparison, parsePeriod, periodLabel, periodOf, previous, next, range, daysOf } from "@/lib/admin/period";
 import { change, csvCell, fillDays, fillHours, kpis, percent, sheets, toCsv, type Report } from "@/lib/admin/report";
 
 const empty: Report = { totals: {}, by_source: {}, by_day: [], by_hour: [], top_searches: [], zero_searches: [], contacts: {}, stores: [], promotions: [] };
@@ -16,6 +16,13 @@ describe("periods", () => {
     expect(previous(periodOf("oy", "2027-01-05"))).toMatchObject({ from: "2026-12-01", to: "2027-01-01" });
     expect(previous(periodOf("kun", "2027-01-01")).from).toBe("2026-12-31");
     expect(next(periodOf("hafta", "2026-12-28")).from).toBe("2027-01-04");
+  });
+  it("compares a running period with the same part of the one before", () => {
+    const at = Date.parse("2026-12-26T07:00:00Z"); // 25.5 days into December
+    expect(comparison(periodOf("oy", "2026-12-26"), at)).toEqual({ p_from: "2026-10-31T19:00:00.000Z", p_to: "2026-11-26T07:00:00.000Z", partial: true });
+    expect(comparison(periodOf("oy", "2026-11-05"), at)).toEqual({ ...range(periodOf("oy", "2026-10-01")), partial: false });
+    // 30 days into March: February has only 28, so all of it
+    expect(comparison(periodOf("oy", "2027-03-01"), Date.parse("2027-03-30T20:00:00Z")).p_to).toBe("2027-02-28T19:00:00.000Z");
   });
   it("uses Tashkent's today and ignores bad or future dates", () => {
     expect(parsePeriod({ davr: "kun" }, now).from).toBe("2026-12-27");
@@ -49,7 +56,7 @@ describe("exports", () => {
   });
   it("opens in Excel: BOM, semicolons, one block per sheet", () => {
     const p = periodOf("kun", "2026-12-26");
-    const csv = toCsv(sheets(p, periodLabel(p), { ...empty, zero_searches: [{ q: "velosiped", n: 3 }] }, empty, "bot"));
+    const csv = toCsv(sheets(p, periodLabel(p), { ...empty, zero_searches: [{ q: "velosiped", n: 3 }] }, empty, false, "bot"));
     expect(csv.startsWith("\uFEFFUmumiy\r\nKo'rsatkich;Shu davrda;Oldingi davrda\r\nDavr;26.12.2026;")).toBe(true);
     expect(csv).toContain("Manba;Telegram bot;");
     expect(csv).toContain("velosiped;3;topilmadi");

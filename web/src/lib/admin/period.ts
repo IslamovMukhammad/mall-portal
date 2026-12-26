@@ -1,9 +1,6 @@
 import { addDays, dayStart, showDay, toDay } from "@/lib/admin/dates";
 
-/**
- * Report periods, in Tashkent calendar days. Weeks start on Monday. A period is always
- * whole (also the current one), so the comparison with the previous one is explained on the page.
- */
+/** Report periods, in Tashkent calendar days. Weeks start on Monday. */
 export const PERIODS = { kun: "Kun", hafta: "Hafta", oy: "Oy" } as const;
 export type PeriodKind = keyof typeof PERIODS;
 export type Period = { kind: PeriodKind; from: string; to: string }; // days; `to` is the first day after the period
@@ -38,6 +35,18 @@ export function parsePeriod(sp: Record<string, string | string[] | undefined>, n
 
 export function range(p: Period): { p_from: string; p_to: string } {
   return { p_from: dayStart(p.from), p_to: dayStart(p.to) };
+}
+
+/**
+ * What to compare with. A period that is still running is compared with the same part of
+ * the one before: 26 days of December against 26 days of November, not against all of it.
+ */
+export function comparison(p: Period, now: number): { p_from: string; p_to: string; partial: boolean } {
+  const { p_from, p_to } = range(p);
+  const before = range(previous(p));
+  if (now >= Date.parse(p_to)) return { ...before, partial: false };
+  const end = Math.min(Date.parse(before.p_from) + (now - Date.parse(p_from)), Date.parse(before.p_to));
+  return { p_from: before.p_from, p_to: new Date(end).toISOString(), partial: true };
 }
 
 export function daysOf(p: Period): string[] {

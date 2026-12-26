@@ -7,7 +7,7 @@ import { loadReport } from "@/lib/admin/analytics";
 import { requireAdmin } from "@/lib/admin/auth";
 import { adminCatalog, adminPromotions, endsWithin, todayInTashkent } from "@/lib/admin/content";
 import { showDay } from "@/lib/admin/dates";
-import { change, kpis } from "@/lib/admin/report";
+import { kpis } from "@/lib/admin/report";
 import { can, type Admin } from "@/lib/admin/roles";
 import { STORE_STATUS } from "@/lib/admin/validate";
 import { untilLabel } from "@/lib/promotions";
@@ -47,16 +47,13 @@ async function Today({ admin }: { admin: Admin }) {
   return (
     <Card title="Bugun">
       <ul className="grid gap-x-8 gap-y-6 sm:grid-cols-2 xl:grid-cols-4">
-        {kpis(now, before).map((k) => {
-          const diff = change(k.value, k.before);
-          return (
+        {kpis(now, before).map((k) => (
             <li key={k.key}>
               <p className="font-display text-4xl font-bold tracking-tight tabular-nums">{k.value}</p>
               <p className="mt-1 font-medium">{k.label}</p>
-              <p className="text-sm text-muted">{diff === null ? "Kecha bo'lmagan" : `Kecha kun bo'yi: ${k.before}`}</p>
+              <p className="text-sm text-muted">Kecha shu paytgacha: {k.before}</p>
             </li>
-          );
-        })}
+        ))}
       </ul>
       <Link href="/admin/analytics" className="mt-6 inline-block font-medium underline underline-offset-4">
         To&apos;liq hisobot

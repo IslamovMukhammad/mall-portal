@@ -8,8 +8,8 @@ import { AdminNav } from "./AdminNav";
 /** Panel frame: a dark side bar with the menu this role may see, and the page. */
 export default function PanelLayout({ children }: LayoutProps<"/admin">) {
   return (
-    <div className="lg:grid lg:min-h-dvh lg:grid-cols-[260px_minmax(0,1fr)]">
-      <aside className="band-solid flex flex-col gap-6 px-4 py-4 lg:sticky lg:top-0 lg:h-dvh lg:px-5 lg:py-6">
+    <div className="lg:grid lg:min-h-dvh lg:grid-cols-[260px_minmax(0,1fr)] print:block">
+      <aside className="band-solid flex flex-col gap-4 px-4 py-4 print:hidden lg:sticky lg:gap-6 lg:top-0 lg:h-dvh lg:px-5 lg:py-6">
         <div className="flex items-center justify-between gap-3">
           <Link href="/admin" className="font-display text-lg font-bold tracking-tight">
             Infinity Mall

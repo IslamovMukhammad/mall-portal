@@ -54,11 +54,11 @@ export function fillHours(rows: Report["by_hour"]): Report["by_hour"] {
 export type Cell = string | number;
 export type Sheet = { name: string; head: string[]; rows: Cell[][] };
 
-export function sheets(p: Period, label: string, now: Report, before: Report, source?: Source): Sheet[] {
+export function sheets(p: Period, label: string, now: Report, before: Report, partial: boolean, source?: Source): Sheet[] {
   return [
     {
       name: "Umumiy",
-      head: ["Ko'rsatkich", "Shu davrda", "Oldingi davrda"],
+      head: ["Ko'rsatkich", "Shu davrda", partial ? "Oldingi davrning shu qismida" : "Oldingi davrda"],
       rows: [
         ["Davr", label, ""],
         ["Manba", source ? SOURCES[source] : "Sayt va bot", ""],
