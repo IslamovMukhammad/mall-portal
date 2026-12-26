@@ -1,6 +1,6 @@
 ## Now
 Phase 6 (Reflect), 1.0.0 is live. Agreed order for the submission on 2026-12-27: 1 questions to the developer, 2 demo content and small fixes, 3 demo video, 4 PROGRESS and COSTS, 5 PORTFOLIO in the developer's words, 6 final check and push, 7 public repo and the form.
-Done: steps 1 and 2 (1.1.0). Next: push 1.1.0, run 0005.sql, then step 3.
+Done: steps 1 and 2 (1.1.0). 1.1.0 is pushed. Next: the developer runs 0005.sql, then step 3 (video).
 
 ## Open
 - [ ] Before submission, developer: AFTER 1.1.0 is live, run web/supabase/run-once/0005.sql in Supabase (photos, Telegram, longer offers)
@@ -20,6 +20,7 @@ Done: steps 1 and 2 (1.1.0). Next: push 1.1.0, run 0005.sql, then step 3.
 - [ ] 6. Reflect: PORTFOLIO.md, ai-log/PROGRESS.md
 
 ## Done
+- [x] Pushed v1.1.0 (1.1.0)
 - [x] Store photos, lasting demo offers, Telegram contact, design page, tests before every deploy (1.1.0)
 - [x] Pushed v1.0.0 (1.0.0)
 - [x] Phase 5. Ship: live URL, docs/DEPLOY.md with rollback steps, README (1.0.0)
