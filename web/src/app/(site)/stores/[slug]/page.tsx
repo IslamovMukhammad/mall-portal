@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
@@ -100,6 +101,15 @@ async function StoreContent({ slug }: { slug: string }) {
             </section>
           )}
           {store.description_uz && <p className="mt-8 max-w-[65ch]">{store.description_uz}</p>}
+          {store.photos.length > 0 && (
+            <ul className="mt-10 grid gap-4 sm:grid-cols-2" aria-label="Do'kon suratlari">
+              {store.photos.map((src, i) => (
+                <li key={src} className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-mist">
+                  <Image src={src} alt={`${store.name}, ${i + 1}-surat`} fill sizes="(min-width: 640px) 40vw, 100vw" className="object-cover" />
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
 
         <aside className="md:border-l md:border-line md:pl-8">

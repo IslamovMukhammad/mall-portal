@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { FloorPlate } from "@/components/FloorPlate";
 import { Track } from "@/components/Track";
 import { getPromotions } from "@/lib/data";
-import { formatDateUz, untilLabel } from "@/lib/promotions";
+import { formatDateUz, lastDayUz, untilLabel } from "@/lib/promotions";
 
 export async function generateStaticParams() {
   return (await getPromotions()).map((p) => ({ id: p.id }));
@@ -45,11 +46,14 @@ async function PromotionContent({ id }: { id: string }) {
       </Link>
       <h1 className="mt-6 max-w-[24ch] font-display text-3xl font-bold tracking-tight sm:text-5xl">{promo.title_uz}</h1>
       <p className="mt-4 text-lg text-muted">
-        {formatDateUz(promo.starts_at)} — {formatDateUz(promo.ends_at)}
+        {formatDateUz(promo.starts_at)} – {lastDayUz(promo)}
       </p>
 
       <div className="mt-8 grid gap-10 md:grid-cols-[1fr_18rem]">
         <div className="max-w-[65ch]">
+          {promo.image_url && (
+            <Image src={promo.image_url} alt="" width={1200} height={800} sizes="(min-width: 768px) 65ch, 100vw" className="mb-8 h-auto w-full rounded-2xl" />
+          )}
           {promo.description_uz && <p className="text-lg">{promo.description_uz}</p>}
           {promo.conditions_uz && (
             <section aria-labelledby="conditions" className="mt-8">

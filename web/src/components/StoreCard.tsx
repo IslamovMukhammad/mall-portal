@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { CategoryIcon } from "@/components/CategoryIcon";
 import { FloorPlate } from "@/components/FloorPlate";
@@ -39,9 +40,13 @@ export function StoreCard({ store, hasPromo }: { store: CatalogStore; hasPromo: 
         <span
           className={`relative flex aspect-[4/3] items-center justify-center overflow-hidden rounded-xl px-3 text-center sm:aspect-[16/10] sm:px-5 ${TILE[store.floor.level] ?? "bg-mist"}`}
         >
-          <span className={`${wordmarkClass(store.slug)} line-clamp-2 break-words`} aria-hidden>
-            {store.name}
-          </span>
+          {store.logo_url ? (
+            <Image src={store.logo_url} alt="" fill sizes="(min-width: 1280px) 20vw, (min-width: 640px) 33vw, 50vw" className="bg-white object-contain p-4" />
+          ) : (
+            <span className={`${wordmarkClass(store.slug)} line-clamp-2 break-words`} aria-hidden>
+              {store.name}
+            </span>
+          )}
           <CategoryIcon slug={store.category.slug} size={22} className={`absolute bottom-2.5 right-2.5 opacity-80 sm:bottom-3 sm:right-3 ${GLYPH[store.floor.level] ?? ""}`} />
           {hasPromo && (
             <span className="absolute left-2 top-2 rounded-full bg-[#b2304a] px-2 py-0.5 text-xs font-semibold text-white sm:left-3 sm:top-3">Aksiya</span>

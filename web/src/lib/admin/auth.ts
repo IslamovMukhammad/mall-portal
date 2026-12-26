@@ -1,4 +1,5 @@
 import "server-only";
+import { io } from "next/cache";
 import { redirect } from "next/navigation";
 import { can, isRole, type Action, type Admin } from "@/lib/admin/roles";
 import { authClient } from "@/lib/supabase/server";
@@ -13,6 +14,8 @@ import { serviceClient } from "@/lib/supabase/service";
  *    role takes effect at once.
  */
 export async function currentAdmin(): Promise<Admin | null> {
+  // The session check reads the clock, so it must never run while a page is prerendered.
+  await io();
   const supabase = await authClient();
   const { data } = await supabase.auth.getClaims();
   const userId = data?.claims?.sub;
