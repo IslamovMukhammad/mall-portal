@@ -1,10 +1,10 @@
 ## Now
 Phase 4. Stages 8–10 are built and tested as 0.10.0 (admin, tenants, coupons, sales, Wi-Fi simulation); pushed to GitHub on 2026-12-26, Vercel deploys it. Deadline: 2026-12-27.
-Blocked on the developer: one-time setup in docs/DEPLOY.md "Admin panel" (SQL, superadmin, two Vercel secrets). Next: Phase 5 Ship (1.0.0), then PORTFOLIO.md.
+Setup is done: SQL, superadmin, sign-up closed, CRON_SECRET, bot commands (checked read-only). Next: hand test of login and one coupon, then Phase 5 Ship (1.0.0), then PORTFOLIO.md.
 
 ## Open
 - [ ] Test the dev bot locally (npm --prefix web run bot:dev) by hand
-- [ ] Developer: docs/DEPLOY.md "Admin panel" steps 1–6 (SQL file, superadmin, two Vercel secrets, bot commands)
+- [ ] Developer: take one coupon in the live bot and close it in the live admin panel
 - [ ] Log in to the live admin panel as superadmin after the setup
 - [ ] Ship 1.0.0: check the live site after the push (docs/DEPLOY.md, "Har deploydan keyin"), tag v1.0.0
 - [ ] Vercel calls Cron Jobs legacy: look at Schedules before it is retired
@@ -16,6 +16,8 @@ Blocked on the developer: one-time setup in docs/DEPLOY.md "Admin panel" (SQL, s
 - [ ] 6. Reflect: PORTFOLIO.md, ai-log/PROGRESS.md
 
 ## Done
+- [x] Developer: one-time setup of the live admin panel and bot (0.10.0)
+- [x] Pushed v0.10.0; live /api/health shows 0.10.0 (0.10.0)
 - [x] Deploy guide from scratch, rollback steps, public smoke test (0.10.0)
 - [x] Stage 10: Wi-Fi monitor on a deterministic simulation, guest login demo (0.10.0)
 - [x] Stage 9: tenants, tiers, coupons through the bot, cash desk, sales, privacy policy (0.10.0)
