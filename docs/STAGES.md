@@ -6,11 +6,11 @@
 > **Qisqartirish yo'q** (dasturchi qarori, 2026-12-21): hamma bosqich to'liq va professional darajada. 1–2 kun qolganda (25-dek) holatni birga baholaymiz.
 
 ## Boshlashdan oldin — dasturchi o'zi qiladi
-- [ ] Vercel akkaunti (GitHub bilan) — 21-dek ertalab
-- [ ] Supabase akkaunti va bitta loyiha (region: eng yaqin Yevropa) — 21-dek ertalab
-- [ ] Upstash akkaunti va Redis baza — 24-dekgacha
-- [ ] BotFather'da bot yaratish, tokenni `web/.env.local` ga yozish — 24-dekgacha
-- [ ] Node.js 22 LTS o'rnatilgan (`node -v`)
+- [x] Vercel akkaunti (GitHub bilan) — 21-dek ertalab
+- [x] Supabase akkaunti va bitta loyiha (region: eng yaqin Yevropa) — 21-dek ertalab
+- [x] Upstash akkaunti va Redis baza — 24-dekgacha
+- [x] BotFather'da bot yaratish, tokenni `web/.env.local` ga yozish — 24-dekgacha
+- [x] Node.js 22 LTS o'rnatilgan (`node -v`)
 
 AI bu akkauntlarni ochmaydi, parol va tokenlarni ko'rmaydi (AGENTS.md: sirlar faqat `.env` da).
 
@@ -18,82 +18,82 @@ AI bu akkauntlarni ochmaydi, parol va tokenlarni ko'rmaydi (AGENTS.md: sirlar fa
 **Maqsad:** ishlab turgan sayt internetda. Do'konni qidirib, kartochkasini ochish mumkin.
 
 **Vazifalar:**
-- [ ] `web/` da Next.js 16 + TypeScript + Tailwind loyihasi, ESLint, Vitest
-- [ ] Dizayn asoslari: ranglar, shrift, spacing (minimalistik premium), layout, header/footer, mobil menyu
-- [ ] Supabase migratsiyasi: barcha jadvallar, RLS, indekslar
-- [ ] `seed.sql`: Infinity Mall — 3 qavat, 10 toifa, 30 do'kon, 6 aksiya (demo, o'ylab topilgan)
-- [ ] `lib/search.ts`: normallashtirish (oʻ/o'/o‘, kirill→lotin) + unit testlar
-- [ ] `/stores`: qidiruv, toifa va qavat filtrlari, "Aksiya bor" filtri, serverda render
-- [ ] `/stores/[slug]`: rasmlar, tavsif, mahsulot turlari, qavat, ish vaqti, telefon, Telegram, Instagram, "O'xshash do'konlar"
-- [ ] `/api/events` + `lib/events.ts`: `search`, `search_zero`, `store_view`, `contact_click`
-- [ ] `/api/health` → `{ status: "ok", version }`
-- [ ] Vercel'ga deploy, env o'zgaruvchilar, jonli URL
+- [x] `web/` da Next.js 16 + TypeScript + Tailwind loyihasi, ESLint, Vitest
+- [x] Dizayn asoslari: ranglar, shrift, spacing (minimalistik premium), layout, header/footer, mobil menyu
+- [x] Supabase migratsiyasi: barcha jadvallar, RLS, indekslar
+- [x] `seed.sql`: Infinity Mall — 3 qavat, 10 toifa, 30 do'kon, 6 aksiya (demo, o'ylab topilgan)
+- [x] `lib/search.ts`: normallashtirish (oʻ/o'/o‘, kirill→lotin) + unit testlar
+- [x] `/stores`: qidiruv, toifa va qavat filtrlari, "Aksiya bor" filtri, serverda render
+- [x] `/stores/[slug]`: rasmlar, tavsif, mahsulot turlari, qavat, ish vaqti, telefon, Telegram, Instagram, "O'xshash do'konlar"
+- [x] `/api/events` + `lib/events.ts`: `search`, `search_zero`, `store_view`, `contact_click`
+- [x] `/api/health` → `{ status: "ok", version }`
+- [x] Vercel'ga deploy, env o'zgaruvchilar, jonli URL
 
 **Definition of Done:**
-- [ ] Jonli URL da "nord" yoki "poyabzal" qidiruvi to'g'ri do'konlarni chiqaradi, kirillcha "норд" ham ishlaydi
-- [ ] Kartochka 360 px telefonda to'g'ri ko'rinadi
-- [ ] `events` jadvalida qidiruv va ko'rish hodisalari paydo bo'ladi
-- [ ] Testlar: search normallashtirish, events validatsiyasi — `npm test` yashil
-- [ ] VERSION = 0.1.0, CHANGELOG, `git tag -a v0.1.0`
+- [x] Jonli URL da "nord" yoki "poyabzal" qidiruvi to'g'ri do'konlarni chiqaradi, kirillcha "норд" ham ishlaydi
+- [x] Kartochka 360 px telefonda to'g'ri ko'rinadi
+- [x] `events` jadvalida qidiruv va ko'rish hodisalari paydo bo'ladi
+- [x] Testlar: search normallashtirish, events validatsiyasi — `npm test` yashil
+- [x] VERSION = 0.1.0, CHANGELOG, `git tag -a v0.1.0`
 
 ## Stage 2 — Interaktiv qavat xaritasi · 0.2.0 · ✅ 21-dek
 **Maqsad:** do'konni bossa, xarita kerakli qavatda ochilib, do'konni yoritadi.
 
 **Vazifalar:**
-- [ ] 3 ta qavat SVG sxemasi (Figma/Inkscape), har do'kon zonasi `id = unit_code`; kirish, lift, eskalator, hojatxona belgilari
-- [ ] `FloorMap` komponenti: qavat almashtirgich, zona yoritish, zoom/pan (`react-zoom-pan-pinch`), zonani bossa — do'kon nomi va kartochkaga havola
-- [ ] `/map?store=slug` deep link: kerakli qavat + yoritish + markazlash
-- [ ] Xarita yonida ro'yxat ko'rinishi (accessibility), zonalar klaviatura bilan fokuslanadi
-- [ ] Kartochkadagi "Xaritada ko'rish" ulanadi; `map_open` hodisasi
-- [ ] Test: har bir do'konning `unit_code` i o'z qavati SVG faylida bor ("noto'g'ri do'konni ko'rsatmaslik", TZ)
+- [x] 3 ta qavat SVG sxemasi (Figma/Inkscape o'rniga kodda, `lib/floorplan.ts`), har do'kon zonasi `id = unit_code`; kirish, lift, eskalator, hojatxona belgilari
+- [x] `FloorMap` komponenti: qavat almashtirgich, zona yoritish, zoom/pan (`react-zoom-pan-pinch`), zonani bossa — do'kon nomi va kartochkaga havola
+- [x] `/map?store=slug` deep link: kerakli qavat + yoritish + markazlash
+- [x] Xarita yonida ro'yxat ko'rinishi (accessibility), zonalar klaviatura bilan fokuslanadi
+- [x] Kartochkadagi "Xaritada ko'rish" ulanadi; `map_open` hodisasi
+- [x] Test: har bir do'konning `unit_code` i o'z qavati SVG faylida bor ("noto'g'ri do'konni ko'rsatmaslik", TZ)
 
 **Definition of Done:**
-- [ ] 30 do'konning har biri uchun "Xaritada ko'rish" to'g'ri zonani yoritadi (test + qo'lda 5 ta tekshiruv)
-- [ ] Telefonda pinch-zoom va bosish ishlaydi
-- [ ] VERSION = 0.2.0, CHANGELOG, tag, deploy
+- [x] 30 do'konning har biri uchun "Xaritada ko'rish" to'g'ri zonani yoritadi (test + qo'lda 5 ta tekshiruv) (26-dek: 30 tasi ham brauzerda tekshirildi)
+- [x] Telefonda pinch-zoom va bosish ishlaydi (26-dek: Pixel 7 emulyatsiyasida, haqiqiy telefonda emas)
+- [x] VERSION = 0.2.0, CHANGELOG, tag, deploy
 
 ## Stage 3 — Bosh sahifa va aksiyalar · 0.3.0 · ✅ 21-dek
 **Maqsad:** savdo markazining "vitrinasi" va aksiyalar bo'limi.
 
 **Vazifalar:**
-- [ ] Bosh sahifa: hero (demo surat/video o'rniga rasm), qidiruv maydoni, toifa tugmalari, joriy aksiyalar, ish vaqti, manzil, kontaktlar (`settings`)
-- [ ] `/promotions` va `/promotions/[id]`: faqat faol aksiyalar, do'konga havola, muddat
-- [ ] `promo_view` hodisasi
-- [ ] SEO: metadata, Open Graph, `sitemap.xml`, `robots.txt`
-- [ ] Test: faol aksiya filtri (boshlanmagan / tugagan / faol)
-- [ ] Mobil sayqal: 360 px, Lighthouse mobil tekshiruvi
+- [x] Bosh sahifa: hero (demo surat/video o'rniga rasm), qidiruv maydoni, toifa tugmalari, joriy aksiyalar, ish vaqti, manzil, kontaktlar (`settings`)
+- [x] `/promotions` va `/promotions/[id]`: faqat faol aksiyalar, do'konga havola, muddat
+- [x] `promo_view` hodisasi
+- [x] SEO: metadata, Open Graph, `sitemap.xml`, `robots.txt`
+- [x] Test: faol aksiya filtri (boshlanmagan / tugagan / faol)
+- [x] Mobil sayqal: 360 px, Lighthouse mobil tekshiruvi
 
 **Definition of Done:**
-- [ ] Muddati o'tgan aksiya ko'rinmaydi (test + qo'lda)
-- [ ] Asosiy ma'lumot 2–3 bosishda topiladi (TZ qabul mezoni)
-- [ ] Lighthouse mobil Performance ≥ 80 yoki sababi yozilgan
-- [ ] VERSION = 0.3.0, CHANGELOG, tag, deploy
+- [x] Muddati o'tgan aksiya ko'rinmaydi (test + qo'lda)
+- [x] Asosiy ma'lumot 2–3 bosishda topiladi (TZ qabul mezoni)
+- [x] Lighthouse mobil Performance ≥ 80 yoki sababi yozilgan
+- [x] VERSION = 0.3.0, CHANGELOG, tag, deploy
 
 ## Stage 4 — UI: qorong'i tema va tushunarli xarita · 0.4.0 · ✅ 21-dek
 **Maqsad:** sayt qorong'i temada ham chiroyli; xaritada do'kon turi, qulayliklar va yo'nalish bir qarashda tushuniladi (`docs/brainstorm/03`).
 
 **Vazifalar:**
-- [ ] Rang tokenlari uchun qorong'i qiymatlar, `on-ink` tokeni, xaritadagi `#fff` → token
-- [ ] Tema almashtirgich (Avtomatik / Yorug' / Qorong'i), `localStorage`, ochilishda chaqnashsiz
-- [ ] X1 zonada toifa belgisi · X2 toifa bo'yicha belgilash + qavat tugmalarida son · X3 tanlanmaganlarni xiralashtirish + pin
-- [ ] X4 lift/eskalator/WC/kirish SVG piktogrammalari + afsona · X5 yo'lak va do'kon ranglari · X6 ikki qatorli nomlar · X7 har qavatda yo'nalish
-- [ ] Testlar: kontrast (tokenlar juftligi ≥ 4.5), toifa bo'yicha belgilash mantiqi
+- [x] Rang tokenlari uchun qorong'i qiymatlar, `on-ink` tokeni, xaritadagi `#fff` → token
+- [x] Tema almashtirgich (Avtomatik / Yorug' / Qorong'i), `localStorage`, ochilishda chaqnashsiz
+- [x] X1 zonada toifa belgisi · X2 toifa bo'yicha belgilash + qavat tugmalarida son · X3 tanlanmaganlarni xiralashtirish + pin
+- [x] X4 lift/eskalator/WC/kirish SVG piktogrammalari + afsona · X5 yo'lak va do'kon ranglari · X6 ikki qatorli nomlar · X7 har qavatda yo'nalish
+- [x] Testlar: kontrast (tokenlar juftligi ≥ 4.5), toifa bo'yicha belgilash mantiqi
 
 **Definition of Done:**
-- [ ] Ikkala temada Lighthouse Accessibility 100, Performance ≥ 80
-- [ ] 360 px va desktop'da tekshirildi; VERSION = 0.4.0, CHANGELOG, tag, deploy
+- [x] Ikkala temada Lighthouse Accessibility 100, Performance ≥ 80
+- [x] 360 px va desktop'da tekshirildi; VERSION = 0.4.0, CHANGELOG, tag, deploy
 
 ## Stage 5 — Telegram bot · 0.5.0 · ✅ 21-dek
 **Maqsad:** sayt bilan bitta bazadan ishlaydigan bot (kupon olish Stage 7 da qo'shiladi).
 
 **Vazifalar:**
-- [ ] grammY bot, `/api/telegram` webhook, secret header tekshiruvi
-- [ ] Menyu: Do'kon topish, Toifalar, Aksiyalar, Qavatlar xaritasi, Manzil va ish vaqti, Bog'lanish
-- [ ] Qidiruv natijasi: do'kon kartochkasi + [Xaritada ko'rish] [Saytda ochish]; `/start store_<slug>`
-- [ ] Hodisalar `source = bot`; rate limiting (Upstash); `bot:dev`, `bot:set-webhook` skriptlari; testlar
+- [x] grammY bot, `/api/telegram` webhook, secret header tekshiruvi
+- [x] Menyu: Do'kon topish, Toifalar, Aksiyalar, Qavatlar xaritasi, Manzil va ish vaqti, Bog'lanish
+- [x] Qidiruv natijasi: do'kon kartochkasi + [Xaritada ko'rish] [Saytda ochish]; `/start store_<slug>`
+- [x] Hodisalar `source = bot`; rate limiting (Upstash); `bot:dev`, `bot:set-webhook` skriptlari; testlar
 
 **Definition of Done:**
-- [ ] Botdagi qidiruv saytdagi bilan bir xil; noto'g'ri secret → 401; VERSION = 0.5.0, tag, deploy
+- [x] Botdagi qidiruv saytdagi bilan bir xil; noto'g'ri secret → 401; VERSION = 0.5.0, tag, deploy
 
 ## Stage 6 — Mehmonlar uchun: parkovka, qanday borish, biz haqimizda, ijara · 0.6.0 · ✅ 21-dek
 **Maqsad:** tashrifni uydan rejalashtirish uchun hamma ma'lumot bitta saytda (namuna: tcmall.uz, `docs/research/tcmall-teardown-2026-12-21.md`, reja: `docs/brainstorm/05-tcm-asosida-yangi-bolimlar.md`).
@@ -135,7 +135,7 @@ AI bu akkauntlarni ochmaydi, parol va tokenlarni ko'rmaydi (AGENTS.md: sirlar fa
 
 **Definition of Done:**
 - [x] Rolsiz foydalanuvchi `/admin` ga kira olmaydi, ijarachi faqat o'z do'konini ko'radi (unit va brauzer testlari); eksport fayli ochiladi
-- [ ] Dasturchi haqiqiy bazada SQL'ni ishga tushirib, panelga kirdi
+- [x] Dasturchi haqiqiy bazada SQL'ni ishga tushirib, panelga kirdi
 
 ## Stage 9 — Ijarachilar, kuponlar, savdo · 0.10.0 · ✅ 26-dek
 **Vazifalar:**
@@ -158,10 +158,11 @@ AI bu akkauntlarni ochmaydi, parol va tokenlarni ko'rmaydi (AGENTS.md: sirlar fa
 **Definition of Done:**
 - [x] Simulyatsiya deterministik testlangan; VERSION = 0.10.0
 
-## Ship — yakuniy reliz · 1.0.0 · 26-dek (Faza 5)
+## Ship — yakuniy reliz · 1.0.0 · ✅ 26-dek (Faza 5)
 - [x] `docs/DEPLOY.md`: noldan deploy, env ro'yxati, webhook o'rnatish, **rollback**
 - [x] Playwright smoke: qidiruv → kartochka → xarita (`web/e2e/site.spec.ts`), admin login
-- [ ] README: jonli havola, screenshotlar; `GET /api/health`; VERSION = 1.0.0, tag
+- [x] README: jonli havola, screenshotlar; `GET /api/health`; VERSION = 1.0.0, tag
+- [x] Dasturchi jonli panelga kirdi va bitta kuponni botdan kassagacha sinadi
 
 ## Reflect · 27-dek (Faza 6)
 - [ ] `PORTFOLIO.md` (dasturchi o'z so'zlari bilan), `ai-log/PROGRESS.md`, topshirish
