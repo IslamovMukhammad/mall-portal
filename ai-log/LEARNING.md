@@ -28,7 +28,7 @@
 - **Nega:** Vaqtga bog'liq va'dani foydalanuvchi harakatiga bog'lab bo'lmaydi.
 - **Muqobil:** `pg_cron` — bazaning o'zida ishlaydi, lekin rasmlarni (Storage) o'chira olmaydi va alohida yoqish kerak.
 - **Tekshiruv savoli:** `/api/cron/daily` manzilini hech kimga aytmasak, `CRON_SECRET` nega baribir kerak?
-- **Holat:** needs review
+- **Holat:** understood — 2026-12-26 javob: "manzil botlar, skanerlar yoki loglardan topiladi, sir esa so'rov Vercel'dan kelganini tekshiradi". To'liq to'g'ri; repo ochilgach manzil kodda ham ko'rinadi.
 
 ## 2026-12-26 — Har sirning bitta vazifasi bo'lsin
 - **Faza / stage:** 4 (Stage 9, ikkinchi review)
@@ -76,7 +76,7 @@
 - **Nega:** Bir vaqtda kelgan so'rovlarni faqat baza navbatga qo'ya oladi. Server kodi (ayniqsa Vercel'da, u yerda bir nechta nusxa ishlaydi) buni kafolatlay olmaydi.
 - **Muqobil:** `unique` cheklovi — "bir kishiga bitta" uchun yetadi va biz uni ham ishlatdik, lekin "jami N ta" limitini u ushlamaydi.
 - **Tekshiruv savoli:** Nega `if (count < limit) insert` kodi testda ishlaydi-yu, haqiqiy hayotda xato berishi mumkin?
-- **Holat:** needs review
+- **Holat:** understood — 2026-12-26 javob: "race condition, 2 ta so'rov ham 99<100 ni ko'radi". Muammo to'g'ri; yechimi aytilmadi: baza qatorni `for update` bilan qulflaydi, ikkinchi so'rov kutadi.
 
 ## 2026-12-26 — Trigger va audit log: nega jurnalni ilova emas, baza yozadi
 - **Faza / stage:** 4 (Stage 8)
@@ -92,7 +92,7 @@
 - **Nega:** Brauzerdan kelgan hech narsaga (yashirin tugma, URL, forma maydoni) ishonib bo'lmaydi: server action'ni istalgan odam to'g'ridan-to'g'ri chaqira oladi. Shuning uchun tekshiruv serverda, har safar.
 - **Muqobil:** RLS siyosatlari (tekshiruv bazaning o'zida) — ikkinchi himoya qatlami sifatida yaxshi, keyinroq qo'shish mumkin.
 - **Tekshiruv savoli:** Agar menyuda "O'chirish" tugmasini analitikdan yashirsak, nega bu yetarli emas?
-- **Holat:** needs review
+- **Holat:** understood — 2026-12-26 javob: "tugmani yashirsak faqat UI qismi yo'qoladi, server action orqali so'rov yuborsa baribir ishlaydi". To'liq to'g'ri.
 
 ## 2026-12-21 — `prefers-reduced-motion`: harakatni foydalanuvchi o'chira oladi
 - **Faza / stage:** 4 (0.7.1)
@@ -140,7 +140,7 @@
 - **Nega:** Qaysi kunda to'xtasak ham, qo'limizda ishlab turgan mahsulot bo'ladi. Hamma narsani bir vaqtda boshlasak, oxirgi kuni hech biri ishlamasligi mumkin.
 - **Muqobil:** "Avval hamma backend, keyin hamma frontend" (layer-by-layer). Katta jamoa va uzun muddatda ishlaydi, lekin qisqa muddatda kech natija beradi.
 - **Tekshiruv savoli:** Nega bo'sh saytni oxirgi kuni emas, birinchi build kunida deploy qilamiz?
-- **Holat:** needs review
+- **Holat:** understood — 2026-12-26 javob: "kalitlarni birinchi kundanoq sinab oldik, oxirida qilganimizda xatolar to'planib qolardi". To'g'ri: muhit va kalit xatolari bittadan, kichik holda chiqdi.
 
 ## 2026-12-20 — Research qanday qilinadi: fakt [F], vendor da'vosi [V], fikr [O]
 - **Faza / stage:** 2 (Research)
@@ -156,7 +156,7 @@
 - **Nega:** Infinity Mall o'ylab topilgan, 2GIS/Yandex'da yo'q; vendorlar pullik ("contact sales"). SVG serverda render bo'ladi, bog'liqlik yo'q. MEGA Qozog'iston ham shunday qilgan.
 - **Muqobil:** Mappedin / 2GIS Floors — haqiqiy savdo markazi va marshrut (A→B) kerak bo'lganda yaxshiroq.
 - **Tekshiruv savoli:** Xarita qanday qilib bazadagi do'kon bilan bog'lanadi?
-- **Holat:** needs review
+- **Holat:** understood — 2026-12-26 javob: "unit_code orqali". To'g'ri; qo'shimcha: zona kodda (`floorplan.ts`), do'kon bazada, ikkalasi mosligini test tekshiradi.
 
 ## 2026-12-20 — Nega sayt va bot bitta repoda (Next.js + Supabase + grammY)
 - **Faza / stage:** 2 (Research, tavsiya; yakuniy qaror Faza 3 da)

@@ -11,6 +11,11 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-26 — A deploy builds only if lint and tests pass
+Why: a push to main goes live by itself, and nothing stopped a broken one. The Vercel build command now runs `npm run check` first (lint and 181 tests, about 10 seconds) with an empty environment, so tests can never touch the live database or Redis.
+Rejected: GitHub Actions alone (Vercel does not wait for it); Playwright in the build (needs Chrome and a running stand, stays a manual step before a push).
+Revisit when: more than one person pushes: add a pull-request check.
+
 ## 2026-12-26 — Stages 8, 9 and 10 ship as one release, 0.10.0
 Why: one SQL file serves them, they touch the same roles, menu, dashboard and change log, and the developer runs the setup once. Splitting afterwards would have produced versions that never ran on their own.
 Rejected: 0.8.0 and 0.9.0 tags on commits that do not build by themselves.

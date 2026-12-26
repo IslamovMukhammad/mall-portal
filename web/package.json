@@ -10,6 +10,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "typecheck": "tsc --noEmit",
+    "check": "env -i PATH=\"$PATH\" HOME=\"$HOME\" npm run -s lint && env -i PATH=\"$PATH\" HOME=\"$HOME\" npm run -s test",
     "bot:dev": "tsx --conditions=react-server --env-file=.env.local scripts/bot-dev.mts",
     "bot:set-webhook": "tsx --env-file=.env.production.local scripts/set-webhook.mts",
     "db:run-once": "node scripts/build-run-once.mjs",
