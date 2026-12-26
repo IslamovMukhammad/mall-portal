@@ -27,11 +27,20 @@ Katta savdo markaziga bormoqchi bo'lsangiz, u yerda qanday do'konlar borligini, 
 Batafsil: `docs/decisions.md`
 
 ## 5. Nimani o'rgandim (eng muhim bo'lim)
-> `ai-log/LEARNING.md` dan eng muhim 3–5 tasini tanlang va o'z so'zlaringiz bilan yozing.
+1. **Xavfsizlik va rollar: tugmani yashirish himoya emas**
+   - *Oldin:* analitikdan "O'chirish" tugmasini yashirib qo'ysak, u hech narsani o'chira olmaydi, deb o'ylardim.
+   - *Endi:* tugmani yashirish faqat ko'rinish. Istalgan odam server action'ga to'g'ridan-to'g'ri so'rov yuborishi mumkin. Haqiqiy himoya serverdagi rol tekshiruvi va bazadagi RLS.
+   - *Loyihada:* [`roles.ts`](web/src/lib/admin/roles.ts) va [`auth.ts`](web/src/lib/admin/auth.ts), har so'rovda tekshiriladi.
 
-1. **<Mavzu>** — oldin bilmasdim ... endi tushunaman ... loyihada bu yerda ishlatdim: <fayl/havola>
-2.
-3.
+2. **Race condition: bir vaqtda kelgan so'rovlar**
+   - *Oldin:* "qolgan sonini tekshir, bor bo'lsa kod ber" degan oddiy tekshiruv yetarli, deb hisoblardim.
+   - *Endi:* ikki kishi oxirgi kuponni aynan bir vaqtda bossa, ikkalasi ham limit tugamaganini ko'radi va ortiqcha kupon chiqib ketadi. Buni oddiy `if` emas, bazadagi tranzaksiya va qator qulfi (`FOR UPDATE`) hal qiladi.
+   - *Loyihada:* `issue_coupon()` funksiyasi, [`0004_tenants_coupons_sales.sql`](web/supabase/migrations/0004_tenants_coupons_sales.sql).
+
+3. **Rollback kodni qaytaradi, bazani emas**
+   - *Oldin:* saytni oldingi versiyaga qaytarsak, baza ham birga eski holiga qaytadi, deb o'ylardim.
+   - *Endi:* rollback faqat deploy qilingan kodni qaytaradi, bazadagi yangi jadval va ustunlar joyida qoladi. Shuning uchun migratsiya eski kodni sindirmasligi, ustunlar shoshilib o'chirilmasligi kerak.
+   - *Loyihada:* [`docs/DEPLOY.md`](docs/DEPLOY.md), "Rollback" bo'limi; hamma migratsiya faqat qo'shadi.
 
 ## 6. AI bilan qanday ishladim
 - Loyiha qanchaga tushdi: 28.8 soat (tanaffuslar bilan), 1.32M chiqish tokeni; narxi obunalar ichida: Claude Max oyiga $100, Google AI Pro (`ai-log/COSTS.md`)
