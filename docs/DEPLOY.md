@@ -1,11 +1,27 @@
 # Deploy
 
-> Faza 5 da to'liq yakunlanadi (rollback, noldan deploy). Hozircha: jonli sayt, environment o'zgaruvchilar va Telegram bot.
+> Noldan ishga tushirish, sozlash va orqaga qaytarish (rollback).
 > **Haqiqiy kalitlarni bu faylga yozmang.** Ular faqat `web/.env.local`, `web/.env.production.local` va Vercel'da turadi.
 
 - **Jonli havola:** https://mall-portal-two.vercel.app
 - **Hosting:** Vercel (Root Directory = `web`), baza: Supabase
 - **Tekshiruv:** `GET /api/health` → `{"status":"ok","version":"X.Y.Z"}`
+
+## Noldan deploy (tartib bilan)
+
+1. **Supabase**: yangi loyiha oching. **SQL Editor** da `web/supabase/migrations/0001_init.sql` ni, keyin `web/supabase/seed.sql` ni ishga tushiring.
+2. **Admin panel**: pastdagi "Admin panel" bo'limining 1–3-qadamlari (ro'yxatdan o'tishni yopish, o'z hisobingiz, bitta SQL fayl).
+3. **Upstash** va **Telegram** kalitlarini oling: "Telegram bot" bo'limi.
+4. **Vercel**: **Add New → Project** → GitHub repo → **Root Directory = `web`**. Pastdagi jadvalning "Vercel" ustunidagi hamma o'zgaruvchini kiriting, keyin **Deploy**. O'zgaruvchi keyin o'zgarsa, **Redeploy** kerak: har deploy o'z nusxasini saqlaydi.
+5. **Webhook**: `npm --prefix web run bot:set-webhook`.
+6. **Tekshirish**: pastdagi "Har deploydan keyin" ro'yxati.
+
+## Har deploydan keyin
+- `GET /api/health` 200 qaytaradi va `version` kutilgan raqamga teng.
+- `/stores` da qidiruv ishlaydi, do'kon sahifasidan xarita ochiladi.
+- `/admin` kirish sahifasiga olib boradi; o'z hisobingiz bilan kira olasiz.
+- Bot `/start` ga javob beradi.
+- Push'dan oldin lokal: `npm --prefix web test`, `npm --prefix web run test:e2e`, `npm --prefix web run build`.
 
 ## Environment o'zgaruvchilar
 
@@ -20,6 +36,8 @@
 | `TELEGRAM_LINK_BASE_URL` | Faqat lokal: tugmalardagi havolalar jonli saytga olib boradi | ✅ (to'ldirilgan) | — | — |
 | `UPSTASH_REDIS_REST_URL` | Upstash → Redis bazasi → REST API | ✅ | — | ✅ |
 | `UPSTASH_REDIS_REST_TOKEN` | Upstash → Redis bazasi → REST API (Standard token, read-only emas) | ✅ | — | ✅ |
+| `COUPON_HOLDER_SECRET` | Tasodifiy qator, tayyor yaratilgan. Kupon olgan odamni belgiga aylantiradi. **Keyin o'zgartirmang**: hamma "yangi odam" bo'lib qoladi | ✅ (tayyor) | ✅ (tayyor) | ✅ (`.env.production.local` dagi qiymat) |
+| `CRON_SECRET` | Tasodifiy qator, tayyor yaratilgan. Tunlik tozalash vazifasini himoya qiladi | ✅ (tayyor) | ✅ (tayyor) | ✅ (`.env.production.local` dagi qiymat) |
 
 ## Telegram bot
 
@@ -82,11 +100,11 @@ U prod botga "xabarlarni `https://mall-portal-two.vercel.app/api/telegram` ga yu
 | `bot:dev`: "This bot has a webhook" | `.env.local` ga prod token qo'yilgan. U yerda **dev** token bo'lishi kerak |
 | Tugmalar ishlamaydi | `TELEGRAM_LINK_BASE_URL` / `NEXT_PUBLIC_SITE_URL` `https://` bilan boshlanishi kerak |
 
-## Admin panel (0.8.0)
+## Admin panel (0.10.0)
 
 Admin panel `/admin` da. Kirish email + parol bilan (Supabase Auth). Hisobni faqat superadmin beradi, o'zi ro'yxatdan o'tish yo'q.
 
-Hammasi Supabase panelida, bir marta, taxminan shu tartibda:
+Bir marta qilinadi. 1–3-qadamlar Supabase panelida, 4-qadam Vercel'da:
 
 ### 1. Ochiq ro'yxatdan o'tishni o'chirish
 **Authentication → Sign In / Providers → Allow new users to sign up**: o'chiring, **Save**. Aks holda istalgan odam hisob ochishi mumkin (panelga baribir kira olmaydi, lekin keraksiz hisoblar yig'iladi).
@@ -103,8 +121,21 @@ Hammasi Supabase panelida, bir marta, taxminan shu tartibda:
 
 Fayl 0002 (rollar), 0003 (holat, rasmlar, jurnal, hisobot) va 0004 (ijarachilar, kuponlar, savdo) migratsiyalarini birlashtiradi. U PGlite'da sinalgan (`web/tests/db/`). Migratsiya o'zgarsa: `npm run db:run-once`.
 
-### 4. Kirish
+### 4. Vercel'ga ikkita yangi sir
+`web/.env.production.local` faylini oching, oxirida ikkita tayyor qator bor. Ularni Vercel → **Settings → Environment Variables** ga (Production) qo'shing: `COUPON_HOLDER_SECRET` va `CRON_SECRET`. Keyin **Redeploy**.
+Ularsiz sayt ishlayveradi, lekin bot kupon bermaydi va tunlik tozalash ishlamaydi.
+
+### 5. Kirish
 `/admin/login` da email va parol bilan kiring.
+
+### 6. Botning buyruqlar ro'yxatini yangilash (bir marta)
+```bash
+npm --prefix web run bot:set-webhook
+```
+Bot menyusiga `/ochirish` buyrug'i qo'shiladi.
+
+### Tunlik vazifa
+`web/vercel.json` har kecha 03:00–03:59 orasida (Toshkent; bepul tarifda aniq daqiqa kafolatlanmaydi) `/api/cron/daily` ni chaqiradi: muddati o'tgan kupon yozuvlari va hech qayerda ishlatilmayotgan rasmlar o'chadi. Natija: Vercel → **Settings → Cron Jobs** (yoki Logs). Kunlik so'rov bepul Supabase loyihasi harakatsizlikdan to'xtab qolmasligiga ham yordam beradi.
 
 ### Rollar
 | Rol | Nima qila oladi |
@@ -122,4 +153,20 @@ where u.email = 'IJARACHI@EMAIL' and s.slug = 'nord-sport';
 ```
 
 ## Rollback
-Faza 5 da yoziladi (Vercel → Deployments → oldingi deploy → **Promote to Production**; webhook o'zgarmaydi).
+
+Yangi versiya buzilgan bo'lsa, avval saytni oldingi versiyaga qaytaring, sababini keyin qidiring.
+
+1. Vercel → loyiha → **Production Deployment** kartasi → **Instant Rollback** → **Continue** → **Confirm Rollback**. Bepul (Hobby) tarifda faqat **bitta oldingi** deployga qaytadi.
+2. `GET /api/health` eski versiyani ko'rsatishini tekshiring.
+3. Xatoni kodda tuzating: `git revert <commit>` yoki yangi `fix:` commit, testlar, push.
+4. **Muhim:** rollback'dan keyin yangi push'lar o'zi jonli bo'lmaydi. Production kartasidagi **Manage** tugmasi orqali (yoki `vercel promote <deploy-url>`) tuzatilgan deployni jonli qiling. Shundan keyin avtomatik deploy yana yoqiladi.
+
+Bitta versiyadan ortiq orqaga qaytish kerak bo'lsa: `git revert` bilan yangi commit qiling yoki kerakli tag'dan (`git tag`) yangi branch ochib, uni `main` ga qo'shing.
+
+**Nima qaytmaydi va nimaga e'tibor berish kerak:**
+- **Baza qaytmaydi.** 0002–0004 migratsiyalari ustun yoki jadvalni o'chirmaydi va nomini o'zgartirmaydi, shuning uchun eski kod ham o'qiy oladi. Yangi migratsiyalar ham shu qoidaga amal qilsin.
+- **Environment o'zgaruvchilar** rollback qilingan deployning o'z nusxasida qoladi. Sir almashtirilgan bo'lsa, eski deploy eski sirni ishlatadi.
+- **Tunlik vazifa** o'sha deploydagi `vercel.json` ga qaytadi.
+- **Telegram webhook** o'zgarmaydi: manzil bir xil.
+
+Manba: [Vercel Instant Rollback](https://vercel.com/docs/instant-rollback), [Cron Jobs](https://vercel.com/docs/cron-jobs/manage-cron-jobs) (2026-12-26 da tekshirildi).
