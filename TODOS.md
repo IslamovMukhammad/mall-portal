@@ -1,9 +1,8 @@
 ## Now
-Phase 6 (Reflect). 1.0.0 is tagged: every planned stage is built, the live setup is done, and the developer tested login and a coupon by hand.
+Phase 6 (Reflect). 1.0.0 is tagged and pushed: every planned stage is built, the live setup is done, and the developer tested login and a coupon by hand.
 Next: PORTFOLIO.md in the developer's own words, then ai-log/PROGRESS.md and submission. Deadline: 2026-12-27.
 
 ## Open
-- [ ] Push v1.0.0 and check the live site (docs/DEPLOY.md, "Har deploydan keyin")
 - [ ] Vercel calls Cron Jobs legacy: look at Schedules before it is retired
 - [ ] Reflect: PORTFOLIO.md in the developer's words, ai-log/PROGRESS.md
 
@@ -11,6 +10,7 @@ Next: PORTFOLIO.md in the developer's own words, then ai-log/PROGRESS.md and sub
 - [ ] 6. Reflect: PORTFOLIO.md, ai-log/PROGRESS.md
 
 ## Done
+- [x] Pushed v1.0.0 (1.0.0)
 - [x] Phase 5. Ship: live URL, docs/DEPLOY.md with rollback steps, README (1.0.0)
 - [x] Phase 4. Build: ten stages, each with tests and a changelog entry (1.0.0)
 - [x] Developer: live admin login and one coupon from the bot to the cash desk, by hand; replaces the dev-bot check (1.0.0)
