@@ -1,14 +1,12 @@
 ## Now
 Phase 6 (Reflect), 1.0.0 is live. Agreed order for the submission on 2026-12-27: 1 questions to the developer, 2 demo content and small fixes, 3 demo video, 4 PROGRESS and COSTS, 5 PORTFOLIO in the developer's words, 6 final check and push, 7 public repo and the form.
-Done: steps 1 and 2 (1.1.0). 1.1.0 is pushed. The demo content is live. 1.1.1 fixes invisible search text and waits for a push. Step 3: the video is rendered and waits for the developer's review. Then PROGRESS, COSTS, PORTFOLIO.
+Done: steps 1 and 2 (1.1.0). 1.1.0 is pushed. The demo content is live. 1.1.1 (visible search text) is pushed and the demo video is linked: step 3 is done. Next: step 4 PROGRESS and COSTS, step 5 PORTFOLIO.
 
 ## Open
 - [ ] Vercel calls Cron Jobs legacy: look at Schedules before it is retired
 - [ ] Before submission, developer: make the GitHub repo public (private now); commit e-mails become visible (accepted by the developer)
 - [ ] Before submission, developer: PORTFOLIO.md in own words, then the submission form
 - [ ] Before submission: ai-log/PROGRESS.md and the 2026-12-26 row in ai-log/COSTS.md
-- [ ] Before submission, developer: switch off the live test coupon "Atir uchun" (the 10% promotion is gone)
-- [ ] Before submission, developer: watch the demo video, upload it to YouTube (unlisted); then add the link to README.md, PORTFOLIO.md and docs/design
 - [ ] Check the site and the map on a real iPhone (tests run in Chrome only)
 - [ ] After submission (1.2.0): Russian on the site and in the bot
 - [ ] Admin pages for admins and mall settings; 2FA for superadmins
@@ -19,6 +17,7 @@ Done: steps 1 and 2 (1.1.0). 1.1.0 is pushed. The demo content is live. 1.1.1 fi
 - [ ] 6. Reflect: PORTFOLIO.md, ai-log/PROGRESS.md
 
 ## Done
+- [x] Demo video, 92 seconds, on YouTube (unlisted), linked from README; the coupon "Atir uchun" stays as demo content (1.1.1)
 - [x] Developer: 0005.sql is run; 30 photos and longer offers are live (1.1.0)
 - [x] Pushed v1.1.0 (1.1.0)
 - [x] Store photos, lasting demo offers, Telegram contact, design page, tests before every deploy (1.1.0)

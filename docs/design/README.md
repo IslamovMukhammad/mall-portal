@@ -4,6 +4,7 @@ Alohida Figma fayl yo'q: dizayn to'g'ridan-to'g'ri kodda, brauzerda o'lchab va s
 Bu sahifa asosiy g'oya, qoidalar va ekranlarni bir joyga yig'adi.
 
 - **Jonli sayt:** https://mall-portal-two.vercel.app
+- **Demo video (90 soniya):** https://youtu.be/phpTnw60TZ0
 - **Ranglar va shriftlar kodda:** [`web/src/app/globals.css`](../../web/src/app/globals.css)
 
 ## Buyurtmachi nima so'ragan

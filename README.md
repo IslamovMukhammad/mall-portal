@@ -5,11 +5,14 @@
   <sub>Version 1.1.1 · web + Telegram bot · Next.js · Supabase · grammY</sub>
 </p>
 
-<p align="center"><a href="https://mall-portal-two.vercel.app"><b>Live demo</b></a> · <a href="#part-2-for-engineers">For engineers</a></p>
+<p align="center"><a href="https://mall-portal-two.vercel.app"><b>Live demo</b></a> · <a href="https://youtu.be/phpTnw60TZ0"><b>90-second video</b></a> · <a href="#part-2-for-engineers">For engineers</a></p>
 
 > **Demo project.** "Infinity Mall" is an invented name. The idea comes from a real brief by a Tashkent shopping mall. Its 3 floors, 30 stores and promotions are demo data.
 
 ---
+
+<p align="center"><a href="https://youtu.be/phpTnw60TZ0"><img src="docs/readme/video.jpg" alt="Demo video: the website, the Telegram bot and the admin panel side by side" width="80%"></a><br>
+<sub>Watch the 90-second demo (in Uzbek, with captions): the store search and map, a coupon from the bot, approval in the admin panel, analytics.</sub></p>
 
 # Part 1: the product
 

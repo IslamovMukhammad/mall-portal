@@ -7,10 +7,10 @@
 <Kim uchun, qanday muammoni hal qiladi.>
 
 ## 2. Havolalar
-- Jonli sayt: <URL>
-- Repo: <URL>
-- Dizayn (Figma va h.k.): <URL>
-- Demo video (1–2 daqiqa): <URL>
+- Jonli sayt: https://mall-portal-two.vercel.app
+- Repo: https://github.com/IslamovMukhammad/mall-portal
+- Dizayn: [docs/design](docs/design/README.md)
+- Demo video (1–2 daqiqa): https://youtu.be/phpTnw60TZ0
 
 ## 3. Mening rolim va jarayon
 <Brainstormdan deploygacha nimalar qildingiz. PRD, rejalashtirish, bosqichlar.>

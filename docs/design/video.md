@@ -1,5 +1,7 @@
 # Demo video: matn va kadrlar
 
+**Video:** https://youtu.be/phpTnw60TZ0
+
 - **Uzunligi:** 92 soniya, 1920×1080, o'zbekcha ovoz va subtitr.
 - **Ovoz:** ElevenLabs (o'zbekcha erkak ovozi). **Tasvir:** lokal sinov stendi, jonli panelga tegilmaydi.
 - **Ma'lumot:** savdo markazi, do'konlar va raqamlar o'ylab topilgan.
