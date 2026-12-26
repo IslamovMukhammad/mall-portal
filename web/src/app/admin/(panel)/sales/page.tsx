@@ -33,6 +33,7 @@ async function Sales({ asked }: { asked: number }) {
       const sum = report.by_month.filter((r) => r.month === m.key && (!tier || r.tier === tier)).reduce((n, r) => n + r.amount, 0);
       return { key: m.key, label: `${m.label} ${year}`, tick: m.label, value: Math.round(sum / 1e6) };
     });
+  const tierMax = Math.max(...(Object.keys(TIERS) as Tier[]).flatMap((t) => series(t).map((d) => d.value)));
   const total = report.by_store.reduce((n, s) => n + s.amount, 0);
   const top = report.by_store[0]?.amount ?? 1;
 
@@ -65,7 +66,7 @@ async function Sales({ asked }: { asked: number }) {
         <Columns title="Butun savdo markazi" unit="mln so'm" data={series()} />
         <div className="mt-10 grid gap-10 lg:grid-cols-3">
           {(Object.keys(TIERS) as Tier[]).reverse().map((t) => (
-            <Columns key={t} title={TIERS[t].label} unit="mln so'm" data={series(t).map((d, i) => ({ ...d, tick: i % 2 === 0 ? d.tick : undefined }))} />
+            <Columns key={t} title={TIERS[t].label} unit="mln so'm" scaleTo={tierMax} data={series(t).map((d, i) => ({ ...d, tick: i % 2 === 0 ? d.tick : undefined }))} />
           ))}
         </div>
       </Card>
