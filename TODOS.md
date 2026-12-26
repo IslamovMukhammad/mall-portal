@@ -1,6 +1,6 @@
 ## Now
 Phase 6 (Reflect), 1.0.0 is live. Agreed order for the submission on 2026-12-27: 1 questions to the developer, 2 demo content and small fixes, 3 demo video, 4 PROGRESS and COSTS, 5 PORTFOLIO in the developer's words, 6 final check and push, 7 public repo and the form.
-Done: steps 1 and 2 (1.1.0). 1.1.0 is pushed. The demo content is live. 1.1.1 (visible search text) is pushed and the demo video is linked: step 3 is done. Step 4 (PROGRESS, COSTS) is done. Step 5 (PORTFOLIO) and the final check are done. Left: push, make the repo public, send the form.
+Done: steps 1 and 2 (1.1.0). 1.1.0 is pushed. The demo content is live. 1.1.1 (visible search text) is pushed and the demo video is linked: step 3 is done. Step 4 (PROGRESS, COSTS) is done. Step 5 (PORTFOLIO) and the final check are done. Everything is pushed. Left for the developer: make the repo public, then send the form.
 
 ## Open
 - [ ] Vercel calls Cron Jobs legacy: look at Schedules before it is retired
