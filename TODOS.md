@@ -1,18 +1,18 @@
 ## Now
-Phase 6 (Reflect). 1.0.0 is live; login and a coupon were tested by hand. An audit against SUBMISSION.md and the client's brief found gaps, listed below and in docs/PRD.md section 7.
-Next: the items marked "Before submission". Deadline: 2026-12-27.
+Phase 6 (Reflect), 1.0.0 is live. Agreed order for the submission on 2026-12-27: 1 questions to the developer, 2 demo content and small fixes, 3 demo video, 4 PROGRESS and COSTS, 5 PORTFOLIO in the developer's words, 6 final check and push, 7 public repo and the form.
+In progress: step 1.
 
 ## Open
 - [ ] Vercel calls Cron Jobs legacy: look at Schedules before it is retired
 - [ ] Before submission, developer: make the GitHub repo public (private now); commit e-mails become visible
 - [ ] Before submission, developer: PORTFOLIO.md in own words, then the submission form
-- [ ] Before submission, developer: token and cost numbers from /cost for ai-log/COSTS.md
+- [ ] Before submission, developer: what the AI subscriptions cost a month, for ai-log/COSTS.md (tokens are filled in)
 - [ ] Before submission: ai-log/PROGRESS.md and the 2026-12-26 row in ai-log/COSTS.md
 - [ ] Before submission: docs/design with screens and design decisions (the form asks for a design link)
 - [ ] Before submission: demo content: store photos and promotion pictures (0 now), a Telegram contact, end dates past February
 - [ ] Before submission: run the tests on GitHub before a deploy (a broken push goes live today)
 - [ ] Before submission: remove the live test coupon "Atir uchun" and the 10% promotion if they were only tests
-- [ ] Demo video, 1-2 minutes, showing the admin panel (reviewers cannot sign in)
+- [ ] Before submission: demo video, 1-2 minutes, with the admin panel (reviewers cannot sign in); after the demo content is ready
 - [ ] Check the site and the map on a real iPhone (tests run in Chrome only)
 - [ ] After submission (1.1.0): Russian on the site and in the bot
 - [ ] Admin pages for admins and mall settings; 2FA for superadmins
