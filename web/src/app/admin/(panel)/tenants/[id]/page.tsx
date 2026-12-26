@@ -30,6 +30,7 @@ async function TenantEditor({ id }: { id: string }) {
         </Link>
       </PageHead>
       <AdminForm action={saveTenant.bind(null, id)}>
+        {t && <input type="hidden" name="seen" value={t.updated_at} />}
         <Card title="Kompaniya">
           <div className="grid gap-6 md:grid-cols-2">
             <TextField name="company_name" label="Kompaniya nomi" defaultValue={t?.company_name} />
