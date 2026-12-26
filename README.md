@@ -2,7 +2,7 @@
 
 <p align="center">
   A website and Telegram bot that help shoppers in Tashkent find a store, see it on the floor map and catch current promotions before they visit.<br>
-  <sub>Version 0.10.0 · web + Telegram bot · Next.js · Supabase · grammY</sub>
+  <sub>Version 1.0.0 · web + Telegram bot · Next.js · Supabase · grammY</sub>
 </p>
 
 <p align="center"><a href="https://mall-portal-two.vercel.app"><b>Live demo</b></a> · <a href="#part-2-for-engineers">For engineers</a></p>
@@ -33,9 +33,9 @@ Type a store name or what you need ("krossovka", "atir") and the cards narrow as
 
 ## Know where it is and what it sells before you go
 
-<img src="docs/readme/store-page.png" alt="Nord Sport store page with products, floor 3 unit 3-04, opening hours and a call button" width="100%">
+<img src="docs/readme/store-page.png" alt="Nord Sport store page: what it sells, floor 3 unit 3-04, opening hours, buttons to see it on the map and to call, and a −15% coupon" width="100%">
 
-A store page shows what the store sells, its floor and unit, opening hours, and a button to call before you go. Similar stores on the same page help when the first choice is closed.
+A store page shows what the store sells, its floor and unit, opening hours, a running coupon, and buttons to see it on the map or call before you go. Similar stores on the same page help when the first choice is closed.
 
 ## See exactly where it is
 
@@ -68,6 +68,8 @@ Every promotion names its store, its floor and its last day ("31-dekabrgacha"), 
 The same search and promotions live in the Telegram bot [@infinity_mall_app](https://t.me/infinity_mall_app). Type "krossovka" or "норд" and the bot answers with the store card and buttons that open the store on the website's floor map. The bot and the website read the same database.
 
 ## Take a coupon, show it at the till
+
+<img src="docs/readme/coupons.png" alt="Three coupons: 20% off any drink, 15% off sportswear, 10% off leather shoes, each with its store, conditions, last day and a button to get the code in Telegram" width="100%">
 
 Coupons are shown on the promotions page and on the store's page. The bot gives the code: one per person, after they agree to what is stored. The cashier types the code into the admin panel, sees the discount and whether the code was already used, and closes it. A code works once. The [privacy page](https://mall-portal-two.vercel.app/privacy) says in plain Uzbek what is kept and for how long, and `/ochirish` in the bot deletes it.
 
