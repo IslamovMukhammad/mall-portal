@@ -38,6 +38,7 @@ describe("what the public key can reach", () => {
           "select public.issue_coupon(gen_random_uuid(), 'x')",
           "select public.redeem_coupon('AAAAAAAA', null, null, true)",
           "select public.forget_holder('x')",
+          "select public.daily_cleanup()",
           "select public.save_sales('[]', 'csv')",
         ]) await expect(db.query(call)).rejects.toThrow(/permission denied/);
       });
@@ -222,7 +223,7 @@ describe("coupons", () => {
     const [used, fresh] = [await coupon(), await coupon()];
     await redeem((await issue(used, "d")).code!, null);
     await issue(fresh, "d");
-    await db.exec("select public.forget_holder('d')");
+    await db.exec("select public.forget_holder('d'); select public.daily_cleanup()");
     expect(await rows(db, "select coupon_id from public.coupon_codes where holder = 'd'")).toEqual([{ coupon_id: used }]);
     expect((await issue(fresh, "d")).status).toBe("no_consent");
     await db.exec("insert into public.bot_consents values ('d')");
@@ -230,10 +231,30 @@ describe("coupons", () => {
     expect((await issue(fresh, "d")).status).toBe("ok");
   });
 
-  it("forgets people after 12 months", async () => {
-    await db.exec("insert into public.bot_consents values ('old', now() - interval '13 months')");
-    await issue(await coupon(), "a");
+  it("keeps codes good while an edited coupon waits for approval", async () => {
+    const id = await coupon();
+    const { code } = await issue(id, "a");
+    await db.query("update public.coupons set is_active = false, pending_review = true where id = $1", [id]);
+    expect((await issue(id, "b")).status).toBe("not_running");
+    expect((await redeem(code!, null)).status).toBe("ok");
+    expect(await one("select entity, user_email, label from public.audit_log order by id desc limit 1")).toEqual({ entity: "coupon_codes", user_email: "boss@test", label: "C" });
+  });
+
+  it("really deletes: after the coupon ends, and everything after 12 months", async () => {
+    await expect(coupon({ from: "0 days", to: "400 days" })).rejects.toThrow(/check constraint/);
+    const id = await coupon();
+    await redeem((await issue(id, "a")).code!, null);
+    await issue(id, "b");
+    await db.exec("select public.forget_holder('a'); insert into public.bot_consents values ('old', now() - interval '13 months')");
+    await db.query("update public.coupons set starts_at = now() - interval '9 days', ends_at = now() - interval '1 minute' where id = $1", [id]);
+    await db.query("update public.coupon_codes set issued_at = now() - interval '11 months' where coupon_id = $1", [id]);
+    await db.exec("select public.daily_cleanup()");
+    expect(await rows(db, "select holder from public.coupon_codes where coupon_id = $1", [id])).toEqual([{ holder: "b" }]);
+    await db.query("update public.coupon_codes set issued_at = now() - interval '13 months' where coupon_id = $1", [id]);
+    await db.exec("select public.daily_cleanup()");
+    expect(await rows(db, "select 1 from public.coupon_codes where coupon_id = $1", [id])).toHaveLength(0);
     expect(await rows(db, "select 1 from public.bot_consents where holder = 'old'")).toHaveLength(0);
+    await db.exec("insert into public.bot_consents values ('a') on conflict do nothing");
   });
 });
 

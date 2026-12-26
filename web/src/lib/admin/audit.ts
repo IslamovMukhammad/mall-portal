@@ -13,7 +13,7 @@ export type AuditRow = {
   created_at: string;
 };
 
-export const ENTITY: Record<string, string> = { stores: "Do'kon", promotions: "Aksiya", admins: "Admin", tenants: "Ijarachi", coupons: "Kupon", sales: "Savdo", media: "Rasm" };
+export const ENTITY: Record<string, string> = { stores: "Do'kon", promotions: "Aksiya", admins: "Admin", tenants: "Ijarachi", coupons: "Kupon", sales: "Savdo", media: "Rasm", coupon_codes: "Kupon kodi" };
 export const ACTION = { create: "qo'shildi", update: "o'zgartirildi", delete: "o'chirildi" } as const;
 
 const FIELD: Record<string, string> = {
@@ -39,6 +39,11 @@ function show(field: string, v: unknown, stores: Map<string, string>): string {
   if (field.endsWith("_at")) return showTime(String(v));
   const s = Array.isArray(v) ? v.join(", ") : String(v);
   return s.length > 80 ? `${s.slice(0, 80)}…` : s;
+}
+
+/** "Kupon kodi … ishlatildi" reads better than "o'zgartirildi". */
+export function verb(row: Pick<AuditRow, "entity" | "action">): string {
+  return row.entity === "coupon_codes" ? "ishlatildi" : row.entity === "sales" ? "kiritildi" : row.entity === "media" ? "yuklandi" : ACTION[row.action];
 }
 
 /** `stores` turns store ids into names, for records that moved from one store to another. */

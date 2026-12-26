@@ -68,6 +68,8 @@ export type Coupon = {
 };
 export type CouponStats = Coupon & { updated_at: string; store_name: string; unit_code: string; issued: number; redeemed: number };
 
+/** Codes are kept 12 months; a coupon must end before that (the database checks 11 months). */
+export const MAX_COUPON_DAYS = 300;
 export const COUPON_FIELDS = ["store_id", "title", "percent", "conditions", "starts", "ends", "total_limit", "is_active"];
 const whole = (min: number, max: number) => z.string().trim().regex(/^\d+$/, "Butun son yozing.").transform(Number).refine((n) => n >= min && n <= max, `${min} dan ${max} gacha.`);
 export const couponSchema = z
@@ -82,14 +84,19 @@ export const couponSchema = z
     is_active: z.preprocess((v) => v === "on", z.boolean()),
   })
   .refine((v) => v.ends >= v.starts, { path: ["ends"], message: "Tugash sanasi boshlanishidan oldin." })
+  .refine((v) => Date.parse(v.ends) - Date.parse(v.starts) <= MAX_COUPON_DAYS * 86_400_000, { path: ["ends"], message: `Kupon ko'pi bilan ${MAX_COUPON_DAYS} kun amal qiladi.` })
   .transform(({ starts, ends, ...rest }) => ({ ...rest, starts_at: dayStart(starts), ends_at: dayEnd(ends) }));
 
+type CouponTerms = { percent: number; conditions: string | null; starts_at: string; ends_at: string; store_id: string };
+
 /** People already hold codes: what those codes promise may not get worse. */
-export function couponChangeError(before: { percent: number; ends_at: string; store_id: string }, issued: number, after: { percent: number; ends_at: string; store_id: string; total_limit: number }): Record<string, string> | null {
+export function couponChangeError(before: CouponTerms, issued: number, after: CouponTerms & { total_limit: number }): Record<string, string> | null {
   if (issued === 0) return null;
   const e: Record<string, string> = {};
   if (after.percent < before.percent) e.percent = `${issued} kishi kod olgan: chegirmani kamaytirib bo'lmaydi.`;
+  if ((after.conditions ?? "") !== (before.conditions ?? "")) e.conditions = "Kod berilgandan keyin shartlarni o'zgartirib bo'lmaydi.";
   if (after.store_id !== before.store_id) e.store_id = "Kod berilgan kuponni boshqa do'konga o'tkazib bo'lmaydi.";
+  if (Date.parse(after.starts_at) > Date.parse(before.starts_at)) e.starts = "Kod berilgan kuponni keyinga surib bo'lmaydi.";
   if (Date.parse(after.ends_at) < Date.parse(before.ends_at)) e.ends = "Kod berilgan kuponning muddatini qisqartirib bo'lmaydi.";
   if (after.total_limit < issued) e.total_limit = `${issued} ta kod berilgan, undan kam bo'lmasin.`;
   return Object.keys(e).length ? e : null;
@@ -123,8 +130,10 @@ export function parseSalesCsv(text: string, unitToStore: Map<string, string>, th
   lines.forEach((line, i) => {
     if (!line.trim()) return;
     const at = `${i + 1}-qator`;
-    const [unit = "", month = "", sum = ""] = line.split(line.includes(";") ? ";" : line.includes("\t") ? "\t" : ",").map((c) => c.trim().replace(/^"(.*)"$/, "$1").replace(/^'/, ""));
+    const [unit = "", month = "", sum = "", ...extra] = line.split(line.includes(";") ? ";" : line.includes("\t") ? "\t" : ",").map((c) => c.trim().replace(/^"(.*)"$/, "$1").replace(/^'/, ""));
     if (i === 0 && !/\d/.test(unit)) return; // the heading line
+    // "125,000,000" in a comma file falls apart into cells; saving 125 would be a silent mistake
+    if (extra.some((c) => c !== "")) return void errors.push(`${at}: ustunlar soni 3 ta bo'lsin. Summani ajratgichsiz yozing: 125000000.`);
     const store = unitToStore.get(unit);
     const m = /^(\d{4})-(\d{1,2})$/.exec(month) ?? /^()(\d{1,2})\.(\d{4})$/.exec(month);
     const year = m ? m[1] || m[3] : "", mon = m ? m[2].padStart(2, "0") : "";

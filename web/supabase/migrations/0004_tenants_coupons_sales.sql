@@ -71,7 +71,8 @@ create table public.coupons (
   pending_review boolean not null default false, -- a tenant's coupon waits for approval, like promotions
   created_at   timestamptz not null default now(),
   updated_at   timestamptz not null default now(),
-  check (ends_at > starts_at),
+  -- shorter than the 12 months codes are kept, so "one per person" holds to the end
+  check (ends_at > starts_at and ends_at <= starts_at + interval '11 months'),
   check (not (is_active and pending_review))
 );
 create index coupons_store_idx on public.coupons (store_id);
@@ -87,6 +88,7 @@ create table public.coupon_codes (
   issued_at    timestamptz not null default now(),
   redeemed_at  timestamptz,
   redeemed_by  uuid references auth.users(id) on delete set null,
+  forget       boolean not null default false, -- the person asked to be deleted; done when the coupon ends
   unique (coupon_id, holder)
 );
 create index coupon_codes_holder_idx on public.coupon_codes (holder);
@@ -121,10 +123,6 @@ declare
   existing public.coupon_codes;
   fresh text;
 begin
-  -- retention: holders are forgotten after 12 months (ASSUMPTION, OPEN_QUESTIONS #20)
-  delete from public.coupon_codes where issued_at < now() - interval '12 months';
-  delete from public.bot_consents where consented_at < now() - interval '12 months';
-
   if not exists (select 1 from public.bot_consents where holder = p_holder) then
     return jsonb_build_object('status', 'no_consent');
   end if;
@@ -175,22 +173,43 @@ begin
   if k.redeemed_at is not null then
     return info || jsonb_build_object('status', 'used', 'redeemed_at', k.redeemed_at);
   end if;
-  if not c.is_active or now() < c.starts_at or now() >= c.ends_at then
+  -- A coupon being edited waits for approval again: no new codes, but the ones people hold stay good.
+  if not (c.is_active or c.pending_review) or now() < c.starts_at or now() >= c.ends_at then
     return info || jsonb_build_object('status', 'expired');
   end if;
   if not p_commit then return info || jsonb_build_object('status', 'ready'); end if;
   update public.coupon_codes set redeemed_at = now(), redeemed_by = p_actor where id = k.id;
+  insert into public.audit_log (user_id, user_email, action, entity, entity_id, label)
+  values (p_actor, (select a.email from public.admins a where a.user_id = p_actor), 'update', 'coupon_codes', c.id::text, c.title);
   return info || jsonb_build_object('status', 'ok');
 end $$;
 
--- "Delete my data" in the bot. A used code stays until its coupon ends, otherwise
--- deleting would let the same person take the same coupon again and again.
+-- "Delete my data" in the bot. A used code of a running coupon is only marked: deleting it at
+-- once would let the same person take the same coupon again. daily_cleanup() removes it later.
 create or replace function public.forget_holder(p_holder text) returns void
 language sql set search_path = '' as $$
   delete from public.bot_consents where holder = p_holder;
   delete from public.coupon_codes k using public.coupons c
    where k.holder = p_holder and c.id = k.coupon_id and (k.redeemed_at is null or c.ends_at <= now());
+  update public.coupon_codes set forget = true where holder = p_holder;
 $$;
+
+-- Runs every night (/api/cron/daily). Keeps what the privacy page promises:
+-- everything about a person is gone after 12 months (ASSUMPTION, OPEN_QUESTIONS #20).
+create or replace function public.daily_cleanup() returns jsonb
+language plpgsql set search_path = '' as $$
+declare
+  codes integer;
+  consents integer;
+begin
+  delete from public.coupon_codes k using public.coupons c
+   where c.id = k.coupon_id and c.ends_at <= now()
+     and (k.forget or k.issued_at < now() - interval '12 months');
+  get diagnostics codes = row_count;
+  delete from public.bot_consents where consented_at < now() - interval '12 months';
+  get diagnostics consents = row_count;
+  return jsonb_build_object('codes', codes, 'consents', consents);
+end $$;
 
 -- Coupons with their counts, for the admin list.
 create or replace view public.coupon_stats with (security_invoker = true) as
@@ -269,12 +288,12 @@ grant select on public.coupon_stats to service_role;
 
 revoke execute on function
   public.issue_coupon(uuid, text), public.redeem_coupon(text, uuid, uuid, boolean), public.new_coupon_code(),
-  public.forget_holder(text), public.save_sales(jsonb, text),
+  public.forget_holder(text), public.daily_cleanup(), public.save_sales(jsonb, text),
   public.sales_report(date, date), public.promo_limit(text), public.check_promo_limit(), public.sync_store_featured()
   from public, anon, authenticated;
 grant execute on function
   public.issue_coupon(uuid, text), public.redeem_coupon(text, uuid, uuid, boolean), public.new_coupon_code(),
-  public.forget_holder(text), public.save_sales(jsonb, text),
+  public.forget_holder(text), public.daily_cleanup(), public.save_sales(jsonb, text),
   public.sales_report(date, date), public.promo_limit(text) to service_role;
 
 -- ───────────────────────── demo data (invented) ─────────────────────────

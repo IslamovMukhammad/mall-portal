@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 import { Empty, Loading, PageHead, Tabs } from "@/components/admin/ui";
-import { ACTION, changes, ENTITY, type AuditRow } from "@/lib/admin/audit";
+import { changes, ENTITY, verb, type AuditRow } from "@/lib/admin/audit";
 import { requireAdmin } from "@/lib/admin/auth";
 import { showTime } from "@/lib/admin/dates";
 import { adminDb } from "@/lib/admin/db";
@@ -34,7 +34,7 @@ async function Audit({ entity, page }: { entity?: string; page: number }) {
             <li key={r.id} className="border-b border-line px-4 py-4 last:border-0 sm:px-6">
               <p className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
                 <span>
-                  {ENTITY[r.entity] ?? r.entity} <b>{r.label ?? ""}</b> {ACTION[r.action]}
+                  {ENTITY[r.entity] ?? r.entity} <b>{r.label ?? ""}</b> {verb(r)}
                 </span>
                 <span className="text-sm tabular-nums text-muted">
                   {r.user_email ?? "SQL orqali"}, {showTime(r.created_at)}

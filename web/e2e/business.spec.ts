@@ -4,6 +4,8 @@ import { resetMall, signInAs, visitor } from "./helpers";
 
 test.beforeAll(resetMall);
 
+const inDays = (n: number) => new Date(Date.now() + n * 86_400_000).toISOString().slice(0, 10);
+
 /** What the Telegram bot does: consent, then a code for this person. */
 async function takeCode(coupon: string, holder: string): Promise<{ status: string; code: string }> {
   const headers = { apikey: LOCAL.secret, "content-type": "application/json" };
@@ -17,7 +19,7 @@ test("a coupon from the tenant's idea to the cash desk", async ({ browser }) => 
   await tenant.goto("/admin/coupons/new");
   await tenant.getByLabel("Nomi").fill("Sinov: raketkaga −30%");
   await tenant.getByLabel("Chegirma, %").fill("95");
-  await tenant.getByLabel("Oxirgi kuni").fill("2030-12-31");
+  await tenant.getByLabel("Oxirgi kuni").fill(inDays(30));
   await tenant.getByLabel("Nechta kod").fill("2");
   await tenant.getByRole("button", { name: "Saqlash" }).click();
   await expect(tenant.getByText("1 dan 90 gacha.")).toBeVisible();
