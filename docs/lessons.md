@@ -7,6 +7,7 @@ that prevents it next time. Newest first.
 - YYYY-MM-DD — <what happened> → Rule: <what we do from now on>
   e.g. 2026-12-20 — Deploy failed because .env was missing on the server → Rule: every new env var goes into .env.example in the same commit.
 -->
+- 2026-12-26 — The tag v0.5.0 stayed on this computer for five days, and "12 tags" was written without looking at GitHub → Rule: after a release compare `git tag` with `git ls-remote --tags origin`; "pushed" is checked on the remote, not remembered.
 - 2026-12-26 — The main search field showed white text on white for five days: tests checked the results, screenshots showed the empty field, and nobody looked at typed text → Rule: check a form field with text in it, and set the text colour of every field yourself instead of inheriting it from a coloured band.
 - 2026-12-26 — The longest browser test timed out twice; the first time it was blamed on a busy computer without looking. The trace showed the real cause: a fresh dev server compiles each page on its first visit → Rule: open the trace before naming a cause; "it passed on the second run" is not an explanation.
 - 2026-12-26 — "Every planned stage is built" was said about our own plan; the submission checklist and the client's brief had not been re-read, and the repo turned out to be private → Rule: before calling a release complete, go through SUBMISSION.md and the brief line by line and list what is missing.
