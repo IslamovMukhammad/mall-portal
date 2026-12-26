@@ -9,7 +9,7 @@
  */
 import { createHmac, randomUUID } from "node:crypto";
 import { createServer, type IncomingMessage } from "node:http";
-import type { PGlite, Transaction } from "@electric-sql/pglite";
+import { PGlite, type Transaction } from "@electric-sql/pglite";
 import { freshDb } from "../tests/db/pg";
 import { LOCAL, LOCAL_USERS } from "./accounts";
 import { seedEvents } from "./seed-events";
@@ -109,7 +109,10 @@ async function build(): Promise<{ db: PGlite; users: Map<string, User> }> {
 }
 
 export async function startFakeSupabase(port: number): Promise<{ close: () => void }> {
-  let { db, users } = await build();
+  const first = await build();
+  let db = first.db;
+  const users = first.users;
+  const snapshot = await db.dumpDataDir("none");
   const files = new Map<string, { type: string; body: Buffer }>();
   const byToken = (t?: string) => {
     const [h, p, s] = (t ?? "").split(".");
@@ -135,7 +138,9 @@ export async function startFakeSupabase(port: number): Promise<{ close: () => vo
       }
       const secret = req.headers.apikey === LOCAL.secret;
       if (url.pathname === "/local/reset" && secret) {
-        ({ db, users } = await build()); // browser tests start from a clean mall
+        // Browser tests start from the same clean mall. The ids stay the same, as in a real
+        // project, because the website keeps them in its cache.
+        db = await PGlite.create({ loadDataDir: snapshot });
         return send(204);
       }
       if (url.pathname.startsWith("/storage/v1/object/")) {

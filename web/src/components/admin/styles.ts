@@ -1,4 +1,5 @@
 import type { Tone } from "@/components/admin/ui";
+import type { ContractState, Tier } from "@/lib/admin/commerce";
 import type { PromoState, StoreStatus } from "@/lib/admin/validate";
 
 export const inputClass =
@@ -9,3 +10,5 @@ export const selectClass = `${inputClass} appearance-none bg-[url('data:image/sv
 
 export const STATUS_TONE: Record<StoreStatus, Tone> = { active: "good", renovation: "wait", closed: "wait", vacant: "idle" };
 export const PROMO_TONE: Record<PromoState, Tone> = { pending: "wait", active: "good", planned: "good", hidden: "idle", ended: "idle" };
+export const CONTRACT_TONE: Record<ContractState, Tone> = { none: "idle", running: "good", ending: "wait", over: "bad" };
+export const TIER_TONE: Record<Tier, Tone> = { silver: "idle", gold: "wait", platinum: "strong" };

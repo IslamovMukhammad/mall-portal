@@ -23,6 +23,7 @@ describe("can", () => {
   it("lets a content manager edit content but not manage admins or export", () => {
     expect(can(content, "store:create")).toBe(true);
     expect(can(content, "promo:delete")).toBe(true);
+    expect(can(content, "store:delete")).toBe(false);
     expect(can(content, "admins:manage")).toBe(false);
     expect(can(content, "analytics:export")).toBe(false);
   });
@@ -35,6 +36,16 @@ describe("can", () => {
     expect(can(tenant, "store:create")).toBe(false);
     expect(can(tenant, "store:delete", { storeId: "store-1" })).toBe(false);
     expect(can(tenant, "analytics:view")).toBe(false);
+  });
+
+  it("keeps contracts and sales away from tenants and content managers", () => {
+    for (const a of ["tenants:view", "tenants:edit", "sales:view", "sales:edit"] as const) {
+      expect(can(tenant, a)).toBe(false);
+      expect(can(content, a)).toBe(false);
+    }
+    expect([can(analyst, "sales:view"), can(analyst, "sales:edit"), can(analyst, "tenants:view")]).toEqual([true, false, false]);
+    expect(can(tenant, "coupon:edit", { storeId: "store-2" })).toBe(false);
+    expect(can(tenant, "coupon:redeem")).toBe(true); // the database limits it to its own store's codes
   });
 
   it("refuses a tenant that has no store attached", () => {
@@ -52,7 +63,7 @@ describe("visibleStoreIds and navFor", () => {
   });
 
   it("builds each menu from the same rules", () => {
-    expect(navFor(analyst).map((i) => i.href)).toEqual(["/admin", "/admin/analytics"]);
+    expect(navFor(analyst).map((i) => i.href)).toEqual(["/admin", "/admin/sales", "/admin/analytics"]);
     expect(navFor(tenant).map((i) => i.label)).toContain("Mening do'konim");
     expect(navFor(superadmin).map((i) => i.href)).toContain("/admin/audit");
     expect(navFor(content).map((i) => i.href)).not.toContain("/admin/audit");

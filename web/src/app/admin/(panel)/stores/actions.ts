@@ -6,7 +6,7 @@ import { z } from "zod";
 import { requireAdmin } from "@/lib/admin/auth";
 import { adminDb, must } from "@/lib/admin/db";
 import { removeMedia } from "@/lib/admin/media";
-import { explainDbError, floorOfUnit, foreignMedia, parseForm, slugify, storeSchema, tenantStoreSchema, type FormState } from "@/lib/admin/validate";
+import { CHANGED_MEANWHILE, explainDbError, floorOfUnit, foreignMedia, parseForm, seenAt, slugify, storeSchema, tenantStoreSchema, type FormState } from "@/lib/admin/validate";
 
 /** The site's cached catalog is dropped, so the change is visible at once. The bot reads the database directly. */
 function refreshSite() {
@@ -52,12 +52,13 @@ export async function updateStore(id: string, _: FormState, form: FormData): Pro
   }
 
   const floor = "unit_code" in data ? { floor_id: floorOfUnit(data.unit_code as string) } : {};
-  const { error } = await db.from("stores").update({ ...data, ...floor }).eq("id", id);
+  const { data: saved, error } = await db.from("stores").update({ ...data, ...floor }).eq("id", id).eq("updated_at", seenAt(form)).select("id");
   if (error) {
     const message = explainDbError(error);
     if (!message) throw new Error(error.message);
     return { error: message };
   }
+  if (!saved.length) return { error: CHANGED_MEANWHILE };
   const kept = new Set([data.logo_url, ...data.photos]);
   await removeMedia(admin, [before.logo_url, ...before.photos].filter((u) => u && !kept.has(u)) as string[]);
   refreshSite();

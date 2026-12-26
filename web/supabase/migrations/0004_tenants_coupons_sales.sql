@@ -71,7 +71,8 @@ create table public.coupons (
   pending_review boolean not null default false, -- a tenant's coupon waits for approval, like promotions
   created_at   timestamptz not null default now(),
   updated_at   timestamptz not null default now(),
-  check (ends_at > starts_at)
+  check (ends_at > starts_at),
+  check (not (is_active and pending_review))
 );
 create index coupons_store_idx on public.coupons (store_id);
 create trigger coupons_touch before update on public.coupons

@@ -27,6 +27,13 @@ export type Action =
   | "promo:delete"
   | "analytics:view"
   | "analytics:export"
+  | "coupons:list"
+  | "coupon:edit"
+  | "coupon:redeem"
+  | "tenants:view"
+  | "tenants:edit"
+  | "sales:view"
+  | "sales:edit"
   | "audit:view"
   | "admins:manage";
 
@@ -34,19 +41,23 @@ const ALLOWED: Record<Role, ReadonlySet<Action>> = {
   superadmin: new Set<Action>([
     "dashboard:view", "stores:list", "store:create", "store:edit", "store:delete",
     "promos:list", "promo:create", "promo:edit", "promo:delete",
+    "coupons:list", "coupon:edit", "coupon:redeem", "tenants:view", "tenants:edit", "sales:view", "sales:edit",
     "analytics:view", "analytics:export", "audit:view", "admins:manage",
   ]),
+  // No store:delete: deleting a store also erases its contract and sales history. Staff mark it "vacant".
   content: new Set<Action>([
-    "dashboard:view", "stores:list", "store:create", "store:edit", "store:delete",
+    "dashboard:view", "stores:list", "store:create", "store:edit",
     "promos:list", "promo:create", "promo:edit", "promo:delete",
+    "coupons:list", "coupon:edit", "coupon:redeem",
     "analytics:view",
   ]),
   // A tenant works only on its own store (checked against `target.storeId` below).
-  tenant: new Set<Action>(["dashboard:view", "stores:list", "store:edit", "promos:list", "promo:create", "promo:edit", "promo:delete"]),
-  analyst: new Set<Action>(["dashboard:view", "analytics:view", "analytics:export"]),
+  tenant: new Set<Action>(["dashboard:view", "stores:list", "store:edit", "promos:list", "promo:create", "promo:edit", "promo:delete", "coupons:list", "coupon:edit", "coupon:redeem"]),
+  // Contracts are the superadmin's business; sales figures are also the analyst's (OPEN_QUESTIONS #18).
+  analyst: new Set<Action>(["dashboard:view", "analytics:view", "analytics:export", "sales:view"]),
 };
 
-const STORE_SCOPED: ReadonlySet<Action> = new Set<Action>(["store:edit", "promo:create", "promo:edit", "promo:delete"]);
+const STORE_SCOPED: ReadonlySet<Action> = new Set<Action>(["store:edit", "promo:create", "promo:edit", "promo:delete", "coupon:edit"]);
 
 /**
  * May this admin do this? For a tenant, actions on one store need `target.storeId`
@@ -74,6 +85,9 @@ export function navFor(admin: Admin): NavItem[] {
     ["dashboard:view", { href: "/admin", label: "Bosh panel" }],
     ["stores:list", { href: "/admin/stores", label: admin.role === "tenant" ? "Mening do'konim" : "Do'konlar" }],
     ["promos:list", { href: "/admin/promotions", label: "Aksiyalar" }],
+    ["coupons:list", { href: "/admin/coupons", label: "Kuponlar" }],
+    ["tenants:view", { href: "/admin/tenants", label: "Ijarachilar" }],
+    ["sales:view", { href: "/admin/sales", label: "Savdo" }],
     ["analytics:view", { href: "/admin/analytics", label: "Analitika" }],
     ["audit:view", { href: "/admin/audit", label: "O'zgarishlar jurnali" }],
   ];

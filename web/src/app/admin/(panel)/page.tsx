@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
-import { STATUS_TONE } from "@/components/admin/styles";
+import { STATUS_TONE, TIER_TONE } from "@/components/admin/styles";
 import { Badge, Card, Loading, Notice, PageHead, PrimaryLink } from "@/components/admin/ui";
 import { loadReport } from "@/lib/admin/analytics";
 import { requireAdmin } from "@/lib/admin/auth";
-import { adminCatalog, adminPromotions, endsWithin, todayInTashkent } from "@/lib/admin/content";
+import { loadCoupons, loadTenant, loadTenants } from "@/lib/admin/business";
+import { contractState, TIERS } from "@/lib/admin/commerce";
+import { adminCatalog, adminPromotions, endsWithin, todayInTashkent, withStates } from "@/lib/admin/content";
 import { showDay } from "@/lib/admin/dates";
 import { kpis } from "@/lib/admin/report";
 import { can, type Admin } from "@/lib/admin/roles";
@@ -65,28 +67,42 @@ async function Today({ admin }: { admin: Admin }) {
 /** What needs a person today: approvals first, then promotions about to end. */
 async function Attention({ admin }: { admin: Admin }) {
   const { all, stores } = await adminCatalog(admin);
-  const promos = await adminPromotions(admin, all);
-  const pending = promos.filter((p) => p.state === "pending");
-  const ending = endsWithin(promos, 3);
   const tenant = admin.role === "tenant";
+  const [promos, coupons, contract, contracts] = await Promise.all([
+    adminPromotions(admin, all),
+    loadCoupons(admin),
+    tenant && admin.storeId ? loadTenant(admin, admin.storeId) : null,
+    can(admin, "tenants:view") ? loadTenants(admin) : [],
+  ]);
+  const pending = [
+    ...promos.filter((p) => p.state === "pending").map((p) => ({ id: p.id, href: `/admin/promotions/${p.id}`, title: p.title_uz, note: `Aksiya, ${p.store?.name ?? "savdo markazi"}` })),
+    ...withStates(coupons).filter((c) => c.state === "pending").map((c) => ({ id: c.id, href: `/admin/coupons/${c.id}`, title: c.title, note: `Kupon, ${c.store_name}` })),
+  ];
+  const ending = endsWithin(promos, 3);
+  const today = todayInTashkent();
+  const names = new Map(all.map((s) => [s.id, s.name]));
+  const expiring = contracts
+    .map((t) => ({ ...t, ...contractState(t.contract_end, today) }))
+    .filter((t) => t.state === "ending" || t.state === "over")
+    .sort((a, b) => a.days - b.days);
   const closed = stores.filter((s) => s.status === "renovation" || s.status === "closed");
 
   return (
     <div className="grid gap-6 lg:grid-cols-2">
-      <Card title={tenant ? "Tasdiq kutayotgan aksiyalarim" : "Tasdiqlash kerak"}>
+      <Card title={tenant ? "Tasdiq kutayotganlar" : "Tasdiqlash kerak"}>
         {pending.length ? (
           <ul className="space-y-4">
             {pending.slice(0, 6).map((p) => (
               <li key={p.id}>
-                <Link href={`/admin/promotions/${p.id}`} className="font-medium underline underline-offset-4">
-                  {p.title_uz}
+                <Link href={p.href} className="font-medium underline underline-offset-4">
+                  {p.title}
                 </Link>
-                <p className="text-muted">{p.store?.name ?? "Savdo markazi"}</p>
+                <p className="text-muted">{p.note}</p>
               </li>
             ))}
           </ul>
         ) : (
-          <p className="text-muted">{tenant ? "Hozir kutayotgan aksiya yo'q." : "Ijarachilardan yangi aksiya kelmagan."}</p>
+          <p className="text-muted">{tenant ? "Hozir kutayotgan aksiya yoki kupon yo'q." : "Ijarachilardan yangi aksiya yoki kupon kelmagan."}</p>
         )}
       </Card>
       <Card title="Uch kun ichida tugaydi">
@@ -113,7 +129,30 @@ async function Attention({ admin }: { admin: Admin }) {
           <p className="mb-6 mt-3 text-muted">
             {stores[0].floor.level}-qavat, {stores[0].unit_code}-joy
           </p>
+          {contract && (
+            <p className="-mt-3 mb-6 flex flex-wrap items-center gap-3">
+              <Badge tone={TIER_TONE[contract.tier]}>{TIERS[contract.tier].label}</Badge>
+              <span className="text-muted">
+                {TIERS[contract.tier].text}
+                {contract.contract_end && `. Shartnoma ${showDay(contract.contract_end)} gacha`}
+              </span>
+            </p>
+          )}
           <PrimaryLink href={`/admin/stores/${stores[0].id}`}>Ma&apos;lumotni yangilash</PrimaryLink>
+        </Card>
+      )}
+      {expiring.length > 0 && (
+        <Card title="Shartnomasi tugayotganlar">
+          <ul className="space-y-3">
+            {expiring.slice(0, 6).map((t) => (
+              <li key={t.store_id} className="flex flex-wrap items-center justify-between gap-3">
+                <Link href={`/admin/tenants/${t.store_id}`} className="font-medium underline underline-offset-4">
+                  {names.get(t.store_id)}
+                </Link>
+                <span className="text-muted">{t.days < 0 ? "muddati o'tgan" : t.days === 0 ? "bugun" : `${t.days} kun qoldi`}</span>
+              </li>
+            ))}
+          </ul>
         </Card>
       )}
       {!tenant && closed.length > 0 && (

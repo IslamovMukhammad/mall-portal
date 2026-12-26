@@ -13,7 +13,7 @@ export type AuditRow = {
   created_at: string;
 };
 
-export const ENTITY: Record<string, string> = { stores: "Do'kon", promotions: "Aksiya", admins: "Admin", tenants: "Ijarachi", coupons: "Kupon" };
+export const ENTITY: Record<string, string> = { stores: "Do'kon", promotions: "Aksiya", admins: "Admin", tenants: "Ijarachi", coupons: "Kupon", sales: "Savdo", media: "Rasm" };
 export const ACTION = { create: "qo'shildi", update: "o'zgartirildi", delete: "o'chirildi" } as const;
 
 const FIELD: Record<string, string> = {
@@ -26,9 +26,10 @@ const FIELD: Record<string, string> = {
   contract_start: "Shartnoma boshi", contract_end: "Shartnoma oxiri", tier: "Daraja", notes: "Izoh",
 };
 // Internal values that mean nothing to a reader, or repeat another line.
-const HIDDEN = new Set(["id", "slug", "floor_id", "category_id", "store_id", "user_id", "is_temporarily_closed"]);
+const HIDDEN = new Set(["id", "slug", "floor_id", "category_id", "user_id", "is_temporarily_closed"]);
 
-function show(field: string, v: unknown): string {
+function show(field: string, v: unknown, stores: Map<string, string>): string {
+  if (field === "store_id") return v ? (stores.get(String(v)) ?? "o'chirilgan do'kon") : "butun savdo markazi";
   if (v === null || v === undefined || v === "" || (Array.isArray(v) && !v.length)) return "bo'sh";
   if (typeof v === "boolean") return v ? "ha" : "yo'q";
   if (field === "status") return STORE_STATUS[v as StoreStatus] ?? String(v);
@@ -40,9 +41,10 @@ function show(field: string, v: unknown): string {
   return s.length > 80 ? `${s.slice(0, 80)}…` : s;
 }
 
-export function changes(row: AuditRow): { field: string; from: string; to: string }[] {
+/** `stores` turns store ids into names, for records that moved from one store to another. */
+export function changes(row: AuditRow, stores: Map<string, string> = new Map()): { field: string; from: string; to: string }[] {
   if (row.action !== "update" || !row.diff) return [];
   return Object.entries(row.diff)
     .filter(([k]) => !HIDDEN.has(k))
-    .map(([k, [from, to]]) => ({ field: FIELD[k] ?? k, from: show(k, from), to: show(k, to) }));
+    .map(([k, [from, to]]) => ({ field: FIELD[k] ?? k, from: show(k, from, stores), to: show(k, to, stores) }));
 }

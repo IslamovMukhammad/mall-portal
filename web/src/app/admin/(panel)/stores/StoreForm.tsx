@@ -18,6 +18,7 @@ export function StoreForm({ store, categories, taken, tenant, action, actions }:
   const units = FLOOR_PLANS.flatMap((p) => p.units.map((u) => u.code)).filter((c) => !taken.has(c) || c === store?.unit_code);
   return (
     <AdminForm action={action} className="space-y-6">
+      {store && <input type="hidden" name="seen" value={store.updated_at} />}
       {!tenant && (
         <Card title="Asosiy">
           <div className="grid gap-6 md:grid-cols-2">

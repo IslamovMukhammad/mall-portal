@@ -141,3 +141,11 @@ export function DeleteButton({ action, title, text }: { action: () => Promise<Fo
     </>
   );
 }
+
+export function FileField({ name, label, hint, accept }: { name: string; label: string; hint?: string; accept: string }) {
+  return (
+    <Field name={name} label={label} hint={hint}>
+      {(p) => <input {...p} type="file" accept={accept} className={`${inputClass} file:mr-4 file:rounded-lg file:border-0 file:bg-mist file:px-4 file:py-2 file:font-medium file:text-ink`} />}
+    </Field>
+  );
+}

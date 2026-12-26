@@ -94,6 +94,15 @@ describe("change log", () => {
     expect(await last()).toMatchObject({ action: "delete", label: "Sinov" });
   });
 
+  it("can only grow, and a record waiting for approval can never be public", async () => {
+    await as(db, "service_role", async () => {
+      await expect(db.exec("delete from public.audit_log")).rejects.toThrow(/permission denied/);
+      await expect(db.exec("update public.audit_log set user_email = 'x'")).rejects.toThrow(/permission denied/);
+    });
+    await expect(db.exec("update public.promotions set pending_review = true where is_published")).rejects.toThrow(/promotions_pending_hidden/);
+    await expect(db.exec("update public.coupons set pending_review = true")).rejects.toThrow(/check constraint/);
+  });
+
   it("starts empty: the demo data is not in it", async () => {
     expect(Number((await one("select count(*) n from public.audit_log where entity in ('tenants', 'coupons')")).n)).toBe(0);
   });

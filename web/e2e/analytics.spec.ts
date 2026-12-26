@@ -6,7 +6,7 @@ test.beforeAll(resetMall);
 
 test("the analyst reads and exports the report, and sees nothing to edit", async ({ browser }) => {
   const page = await signInAs(browser, "analyst");
-  await expect(page.getByRole("navigation", { name: "Admin menyu" }).getByRole("link")).toHaveText(["Bosh panel", "Analitika"]);
+  await expect(page.getByRole("navigation", { name: "Admin menyu" }).getByRole("link")).toHaveText(["Bosh panel", "Savdo", "Analitika"]);
   await page.goto("/admin/analytics?davr=oy");
   const searches = page.getByRole("listitem").filter({ hasText: "Saytda va botda" }).or(page.getByRole("listitem").filter({ hasText: "Qidiruvlar" })).first();
   await expect(searches).toBeVisible();

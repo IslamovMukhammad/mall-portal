@@ -42,6 +42,7 @@ const TONES = {
   wait: "bg-[#975f0e]/12 text-[#7a4c0a] in-data-[theme=dark]:text-[#e8b765]",
   bad: "bg-[#b2304a]/10 text-promo",
   idle: "bg-mist text-muted",
+  strong: "bg-ink text-on-ink",
 } as const;
 export type Tone = keyof typeof TONES;
 

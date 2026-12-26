@@ -15,6 +15,7 @@ export function PromotionForm({ promo, stores, tenantStore, today, action, actio
 }) {
   return (
     <AdminForm action={action}>
+      {promo && <input type="hidden" name="seen" value={promo.updated_at} />}
       <Card title="Aksiya">
         <div className="space-y-6">
           {tenantStore ? (

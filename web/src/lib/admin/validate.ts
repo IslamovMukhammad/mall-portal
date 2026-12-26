@@ -20,6 +20,16 @@ export const STORE_STATUS = {
 } as const;
 export type StoreStatus = keyof typeof STORE_STATUS;
 
+/**
+ * Every edit form carries the record's updated_at from when it was opened (field "seen"), and the
+ * update applies only if it is still the same. Otherwise an old tab would quietly undo a colleague's work.
+ */
+export const CHANGED_MEANWHILE = "Siz ochgandan keyin bu yozuvni boshqa odam o'zgartirdi. Sahifani yangilang va o'zgarishingizni qayta kiriting.";
+export function seenAt(form: FormData): string {
+  const v = form.get("seen");
+  return typeof v === "string" && !Number.isNaN(Date.parse(v)) ? v : "1970-01-01T00:00:00Z";
+}
+
 const REQUIRED = "To'ldirilishi shart.";
 const text = (max: number) => z.string().trim().max(max, `${max} belgidan oshmasin.`);
 const optional = (max: number) => text(max).transform((v) => v || null);

@@ -43,7 +43,9 @@ alter table public.stores drop constraint stores_unit_code_key;
 create unique index stores_unit_code_live on public.stores (unit_code) where status <> 'vacant';
 
 -- A tenant's promotion waits for the mall's approval (ASSUMPTION, OPEN_QUESTIONS #9).
-alter table public.promotions add column pending_review boolean not null default false;
+alter table public.promotions
+  add column pending_review boolean not null default false,
+  add constraint promotions_pending_hidden check (not (is_published and pending_review));
 
 -- The website and the bot already read is_temporarily_closed: keep it in step with the status.
 create or replace function public.sync_store_closed() returns trigger
@@ -187,6 +189,7 @@ grant  execute on function public.analytics_report(timestamptz, timestamptz, tex
 revoke execute on function public.audit_row(), public.sync_store_closed() from public, anon, authenticated;
 grant select, insert, update, delete on public.stores, public.promotions, public.settings, public.admins to service_role;
 grant select, insert on public.audit_log, public.events to service_role;
+revoke update, delete, truncate on public.audit_log from service_role; -- the log can only grow
 
 -- ═════════ 0004_tenants_coupons_sales.sql ═════════
 -- 0004 — tenants, coupons and sales (Stage 9, 0.9.0)
@@ -262,7 +265,8 @@ create table public.coupons (
   pending_review boolean not null default false, -- a tenant's coupon waits for approval, like promotions
   created_at   timestamptz not null default now(),
   updated_at   timestamptz not null default now(),
-  check (ends_at > starts_at)
+  check (ends_at > starts_at),
+  check (not (is_active and pending_review))
 );
 create index coupons_store_idx on public.coupons (store_id);
 create trigger coupons_touch before update on public.coupons

@@ -18,8 +18,9 @@ async function Audit({ entity, page }: { entity?: string; page: number }) {
   const admin = await requireAdmin("audit:view");
   let q = adminDb(admin).from("audit_log").select("*", { count: "exact" }).order("id", { ascending: false }).range((page - 1) * PAGE, page * PAGE - 1);
   if (entity) q = q.eq("entity", entity);
-  const { data, count, error } = await q;
+  const [{ data, count, error }, names] = await Promise.all([q, adminDb(admin).from("stores").select("id, name")]);
   if (error) throw new Error(error.message);
+  const stores = new Map((names.data ?? []).map((s) => [s.id as string, s.name as string]));
   const rows = data as AuditRow[];
   const href = (tur?: string, bet?: number) => `/admin/audit?${new URLSearchParams({ ...(tur ? { tur } : {}), ...(bet && bet > 1 ? { bet: String(bet) } : {}) })}`;
 
@@ -39,9 +40,9 @@ async function Audit({ entity, page }: { entity?: string; page: number }) {
                   {r.user_email ?? "SQL orqali"}, {showTime(r.created_at)}
                 </span>
               </p>
-              {changes(r).length > 0 && (
+              {changes(r, stores).length > 0 && (
                 <dl className="mt-3 space-y-1.5 text-sm">
-                  {changes(r).map((c) => (
+                  {changes(r, stores).map((c) => (
                     <div key={c.field} className="flex flex-wrap gap-x-2">
                       <dt className="font-medium">{c.field}:</dt>
                       <dd className="min-w-0 break-words text-muted">
