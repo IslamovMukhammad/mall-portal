@@ -14,6 +14,54 @@
 - **Holat:** needs review | understood
 -->
 
+## 2026-12-26 — Cron job: hech kim bosmasa ham ishlaydigan vazifa
+- **Faza / stage:** 4 (Stage 9, ikkinchi review)
+- **Qaror / vaziyat:** Maxfiylik sahifasi "12 oyda o'chadi" deb va'da bergan, lekin o'chirish faqat kimdir yangi kupon so'raganda ishlar edi. Endi Vercel har kecha `/api/cron/daily` ni chaqiradi. Manzil ochiq internetda turgani uchun u `CRON_SECRET` ni tekshiradi, sirsiz so'rov 401 oladi.
+- **Nega:** Vaqtga bog'liq va'dani foydalanuvchi harakatiga bog'lab bo'lmaydi.
+- **Muqobil:** `pg_cron` — bazaning o'zida ishlaydi, lekin rasmlarni (Storage) o'chira olmaydi va alohida yoqish kerak.
+- **Tekshiruv savoli:** `/api/cron/daily` manzilini hech kimga aytmasak, `CRON_SECRET` nega baribir kerak?
+- **Holat:** needs review
+
+## 2026-12-26 — Har sirning bitta vazifasi bo'lsin
+- **Faza / stage:** 4 (Stage 9, ikkinchi review)
+- **Qaror / vaziyat:** Kupon egasining belgisi avval bot tokeni bilan hosil qilinardi. Token almashtirilsa (masalan, sizib chiqsa), hamma "yangi odam" bo'lib qolardi: har kuponni qayta olardi, `/ochirish` esa eski yozuvni topa olmasdi. Endi alohida `COUPON_HOLDER_SECRET` bor.
+- **Nega:** Bot tokeni almashtiriladigan sir, belgi kaliti esa o'zgarmasligi kerak. Ikki xil umrli narsa bitta kalitga bog'lanmaydi.
+- **Muqobil:** bitta sirni hamma joyda ishlatish — kamroq sozlash, lekin birini almashtirish boshqasini buzadi.
+- **Tekshiruv savoli:** Bot tokeni sizib chiqsa, nimani almashtirasiz va nimaga tegmaysiz?
+- **Holat:** needs review
+
+## 2026-12-26 — Interfeys va simulyator: haqiqiy qurilma bo'lmaganda
+- **Faza / stage:** 4 (Stage 10)
+- **Qaror / vaziyat:** Wi-Fi sahifasi `WifiProvider` interfeysidan o'qiydi, uning ortida simulyator turadi. Simulyator vaqt va nuqta nomidan hisoblaydi: bir xil daqiqada doim bir xil natija, bazaga hech narsa yozilmaydi.
+- **Nega:** Natija takrorlansa, test yozish mumkin. Haqiqiy kontroller ulansa, bitta fayl almashadi, sahifa o'zgarmaydi.
+- **Muqobil:** `Math.random()` — sahifa har yangilanganda raqamlar sakraydi va test yozib bo'lmaydi.
+- **Tekshiruv savoli:** Simulyatsiya ekanini ekranda yozmasak, qanday muammo chiqadi?
+- **Holat:** needs review
+
+## 2026-12-26 — Yutib yuborilgan xato: `catch` nega xavfli bo'lishi mumkin
+- **Faza / stage:** 4 (Stage 8, mustaqil review)
+- **Qaror / vaziyat:** Upstash rate limit birinchi kundan beri ishlamagan. Kod javobni noto'g'ri shaklda kutgan, xato chiqqan, `catch` esa uni jimgina yutib, zaif zaxira hisoblagichga o'tgan. Tashqaridan hammasi "ishlayotgandek" ko'ringan: 6-urinish bloklangan (bitta serverda).
+- **Nega:** Zaxira yo'l foydali, lekin u ishga tushganini kimdir bilishi kerak. Endi har safar logga yoziladi va test Upstash'ning haqiqiy javobini ishlatadi.
+- **Muqobil:** `catch` ni olib tashlash — unda Redis uzilsa, login ham ishlamay qoladi.
+- **Tekshiruv savoli:** `catch` blokida kamida nima bo'lishi kerak va nega?
+- **Holat:** needs review
+
+## 2026-12-26 — Optimistic locking: ikki kishi bitta yozuvni tahrirlasa
+- **Faza / stage:** 4 (Stage 8)
+- **Qaror / vaziyat:** Forma ochilgan paytdagi `updated_at` ni eslab qoladi. Saqlashda `where id = … and updated_at = …` ishlatiladi. Nol qator o'zgarsa, demak kimdir ulgurgan: saqlash rad etiladi va odamga aytiladi.
+- **Nega:** Aks holda oxirgi bosgan odam boshqasining ishini jimgina o'chirib yuboradi ("lost update").
+- **Muqobil:** pessimistic lock (yozuvni band qilish) — odam vkladkani yopmay ketib qolsa, hamma kutib qoladi.
+- **Tekshiruv savoli:** Nega avval `select` qilib `updated_at` ni solishtirish, keyin `update` qilish yetarli emas?
+- **Holat:** needs review
+
+## 2026-12-26 — Shaxsiy ma'lumotni saqlamaslik: hash va kalitli hash (HMAC)
+- **Faza / stage:** 4 (Stage 9)
+- **Qaror / vaziyat:** Bir kishiga bitta kupon berish uchun odamni tanish kerak, lekin Telegram ID'ni saqlamaymiz. ID'dan maxfiy kalit bilan HMAC olamiz: bir odam doim bir xil belgi beradi, belgidan esa ID'ni topib bo'lmaydi.
+- **Nega:** Oddiy hash yetmaydi: Telegram ID bor-yo'g'i 10 xonali son, hammasini bir necha daqiqada hash qilib, solishtirib chiqish mumkin. Kalitsiz buni qilib bo'lmaydi.
+- **Muqobil:** ID'ni shifrlab saqlash — kerak bo'lsa ortga qaytariladi, lekin bizga ID umuman kerak emas.
+- **Tekshiruv savoli:** Parolni hash qilishda "salt" nega kerak va bu yerdagi kalitdan nimasi farq qiladi?
+- **Holat:** needs review
+
 ## 2026-12-26 — Race condition: "avval tekshir, keyin yoz" nega xavfli
 - **Faza / stage:** 4 (Stage 8–9 bazasi)
 - **Qaror / vaziyat:** 100 ta kupondan 99 tasi berilgan. Ikki kishi bir vaqtda bosadi: ikkalasining kodi ham "99 < 100, mumkin" deb ko'radi va 101 ta kupon chiqib ketadi. Shuning uchun `issue_coupon()` kupon qatorini `for update` bilan qulflaydi: ikkinchi odam birinchisi tugashini kutadi.

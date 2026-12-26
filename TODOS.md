@@ -1,11 +1,14 @@
 ## Now
-Phase 4, Stage 8 (admin, 0.8.0): step 1 of 5 done and live (/admin login, 4 roles, rate limit). Live site: 0.7.1. Deadline: 2026-12-27.
-Blocked on the developer: migration 0002 is not applied yet (checked 2026-12-26), so nobody can log in. Next: decide the scope for the last two days, then stores and promotions CRUD.
+Phase 4. Stages 8–10 are built and tested as 0.10.0 (admin, tenants, coupons, sales, Wi-Fi simulation); committed, not pushed. Live site: 0.7.1. Deadline: 2026-12-27.
+Blocked on the developer: one-time setup in docs/DEPLOY.md "Admin panel" (SQL, superadmin, two Vercel secrets). Next: Phase 5 Ship (1.0.0), then PORTFOLIO.md.
 
 ## Open
 - [ ] Test the dev bot locally (npm --prefix web run bot:dev) by hand
-- [ ] Developer: run 0002_admin_roles.sql, disable sign-up, create the first superadmin
-- [ ] Stage 8: admin login, roles, CRUD, analytics reports, CSV/Excel export (0.8.0)
+- [ ] Developer: docs/DEPLOY.md "Admin panel" steps 1–6 (SQL file, superadmin, two Vercel secrets, bot commands)
+- [ ] Push v0.10.0 and check the live site, then log in as superadmin
+- [ ] Ship 1.0.0: check the live site after the push (docs/DEPLOY.md, "Har deploydan keyin"), tag v1.0.0
+- [ ] Vercel calls Cron Jobs legacy: look at Schedules before it is retired
+- [ ] Reflect: PORTFOLIO.md in the developer's words, ai-log/PROGRESS.md
 
 ## Phases
 - [ ] 4. Build: stage by stage, VERSION + CHANGELOG + git tag per stage
@@ -13,6 +16,11 @@ Blocked on the developer: migration 0002 is not applied yet (checked 2026-12-26)
 - [ ] 6. Reflect: PORTFOLIO.md, ai-log/PROGRESS.md
 
 ## Done
+- [x] Deploy guide from scratch, rollback steps, public smoke test (0.10.0)
+- [x] Stage 10: Wi-Fi monitor on a deterministic simulation, guest login demo (0.10.0)
+- [x] Stage 9: tenants, tiers, coupons through the bot, cash desk, sales, privacy policy (0.10.0)
+- [x] Stage 8: admin panel with roles, content, pictures, analytics, export, change log; two independent reviews (0.10.0)
+- [x] Pushed v0.7.1 and the admin login (0.7.1)
 - [x] Design-taste review and its six real fixes (0.7.1)
 - [x] Pushed v0.6.0 and v0.7.0; live /api/health shows 0.7.0 (0.7.0)
 - [x] Stage 7: wide layout, mall-style home, grouped directory, directions with routes, new header (0.7.0)

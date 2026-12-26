@@ -17,6 +17,33 @@ Source: <who asked>, <date> (<their words or the reason>)
 Then: git tag -a vX.Y.Z -m "Short description" && git push --tags
 -->
 
+## 2026-12-26 — Admin panel, tenants, coupons and Wi-Fi monitor (0.10.0)
+Source: developer, 2026-12-26 ("hammasi plan bo'yicha davom ettiramiz"); stages 8, 9 and 10 of docs/STAGES.md. Needs the one-time setup in docs/DEPLOY.md, "Admin panel".
+
+### Added
+- Admin panel at /admin with e-mail and password and four roles: superadmin, content manager, tenant, analyst. Each sees only what its role allows.
+- Stores and promotions can be added, edited and removed, with a logo and photos. Changes show on the site and in the bot at once. Phone photos are made smaller before upload.
+- A store has a status: working, under renovation, closed for now, or moved out. A store that moved out leaves the site, frees its unit and keeps its history.
+- A tenant edits its own store and proposes promotions and coupons; they go public after the mall approves them.
+- Analytics by day, week and month: searches, searches that found nothing, store views, contact taps and promotions, compared with the same part of the previous period, with Excel, CSV and print.
+- Tenant contracts with a warning 60 days before the end, and Silver, Gold and Platinum tiers that set how many promotions a store may run. Platinum stores come first on the home page.
+- Coupons: shown on the site, given out by the Telegram bot (one per person, after consent), checked and closed at the cash desk. A code works once.
+- Monthly sales by tier and store, typed in or uploaded as CSV (demo figures).
+- Wi-Fi monitor: access points on the floor map, people online, a list of outages, marked as a simulation; and a demo of the guest login page at /wifi.
+- Change log: who changed what and when, with the old and the new value. The panel cannot edit or delete it.
+- Privacy policy at /privacy and the bot command /ochirish, which deletes a person's data.
+- A nightly job deletes records past their time and pictures nobody uses.
+
+### Changed
+- A search counts in the reports once the visitor stops typing, not on every letter.
+- If two people edit the same record, the second is told instead of silently overwriting the first.
+
+### Fixed
+- The shared request limit (Upstash) never worked: its reply was read in the wrong shape and the error was hidden, so each server counted on its own.
+- A promotion that ends at midnight shows its last day, not the day after.
+- An error on any page now shows a message in Uzbek with a retry button.
+- The store counts on the home page's floor cards are easier to read.
+
 ## 2026-12-21 — Design review fixes (0.7.1)
 Source: developer, 2026-12-21 ("o'zing kerakli bo'lgan haqiqiy muammolarni tuzatish"), after the design-taste review (docs/research/taste-review-2026-12-21.md)
 

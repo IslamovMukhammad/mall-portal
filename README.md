@@ -2,7 +2,7 @@
 
 <p align="center">
   A website and Telegram bot that help shoppers in Tashkent find a store, see it on the floor map and catch current promotions before they visit.<br>
-  <sub>Version 0.7.1 · web + Telegram bot · Next.js · Supabase · grammY</sub>
+  <sub>Version 0.10.0 · web + Telegram bot · Next.js · Supabase · grammY</sub>
 </p>
 
 <p align="center"><a href="https://mall-portal-two.vercel.app"><b>Live demo</b></a> · <a href="#part-2-for-engineers">For engineers</a></p>
@@ -67,10 +67,36 @@ Every promotion names its store, its floor and its last day ("31-dekabrgacha"), 
 
 The same search and promotions live in the Telegram bot [@infinity_mall_app](https://t.me/infinity_mall_app). Type "krossovka" or "норд" and the bot answers with the store card and buttons that open the store on the website's floor map. The bot and the website read the same database.
 
-## Coming next (in build)
+## Take a coupon, show it at the till
 
-- **Admin panel, roles and analytics reports with CSV/Excel export** (0.7.0).
-- **Tenant profiles, coupons and sales demo** (0.8.0), **Wi-Fi monitor simulation** (0.9.0).
+Coupons are shown on the promotions page and on the store's page. The bot gives the code: one per person, after they agree to what is stored. The cashier types the code into the admin panel, sees the discount and whether the code was already used, and closes it. A code works once. The [privacy page](https://mall-portal-two.vercel.app/privacy) says in plain Uzbek what is kept and for how long, and `/ochirish` in the bot deletes it.
+
+## Run the mall from one panel
+
+<img src="docs/readme/admin-stores.png" alt="Admin panel, stores list: every unit with its store, status and category, a search box and filters by status" width="100%">
+
+Staff sign in at `/admin` with an e-mail and a password. There are four roles, and each sees only its own part:
+
+| Role | What it does |
+|---|---|
+| Superadmin | Everything, including tenants, sales and the change log |
+| Content manager | Stores, promotions, coupons; approves what tenants propose |
+| Tenant | Its own store only; its promotions and coupons wait for approval |
+| Analyst | Reports, sales and the Wi-Fi monitor, read only |
+
+A store can be open, under renovation, closed for now or moved out. Tenants have a contract, with a warning 60 days before it ends, and a Silver, Gold or Platinum tier that sets how many promotions they may run. Every change is written to a log that the panel itself cannot edit or delete.
+
+## See what shoppers look for, and don't find
+
+<img src="docs/readme/admin-analytics.png" alt="Analytics for December: searches, store views, contact taps and promotion views compared with the same part of the previous month, daily charts, top searches and searches that found nothing" width="100%">
+
+Reports by day, week or month, for the website, the bot or both, with Excel, CSV and print. "Searched but not found" is the list the leasing team needs: it names the shops and goods people wanted and the mall doesn't have. The numbers in this screenshot are generated test data.
+
+## Watch the network (simulation)
+
+<img src="docs/readme/admin-wifi.png" alt="Wi-Fi monitor for floor 2: people online, access points on the floor map with the number of people on each, and a list with their load; a banner says the data is simulated" width="100%">
+
+The mall is invented, so this page runs on a simulation and says so. It shows people online, access points on the floor map and a list of outages. [`/wifi`](https://mall-portal-two.vercel.app/wifi) is a demo of the guest login page; it sends nothing.
 
 ---
 
@@ -78,33 +104,46 @@ The same search and promotions live in the Telegram bot [@infinity_mall_app](htt
 
 ## How it fits together
 
-- **Web app** (`web/`, Next.js 16, App Router): public pages, the analytics endpoint (`/api/events`) and the health check (`/api/health`). The admin panel (`/admin`) arrives in Stage 7.
+- **Web app** (`web/`, Next.js 16, App Router): public pages, the analytics endpoint (`/api/events`) and the health check (`/api/health`). 
+- **Admin panel** (`web/src/app/admin`): server actions check the role on every call (`web/src/lib/admin/roles.ts`), and database triggers write the change log.
 - **Telegram bot** (`web/src/bot`, grammY): runs as a webhook route (`/api/telegram`) in the same app, protected by a secret header.
-- **Database** (Supabase Postgres): stores, floors, categories, promotions and anonymous events. Row Level Security is on. Admin login uses Supabase Auth.
+- **Database** (Supabase Postgres): stores, floors, categories, promotions, tenants, coupons, sales and anonymous events. Row Level Security is on. Giving out and closing a coupon are SQL functions that lock the row, so two requests at once cannot break a limit. Admin login uses Supabase Auth.
 - **Floor map** (`web/src/lib/floorplan.ts`, `web/src/components/FloorMap.tsx`): floor plans stored as data (unit code → rectangle) and drawn as SVG; each zone is a button linked to `stores.unit_code`.
+- **Wi-Fi monitor** (`web/src/lib/wifi`): a `WifiProvider` interface with a simulator behind it; a real controller would replace one file.
+- **Nightly job** (`/api/cron/daily`, Vercel Cron): deletes personal records past their time and unused pictures.
 - **Mall facts** (`web/src/lib/mall.ts`): shop areas are computed from the floor plan, so the about and leasing pages can't disagree with the map; parking tariffs and the price calculator live here too, with tests.
 
 Details: [Architecture](docs/ARCHITECTURE.md).
 
 ## Run it locally
 
-You need Node.js 22+ and a free [Supabase](https://supabase.com) project.
-
-1. In the Supabase SQL editor, run `web/supabase/migrations/0001_init.sql`, then `web/supabase/seed.sql`.
-2. Then:
+You need Node.js 22+. The quickest way needs no accounts: a local stand runs the real migrations on an in-memory Postgres.
 
 ```bash
 git clone https://github.com/IslamovMukhammad/mall-portal.git
 cd mall-portal/web
-cp .env.example .env.local   # fill in your Supabase URL, publishable key and secret key
 npm install
-npm run dev                  # http://localhost:3000
-npm test                     # unit tests
+npm run dev:local            # http://localhost:3200, admin at /admin
+```
+
+Nothing is saved after you stop it. Sign in as `superadmin@local.test`, `content@local.test`, `tenant@local.test` or `analyst@local.test` with the password `local-test-1234`.
+
+To use your own free [Supabase](https://supabase.com) project instead:
+
+1. In the SQL editor run `web/supabase/migrations/0001_init.sql`, then `web/supabase/seed.sql`.
+2. Create your user and run `web/supabase/run-once/0002-0004.sql`, as [docs/DEPLOY.md](docs/DEPLOY.md) describes under "Admin panel".
+3. `cp .env.example .env.local`, fill it in, then `npm run dev` (http://localhost:3000).
+
+Tests:
+
+```bash
+npm test                     # unit tests, and the migrations on a real Postgres (PGlite)
+npm run test:e2e             # browser tests against the local stand; needs Chrome
 ```
 
 ## Deploy
 
-See [docs/DEPLOY.md](docs/DEPLOY.md) (written in Phase 5, includes rollback).
+See [docs/DEPLOY.md](docs/DEPLOY.md) (environment variables, bot, admin panel, rollback).
 
 ## Docs
 

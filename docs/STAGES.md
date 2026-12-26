@@ -122,43 +122,45 @@ AI bu akkauntlarni ochmaydi, parol va tokenlarni ko'rmaydi (AGENTS.md: sirlar fa
 **Definition of Done:**
 - [x] 360 px da yon skroll yo'q; Lighthouse a11y/BP/SEO 100; VERSION = 0.7.0, tag
 
-## Stage 8 — Admin yadrosi, rollar, hisobotlar · 0.8.0 · 23–24-dek
+## Stage 8 — Admin yadrosi, rollar, hisobotlar · 0.10.0 (8–10-bosqichlar birga) · ✅ 26-dek
 **Maqsad:** xodimlar kontentni boshqaradi, rahbariyat hisobot oladi.
 
 **Vazifalar:**
-- [ ] `/admin` login (Supabase Auth), rollar: superadmin, kontent-menejer, ijarachi, analitik; rate limit
-- [ ] Do'konlar va aksiyalar CRUD, rasm yuklash, `audit_log`
-- [ ] Dashboard: bugungi KPI
-- [ ] Analitika: kun/hafta/oy, manba (sayt/bot), top va "0 natija" qidiruvlar, do'kon voronkasi; **CSV va Excel eksport**; chop etiladigan hisobot
-- [ ] **Mustaqil review** (yangi sessiya): auth, rollar, RLS, webhook
+- [x] Bitta SQL fayl: 0002–0004 migratsiyalari, PGlite'da sinalgan (`web/supabase/run-once/`)
+- [x] `/admin` login (Supabase Auth), rollar: superadmin, kontent-menejer, ijarachi, analitik; rate limit
+- [x] Do'konlar va aksiyalar CRUD, rasm yuklash, `audit_log` (trigger), ijarachi aksiyasini tasdiqlash
+- [x] Dashboard: bugungi KPI va e'tibor talab qiladigan ishlar
+- [x] Analitika: kun/hafta/oy, manba (sayt/bot), top va "0 natija" qidiruvlar, do'kon voronkasi; CSV va Excel eksport; chop etiladigan hisobot
+- [x] Mustaqil review, ikki bosqichda: 17 ta topilma, critical/high yo'q, hammasi tuzatildi yoki asoslandi
 
 **Definition of Done:**
-- [ ] Rolsiz foydalanuvchi `/admin` ga kira olmaydi, ijarachi faqat o'z do'konini ko'radi (testlar); eksport fayli ochiladi; VERSION = 0.8.0
+- [x] Rolsiz foydalanuvchi `/admin` ga kira olmaydi, ijarachi faqat o'z do'konini ko'radi (unit va brauzer testlari); eksport fayli ochiladi
+- [ ] Dasturchi haqiqiy bazada SQL'ni ishga tushirib, panelga kirdi
 
-## Stage 9 — Ijarachilar, kuponlar, savdo · 0.9.0 · 24–25-dek
+## Stage 9 — Ijarachilar, kuponlar, savdo · 0.10.0 · ✅ 26-dek
 **Vazifalar:**
-- [ ] Ijarachi profili: mas'ul shaxs, kontakt, shartnoma muddati; status (faol / ta'mirda / vaqtincha yopiq / bo'sh joy / shartnoma tugayapti); tier (Silver/Gold/Platinum) va aksiya limiti
-- [ ] Kuponlar: admin/ijarachi yaratadi (kod, %, muddat, limitlar); bot orqali beriladi (rozilik so'raladi); do'konda kod bilan "ishlatildi"
-- [ ] Savdo (demo): oylik savdo qo'lda yoki CSV; tier bo'yicha grafik
-- [ ] Maxfiylik siyosati sahifasi (Telegram ID, saqlash muddati) — ASSUMPTION, yurist ko'rigi kerak
+- [x] Ijarachi profili: kompaniya, mas'ul shaxs, shartnoma muddati (60 kun qolganda belgilanadi), tier va aksiya limiti; do'kon holati
+- [x] Kuponlar: xodim yoki ijarachi yaratadi, bot orqali beriladi (rozilik so'raladi), do'konda kod bilan yopiladi
+- [x] Savdo (demo): qo'lda yoki CSV; oy va tier bo'yicha grafik
+- [x] Maxfiylik siyosati sahifasi va botda `/ochirish` — ASSUMPTION, yurist ko'rigi kerak
 
 **Definition of Done:**
-- [ ] Kupon limiti va muddati testlangan; bir kupon ikki marta ishlatilmaydi; VERSION = 0.9.0
+- [x] Kupon limiti va muddati testlangan; bir kupon ikki marta ishlatilmaydi
 
-## Stage 10 — Wi-Fi va tarmoq monitori (simulyatsiya) · 0.10.0 · 25–26-dek
+## Stage 10 — Wi-Fi va tarmoq monitori (simulyatsiya) · 0.10.0 · ✅ 26-dek
 **Vazifalar:**
-- [ ] Ma'lumot modeli: access point'lar (qavat, joy, holat), soatlik namunalar (mijozlar soni)
-- [ ] Simulyator: realistik kunlik yuklama, ba'zan nosozlik; ekranda "Simulyatsiya" belgisi
-- [ ] Admin: xaritada AP'lar (yashil/sariq/qizil), onlayn foydalanuvchilar grafigi, nosozliklar jurnali
-- [ ] Captive portal demo sahifasi (telefon + SMS kod test rejimida + rozilik)
-- [ ] Haqiqiy kontroller (UniFi va b.) uchun adapter interfeysi — keyin ulash uchun
+- [x] Ma'lumot modeli: access point'lar (qavat, joy, sig'im, holat), soatlik yuklama (`web/src/lib/wifi/`)
+- [x] Simulyator: kunlik yuklama, dam olish kunlari, ba'zan nosozlik; bazaga yozilmaydi, ekranda "Simulyatsiya" belgisi
+- [x] Admin: xaritada AP'lar (yashil/sariq/qizil), onlayn foydalanuvchilar grafigi, nosozliklar jurnali
+- [x] Captive portal demo sahifasi `/wifi` (telefon + ekrandagi test kodi + rozilik)
+- [x] Haqiqiy kontroller uchun `WifiProvider` interfeysi
 
 **Definition of Done:**
-- [ ] Simulyatsiya deterministik testlangan; VERSION = 0.10.0
+- [x] Simulyatsiya deterministik testlangan; VERSION = 0.10.0
 
 ## Ship — yakuniy reliz · 1.0.0 · 26-dek (Faza 5)
-- [ ] `docs/DEPLOY.md`: noldan deploy, env ro'yxati, webhook o'rnatish, **rollback**
-- [ ] Playwright smoke: qidiruv → kartochka → xarita; admin login
+- [x] `docs/DEPLOY.md`: noldan deploy, env ro'yxati, webhook o'rnatish, **rollback**
+- [x] Playwright smoke: qidiruv → kartochka → xarita (`web/e2e/site.spec.ts`), admin login
 - [ ] README: jonli havola, screenshotlar; `GET /api/health`; VERSION = 1.0.0, tag
 
 ## Reflect · 27-dek (Faza 6)

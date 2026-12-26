@@ -74,18 +74,18 @@ Asosiy persona tanlovi: `decisions.md` (2026-12-20). Uydagi odam ham ko'pincha t
 | F7 | Aksiyalar bo'limi: sarlavha, shart, muddat, do'kon, rasm; muddati o'tgan aksiya avtomatik ko'rinmaydi | Must |
 | F8 | Telegram bot: do'kon/toifa qidirish, aksiyalar, manzil va ish vaqti, bog'lanish; natijada kartochka va "Xaritada ko'rish" tugmasi | Must |
 | F9 | Sayt va bot **bitta ma'lumotlar bazasidan** foydalanadi | Must |
-| F10 | Admin panel: login; do'konlar va aksiyalarni qo'shish, tahrirlash, o'chirish | Should |
-| F11 | Analitika: qidiruvlar, kartochka ko'rishlar, telefon/Telegram bosishlar, aksiya ko'rishlar; kun/hafta/oy hisobot. **Taklif (research):** "0 natija" qidiruvlari alohida — qaysi toifa yetishmasligini ko'rsatadi | Should |
-| F12 | Admin o'zgarishlari jurnali (kim, qachon, nima) | Could |
+| F10 | ✅ 0.10.0. Admin panel: login; do'konlar va aksiyalarni qo'shish, tahrirlash, o'chirish | Should |
+| F11 | ✅ 0.10.0. Analitika: qidiruvlar, kartochka ko'rishlar, telefon/Telegram bosishlar, aksiya ko'rishlar; kun/hafta/oy hisobot. **Taklif (research):** "0 natija" qidiruvlari alohida — qaysi toifa yetishmasligini ko'rsatadi | Should |
+| F12 | ✅ 0.10.0. Admin o'zgarishlari jurnali (kim, qachon, nima) | Could |
 | F13 | Rus tili va interfeysda tilni almashtirish; qidiruv o'zbek lotin va kirill yozuvini tushunadi | Could |
-| F14 | Ijarachi kabineti va admin tasdig'i (moderatsiya) | Could |
+| F14 | ✅ 0.10.0. Ijarachi kabineti va admin tasdig'i (moderatsiya) | Could |
 | F15 | **Taklif (dasturchi):** qorong'i tema (tizim sozlamasi + almashtirgich) va tushunarliroq xarita (toifa belgilari, afsona, toifa bo'yicha belgilash) | Should |
-| F16 | **Taklif:** admin rollari (superadmin, kontent-menejer, ijarachi, analitik), audit log | Should |
-| F17 | **Taklif:** hisobotlar kun/hafta/oy, CSV va Excel eksport, chop etiladigan haftalik/oylik hisobot | Should |
-| F18 | **Taklif:** ijarachi profili, do'kon statusi, tier (Silver/Gold/Platinum) | Should |
-| F19 | **Taklif:** kuponlar — yaratish, bot orqali berish, do'konda ishlatish, limitlar | Should |
-| F20 | **Taklif:** Wi-Fi va tarmoq monitori (access point holati xaritada, onlayn foydalanuvchilar) — simulyatsiya ma'lumoti | Could |
-| F21 | **Taklif:** ijarachi savdosi (demo) va Wi-Fi kirish sahifasi (captive portal) demosi | Could |
+| F16 | ✅ 0.10.0. **Taklif:** admin rollari (superadmin, kontent-menejer, ijarachi, analitik), audit log | Should |
+| F17 | ✅ 0.10.0. **Taklif:** hisobotlar kun/hafta/oy, CSV va Excel eksport, chop etiladigan haftalik/oylik hisobot | Should |
+| F18 | ✅ 0.10.0. **Taklif:** ijarachi profili, do'kon statusi, tier (Silver/Gold/Platinum) | Should |
+| F19 | ✅ 0.10.0. **Taklif:** kuponlar — yaratish, bot orqali berish, do'konda ishlatish, limitlar | Should |
+| F20 | ✅ 0.10.0. **Taklif:** Wi-Fi va tarmoq monitori (access point holati xaritada, onlayn foydalanuvchilar) — simulyatsiya ma'lumoti | Could |
+| F21 | ✅ 0.10.0. **Taklif:** ijarachi savdosi (demo) va Wi-Fi kirish sahifasi (captive portal) demosi | Could |
 
 Muhimlik dasturchi bilan kelishilgan ustuvorlikka mos (`docs/brainstorm/02-ovozli-suhbat.md`):
 Must = P0, Should = P1 (kech qolsak avval F11, keyin F10 qisqaradi), Could = P2.
@@ -147,8 +147,8 @@ Batafsil: [`ARCHITECTURE.md`](ARCHITECTURE.md), [`STAGES.md`](STAGES.md), [`deci
 | F4 | 30 do'konning har biri uchun "Xaritada ko'rish" to'g'ri qavat va zonani yoritadi (avtomatik test) |
 | F7 | Muddati o'tgan yoki boshlanmagan aksiya ko'rinmaydi (test) |
 | F8, F9 | Botdagi qidiruv natijasi saytdagi bilan bir xil; admin o'zgarishi botda darrov ko'rinadi |
-| F10 | Admin bo'lmagan foydalanuvchi `/admin` ga kira olmaydi (test) |
-| F11 | Hisobot kun/hafta/oy bo'yicha `events` jadvalidagi sonlarga mos (test) |
+| F10 | ✅ 0.10.0. Admin bo'lmagan foydalanuvchi `/admin` ga kira olmaydi (test) |
+| F11 | ✅ 0.10.0. Hisobot kun/hafta/oy bo'yicha `events` jadvalidagi sonlarga mos (test) |
 | Mobil | 360 px kenglikda barcha sahifalar ishlaydi; Lighthouse mobil Performance ≥ 80 |
 
 ## 10. Xavf va taxminlar
